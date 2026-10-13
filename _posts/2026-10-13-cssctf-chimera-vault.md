@@ -1,11 +1,12 @@
 ---
-title: "CSSCTF 2026 — Chimera Vault (Cryptography)"
+title: "CSSCTF 2026: Chimera Vault (Cryptography)"
 date: 2026-10-13 13:30:00 +0000
 categories: [Writeups, CSSCTF]
 tags: [ctf, cssctf, crypto, knapsack, fft, dsp, linear-algebra, merkle-hellman]
 image:
   path: /assets/img/posts/cssctf/chimera-vault-challenge.png
   alt: CSSCTF Chimera Vault Challenge Card
+math: true
 ---
 
 ## Challenge Summary
@@ -32,21 +33,21 @@ image:
 
 ---
 
-## TL;DR / The Challenge in a Nutshell
+## TL;DR: The Challenge in a Nutshell
 
-The vault challenges us across three distinct cryptographic locks:
-1. **Acoustic Carrier Demodulation:** Extract a hidden 16-bit session token from a noisy dual-tone 8kHz PCM audio signal using Fast Fourier Transform (FFT).
-2. **Matrix Trace Invariance:** Recover a secret parameter $W$ by exploiting the additive trace property of evolving $3 \times 3$ matrices:
-   $$\text{Tr}(M_{k+1}) - \text{Tr}(M_k) \equiv W \pmod N$$
-3. **Merkle-Hellman Knapsack Inversion:** Invert a 48-bit knapsack public key disguised by $W \pmod{M_{\text{mod}}}$. Computing $W^{-1} \pmod{M_{\text{mod}}}$ unravels the super-increasing sequence, enabling a straightforward greedy solution.
+The vault security architecture is composed of three consecutive locks:
 
-Passing all three verification phases unlocks the true flag.
+1. **Acoustic Carrier Demodulation:** Extract a hidden 16-bit session token from a dual-tone 8000 Hz PCM audio burst using a Fast Fourier Transform (FFT).
+2. **Matrix Trace Invariance:** Extract a secret multiplier `W` by computing the difference between consecutive matrix traces: `W = (Trace(M_(k+1)) - Trace(M_k)) mod N`.
+3. **Merkle-Hellman Knapsack Inversion:** Invert the knapsack transformation with `W^(-1) mod M_mod` to unmask the super-increasing sequence and recover the 48-bit solution vector using a greedy algorithm.
+
+Solving all three stages unlocks the master key and returns the flag.
 
 ---
 
-## Server Source Code (`server.py`)
+## Server Source Code (server.py)
 
-A quick inspection of `server.py` reveals the challenge logic:
+Below is the implementation provided by the challenge authors:
 
 ```python
 #!/usr/bin/env python3
@@ -138,7 +139,7 @@ class ChimeraVault:
 ```
 
 > [!NOTE]
-> The source defines a fallback fake flag `CSSCTF{I_4m_r0ck_f4k3}` for local testing. The remote instance provides the genuine flag.
+> The source defines a fallback fake flag `CSSCTF{I_4m_r0ck_f4k3}` for local testing. The remote instance provides the authentic flag.
 
 ---
 
@@ -146,91 +147,169 @@ class ChimeraVault:
 
 ### Phase 1: Demodulating the Acoustic Carrier
 
-The service transmits a Base64-encoded mono PCM audio stream (16-bit signed, sample rate $f_s = 8000 \text{ Hz}$, duration $0.8 \text{ s}$).
+#### 1. Signal Structure
+The service transmits an audio burst encoded in Base64:
+- **Audio Format:** 16-bit signed PCM, mono
+- **Sample Rate:** 8000 Hz
+- **Duration:** 0.8 seconds (6400 samples)
+- **Carrier Composition:** Two superimposed sinusoidal tones with Gaussian noise
 
-The waveform is a linear combination of two sine tones mixed with Gaussian noise:
-```python
-f1 = 440 + (token & 0xFF) * 5
-f2 = 1200 + ((token >> 8) & 0xFF) * 5
+The frequencies are derived directly from the two bytes of the secret token:
+
+```text
+f1 = 440 + 5 * (token & 0xFF)
+f2 = 1200 + 5 * ((token >> 8) & 0xFF)
 ```
 
-Because the frequencies are multiples of $5 \text{ Hz}$, we can demodulate the frequencies using a **Fast Fourier Transform (FFT)** with a Hann window:
+#### 2. Peak Detection via Fast Fourier Transform (FFT)
+To recover the frequencies despite the noise:
+1. Decode the Base64 payload and unpack the 6400 raw 16-bit PCM samples.
+2. Apply a Hann window function to eliminate edge discontinuity and spectral leakage.
+3. Compute the Real Fast Fourier Transform (`rfft`).
+4. Detect the two frequencies matching the expected 5 Hz grid spacing.
 
-1. Base64-decode the stream and unpack as 16-bit signed little-endian PCM integers.
-2. Apply a Hann window $w(n)$ to attenuate spectral leakage and compute $\lvert \text{RFFT}(x) \rvert$.
-3. Peak-detect the two highest spectral components.
+#### 3. Token Extraction
+In our recorded solve session, the detected frequencies were:
+- **f1:** `1435 Hz`
+- **f2:** `1845 Hz`
 
-In our active session, the two detected peak frequencies were $1435 \text{ Hz}$ and $1845 \text{ Hz}$:
+We reverse the linear formulas to isolate each byte:
 
-$$\text{Low Byte} = \frac{1435 - 440}{5} = 199 = \texttt{0xC7}$$
+| Component | Frequency | Formula | Value (Dec) | Value (Hex) |
+|:---|:---:|:---|:---:|:---:|
+| **Low Byte** | `1435 Hz` | `(1435 - 440) / 5` | `199` | `0xC7` |
+| **High Byte** | `1845 Hz` | `(1845 - 1200) / 5` | `129` | `0x81` |
 
-$$\text{High Byte} = \frac{1845 - 1200}{5} = 129 = \texttt{0x81}$$
+We combine both bytes into the final 16-bit session token:
 
-$$\text{Session Token} = (\texttt{0x81} \ll 8) \mid \texttt{0xC7} = \texttt{0x81C7}$$
+```text
+Session Token = (0x81 << 8) | 0xC7 = 0x81C7
+```
 
-Submitting `0x81c7` aligns the carrier and proceeds to Phase 2.
+Sending `0x81C7` establishes carrier phase lock and proceeds to Phase 2.
 
 ---
 
-### Phase 2: Matrix Trace Invariance ($W$ Recovery)
+### Phase 2: Matrix Trace Invariance (W Recovery)
 
-The service sends four consecutive matrix states $M_0, M_1, M_2, M_3 \in \mathbb{Z}_N^{3 \times 3}$.
+#### 1. State Transitions
+The server prints four successive 3x3 matrices: `M_0`, `M_1`, `M_2`, and `M_3` modulo `N`.
 
-The state evolution equation is:
-$$M_{k+1} = (M_k + D) \pmod N$$
+Each matrix transition adds a fixed diagonal matrix `D`:
 
-Where $D$ is a secret diagonal matrix:
-$$D = \begin{pmatrix} d_1 & 0 & 0 \\ 0 & d_2 & 0 \\ 0 & 0 & d_3 \end{pmatrix}, \quad d_1 + d_2 + d_3 \equiv W \pmod N$$
+```text
+M_(k+1) = (M_k + D) mod N
+```
 
-Recall that the **trace** of a square matrix is linear:
-$$\text{Tr}(A + B) = \text{Tr}(A) + \text{Tr}(B)$$
+Where `D` has diagonal elements `[d1, d2, d3]` such that:
 
-Therefore:
-$$\text{Tr}(M_{k+1}) \equiv \text{Tr}(M_k) + \text{Tr}(D) \equiv \text{Tr}(M_k) + W \pmod N$$
+```text
+D = [
+  [d1,  0,  0],
+  [ 0, d2,  0],
+  [ 0,  0, d3]
+]
 
-Subtracting the traces immediately exposes the secret resonance factor $W$:
-$$W \equiv \text{Tr}(M_1) - \text{Tr}(M_0) \pmod N$$
+(d1 + d2 + d3) mod N = W
+```
 
-We verify that the step increments $\text{Tr}(M_2) - \text{Tr}(M_1) \pmod N$ and $\text{Tr}(M_3) - \text{Tr}(M_2) \pmod N$ are identical, ensuring the value of $W$ is consistent.
+#### 2. Exploit Logic
+The trace of a matrix is the sum of its main diagonal elements:
+
+```text
+Trace(M) = M[0][0] + M[1][1] + M[2][2]
+```
+
+Because the trace operator is linear:
+
+```text
+Trace(A + B) = Trace(A) + Trace(B)
+```
+
+Applying this property to the state transition:
+
+```text
+Trace(M_(k+1)) = (Trace(M_k) + Trace(D)) mod N
+Trace(M_(k+1)) = (Trace(M_k) + (d1 + d2 + d3)) mod N
+Trace(M_(k+1)) = (Trace(M_k) + W) mod N
+```
+
+#### 3. Extracting W
+Subtracting the trace of `M_0` from `M_1` immediately recovers `W`:
+
+```text
+W = (Trace(M_1) - Trace(M_0)) mod N
+```
+
+We verify that the step delta remains strictly identical across all transitions:
+- `(Trace(M_2) - Trace(M_1)) mod N == W`
+- `(Trace(M_3) - Trace(M_2)) mod N == W`
+
+This reveals the secret parameter `W` without requiring factorization of the RSA modulus `N`.
 
 ---
 
 ### Phase 3: Merkle-Hellman Knapsack Inversion
 
-The service now outputs the public knapsack weights $S = [s_0, s_1, \dots, s_{47}]$ and the target sum $T$.
+#### 1. Knapsack Architecture
+The vault outputs:
+- A public weight vector: `S = [s_0, s_1, ..., s_47]`
+- A knapsack modulus: `M_mod`
+- A target resonance sum: `Target_Sum`
 
-Each public weight is generated via modular multiplication:
-$$s_i = (W \cdot r_i) \pmod{M_{\text{mod}}}$$
+The public weights were generated by masking a secret super-increasing sequence `r` using `W`:
 
-Where $R = [r_0, \dots, r_{47}]$ is a **super-increasing sequence**, meaning:
-$$r_i > \sum_{j=0}^{i-1} r_j \quad \forall i \ge 1$$
+```text
+s[i] = (W * r[i]) mod M_mod
+```
 
-And $M_{\text{mod}} > \sum_{i=0}^{47} r_i$.
+A sequence `r` is super-increasing when each term is strictly greater than the sum of all preceding terms:
 
-Because $\gcd(W, M_{\text{mod}}) = 1$, the modular inverse $W^{-1} \pmod{M_{\text{mod}}}$ exists!
+```text
+r[i] > sum(r[0] ... r[i-1])  for all i >= 1
+```
 
-#### Inverting the Transformation:
-1. Compute the modular inverse:
-   $$W^{-1} \equiv \text{inverse}(W, M_{\text{mod}}) \pmod{M_{\text{mod}}}$$
+Moreover, `M_mod > sum(r[0] ... r[47])`.
 
-2. Recover the original super-increasing weights:
-   $$r_i = (s_i \cdot W^{-1}) \pmod{M_{\text{mod}}}$$
+#### 2. Inverting the Transformation
+Because `gcd(W, M_mod) == 1`, the modular inverse `W_inv` exists:
 
-3. Recover the original target sum:
-   $$T' = (T \cdot W^{-1}) \pmod{M_{\text{mod}}}$$
+```text
+W_inv = pow(W, -1, M_mod)
+```
 
-Because $M_{\text{mod}} > \sum r_i$, modular wrap-around cannot occur. We can solve for the bitvector $b \in \{0, 1\}^{48}$ using the standard greedy knapsack algorithm:
-* Iterate from index $i = 47$ down to $0$:
-  * If $T' \ge r_i$, set $b_i = 1$ and subtract $T' \leftarrow T' - r_i$.
-  * Else, set $b_i = 0$.
+Multiplying each public weight by `W_inv` restores the original super-increasing sequence:
 
-Send the 48-bit string to the server to unlock the master key.
+```text
+r[i] = (s[i] * W_inv) mod M_mod
+```
+
+We also normalize the target sum using the same inverse:
+
+```text
+Normalized_Sum = (Target_Sum * W_inv) mod M_mod
+```
+
+Because `M_mod` is strictly greater than the sum of all weights, no modular overflow occurred. The problem is now an unmasked super-increasing subset sum, which can be solved in linear time.
+
+#### 3. Greedy Reconstruction Algorithm
+We determine each bit `b[i]` by iterating backwards from `i = 47` down to `0`:
+
+1. If `Normalized_Sum >= r[i]`:
+   - Set `b[i] = 1`
+   - Decrement `Normalized_Sum = Normalized_Sum - r[i]`
+2. Otherwise:
+   - Set `b[i] = 0`
+
+We verify that `Normalized_Sum == 0` and that the reconstructed 48-bit vector matches `Target_Sum`.
+
+Submitting the resulting 48-bit string achieves equilibrium and returns the flag.
 
 ---
 
-## Exploit Script (`chimera_solve.py`)
+## Complete Exploit Script (chimera_solve.py)
 
-Here is the complete automated solver script:
+Save the code below as `chimera_solve.py`:
 
 ```python
 import ast
@@ -340,7 +419,7 @@ def solve_resonance(phase2, modulus, knapsack_mod):
     secret_weights = [(w * inverse_W) % knapsack_mod for w in public_weights]
     for i in range(1, len(secret_weights)):
         if secret_weights[i] <= sum(secret_weights[:i]):
-            raise ValueError("Recovered sequence is not super-increasing!")
+            raise ValueError("Recovered sequence is not super-increasing.")
 
     # Invert the target sum and solve greedily
     remaining = (target_sum * inverse_W) % knapsack_mod
@@ -416,16 +495,17 @@ if __name__ == "__main__":
 
 ---
 
-## Execution & Result
+## Execution and Result
 
-Running the solver against the challenge server:
+Run the solver script:
 
 ```powershell
 py -m pip install numpy
 py chimera_solve.py
 ```
 
-Output:
+Console output:
+
 ```text
 [+] Detected Frequencies: 1435 Hz & 1845 Hz
 [+] Candidate Token: 0x81C7
@@ -447,4 +527,4 @@ CSSCTF{tr4c3_1nv4r14nc3_4nd_4c0ust1c_sp3ctr4_7f9b8c}
 ---
 
 *Challenge solved by **5KY11D01***  
-> *Yonde itadaki arigatōgozaimasu (読んでいただきありがとうございます) — Thank you for reading!*
+> *Yonde itadaki arigatogozaimasu: Thank you for reading.*
