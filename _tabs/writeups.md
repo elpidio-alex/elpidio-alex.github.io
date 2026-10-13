@@ -1,0 +1,88 @@
+---
+layout: page
+title: Writeups
+icon: fas fa-flag
+order: 6
+---
+
+Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag (CTF) challenges, vulnerable boxes, and security research.
+
+---
+
+### 🎯 Domains & Categories
+
+<div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-primary"><i class="fas fa-globe me-2"></i>Web Exploitation</h5>
+        <p class="card-text text-muted small">SQLi, SSRF, XSS, CSRF, IDOR, Authentication Bypass, and Business Logic flaws.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-success"><i class="fas fa-terminal me-2"></i>Binary & PWN</h5>
+        <p class="card-text text-muted small">Buffer Overflows, ROP chains, format strings, and shellcoding.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-warning"><i class="fas fa-search me-2"></i>Forensics & DFIR</h5>
+        <p class="card-text text-muted small">Memory dump analysis, PCAP packet inspection, disk images, and steganography.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-info"><i class="fas fa-lock me-2"></i>Cryptography</h5>
+        <p class="card-text text-muted small">RSA attacks, AES modes, weak randomness, classical ciphers, and hash cracking.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+---
+
+### 📝 Recent Writeups
+
+{% assign writeup_posts = site.posts | where_exp: "item", "item.categories contains 'Writeups' or item.tags contains 'writeup' or item.tags contains 'ctf'" %}
+
+{% if writeup_posts.size > 0 %}
+<ul class="list-unstyled">
+  {% for post in writeup_posts %}
+  <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+    <a href="{{ post.url | relative_url }}" class="fw-bold text-decoration-none">
+      <i class="fas fa-chevron-right me-2 text-muted small"></i>{{ post.title }}
+    </a>
+    <span class="text-muted small">{{ post.date | date: "%b %d, %Y" }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+> [!NOTE]
+> No write-up posts published yet!
+> 
+> To add a write-up, create a post in `_posts/` with:
+> ```yaml
+> ---
+> title: "CTF Name: Challenge Title"
+> date: 2026-10-13 12:00:00 +0000
+> categories: [Writeups, Web]
+> tags: [ctf, xss, sqli]
+> ---
+> ```
+> It will automatically show up here and in the [Categories](/categories/) list.
+{% endif %}
+
+---
+
+### 🌐 Platforms & Profiles
+
+* **Hack The Box:** Profile coming soon
+* **TryHackMe:** Profile coming soon
+* **Root-Me:** Profile coming soon
