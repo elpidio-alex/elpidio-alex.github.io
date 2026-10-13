@@ -13,6 +13,7 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 | Event / Competition | Category / Role | Placement / Result | Date |
 |:--------------------|:----------------|:-------------------|:-----|
+| **CSSCTF** ([ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)) | Jeopardy CTF | Participant / Solver | 2026 |
 | **National Cybersecurity Challenge** | CTF - Jeopardy / Attack-Defense | 🥇 1st Place | 2025 |
 | **University Cyber Battle** | Team Captain | 🥈 2nd Place | 2024 |
 | **Regional CTF Qualifier** | Web & Forensics | Top 10 Finalist | 2024 |

@@ -9,7 +9,36 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 ---
 
-### 🎯 Domains & Categories
+### 🏆 CTF Competitions & Events
+
+#### **CSSCTF (Cyber Security Sydney CTF)**
+> Platform: [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/) &nbsp;|&nbsp; Category: **Jeopardy CTF** &nbsp;|&nbsp; Focus: **Web, Binary Exploitation, Forensics, Cryptography, Reverse Engineering**
+
+An international competitive CTF organized by the Cyber Security Society at the University of Sydney, featuring challenging problem sets ranging from beginner-friendly forensics to hardened binary exploitation and web application flaws.
+
+{% assign cssctf_posts = site.posts | where_exp: "item", "item.categories contains 'CSSCTF' or item.tags contains 'cssctf'" %}
+
+{% if cssctf_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in cssctf_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-primary me-2">CSSCTF</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%b %d, %Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> [!TIP]
+> **CSSCTF Write-ups incoming!**  
+> Challenge solutions and detailed walk-throughs will be published below.
+{% endif %}
+
+---
+
+### 🎯 Challenge Categories & Domains
 
 <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
   <div class="col">
@@ -48,7 +77,7 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 ---
 
-### 📝 Recent Writeups
+### 📝 All Write-ups
 
 {% assign writeup_posts = site.posts | where_exp: "item", "item.categories contains 'Writeups' or item.tags contains 'writeup' or item.tags contains 'ctf'" %}
 
@@ -65,24 +94,14 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 </ul>
 {% else %}
 > [!NOTE]
-> No write-up posts published yet!
-> 
-> To add a write-up, create a post in `_posts/` with:
-> ```yaml
-> ---
-> title: "CTF Name: Challenge Title"
-> date: 2026-10-13 12:00:00 +0000
-> categories: [Writeups, Web]
-> tags: [ctf, xss, sqli]
-> ---
-> ```
-> It will automatically show up here and in the [Categories](/categories/) list.
+> Write-up posts will appear here once published.
 {% endif %}
 
 ---
 
-### 🌐 Platforms & Profiles
+### 🌐 Platforms & Archives
 
+* **CSSCTF:** [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)
 * **Hack The Box:** Profile coming soon
 * **TryHackMe:** Profile coming soon
 * **Root-Me:** Profile coming soon
