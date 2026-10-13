@@ -5,13 +5,13 @@ icon: fas fa-info-circle
 order: 7
 ---
 
-## Hello, I'm Elpidio Alexis 👋
+## Hello, I'm Elpidio Alexis
 
 I am a cybersecurity student and enthusiast with a focus on offensive security, penetration testing, CTF competitions, and secure systems architecture.
 
 ---
 
-### 🔍 Focus Areas
+### Focus Areas
 
 * **Penetration Testing & Red Teaming:** Network assessments, Active Directory enumeration, web application security.
 * **CTF Player:** Active competitor solving Web, Forensics, and Reverse Engineering challenges.
@@ -19,7 +19,7 @@ I am a cybersecurity student and enthusiast with a focus on offensive security, 
 
 ---
 
-### 🛠️ Technical Toolkit
+### Technical Toolkit
 
 * **Languages:** Python, Bash, JavaScript, Go, SQL
 * **Tools & Platforms:** Burp Suite, Nmap, Wireshark, Metasploit, Docker, Linux, Git
@@ -27,7 +27,7 @@ I am a cybersecurity student and enthusiast with a focus on offensive security, 
 
 ---
 
-### 📬 Connect With Me
+### Connect With Me
 
 * **GitHub:** [github.com/elpidio-alex](https://github.com/elpidio-alex)
 * **LinkedIn:** [linkedin.com/in/elpidio-alexis-amoussou](https://www.linkedin.com/in/elpidio-alexis-amoussou)

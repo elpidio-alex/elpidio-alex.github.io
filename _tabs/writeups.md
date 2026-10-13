@@ -9,7 +9,7 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 ---
 
-### 🏆 CTF Competitions & Events
+### CTF Competitions & Events
 
 #### **CSSCTF (Cyber Security Sydney CTF)**
 > Platform: [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/) &nbsp;|&nbsp; Category: **Jeopardy CTF** &nbsp;|&nbsp; Focus: **Web, Binary Exploitation, Forensics, Cryptography, Reverse Engineering**
@@ -38,7 +38,7 @@ An international competitive CTF organized by the Cyber Security Society at the 
 
 ---
 
-### 🎯 Challenge Categories & Domains
+### Challenge Categories & Domains
 
 <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
   <div class="col">
@@ -77,7 +77,7 @@ An international competitive CTF organized by the Cyber Security Society at the 
 
 ---
 
-### 📝 All Write-ups
+### All Write-ups
 
 {% assign writeup_posts = site.posts | where_exp: "item", "item.categories contains 'Writeups' or item.tags contains 'writeup' or item.tags contains 'ctf'" %}
 
@@ -99,7 +99,7 @@ An international competitive CTF organized by the Cyber Security Society at the 
 
 ---
 
-### 🌐 Platforms & Archives
+### Platforms & Archives
 
 * **CSSCTF:** [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)
 * **Hack The Box:** Profile coming soon

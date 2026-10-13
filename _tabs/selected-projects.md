@@ -9,7 +9,7 @@ A curated selection of security tools, development projects, and research experi
 
 ---
 
-### 🛡️ Security & Pentesting Tools
+### Security & Pentesting Tools
 
 #### **ReconAutomator**
 > High-speed subdomain enumeration and attack surface mapping tool.
@@ -22,7 +22,7 @@ A curated selection of security tools, development projects, and research experi
 
 ---
 
-### 🌐 Web & Application Security
+### Web & Application Security
 
 #### **Vulnerable Lab & CTF Challenge Builder**
 > Containerized vulnerable environments designed for student training and security workshops.
@@ -34,7 +34,7 @@ A curated selection of security tools, development projects, and research experi
 
 ---
 
-### ⚙️ Automation & Infrastructure
+### Automation & Infrastructure
 
 #### **Homelab & Active Directory Range**
 > An automated virtual lab environment simulating enterprise network topologies for red/blue teaming.

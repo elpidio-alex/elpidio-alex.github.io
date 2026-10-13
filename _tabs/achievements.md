@@ -9,13 +9,13 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 ---
 
-### 🏆 CTF & Security Competitions
+### CTF & Security Competitions
 
 | Event / Competition | Category / Role | Placement / Result | Date |
 |:--------------------|:----------------|:-------------------|:-----|
 | **CSSCTF** ([ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)) | Jeopardy CTF | Participant / Solver | 2026 |
-| **National Cybersecurity Challenge** | CTF - Jeopardy / Attack-Defense | 🥇 1st Place | 2025 |
-| **University Cyber Battle** | Team Captain | 🥈 2nd Place | 2024 |
+| **National Cybersecurity Challenge** | CTF - Jeopardy / Attack-Defense | 1st Place | 2025 |
+| **University Cyber Battle** | Team Captain | 2nd Place | 2024 |
 | **Regional CTF Qualifier** | Web & Forensics | Top 10 Finalist | 2024 |
 
 > [!TIP]
@@ -23,7 +23,7 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 ---
 
-### 📜 Certifications & Credentials
+### Certifications & Credentials
 
 * **Security Fundamentals & Practical Labs** — *In Progress / Verified*
 * **Network Defense & Penetration Testing** — *Hands-on Labs*
@@ -31,7 +31,7 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 ---
 
-### 🎖️ Community & Leadership
+### Community & Leadership
 
 * **Cybersecurity Club Member / Lead** — Mentoring newcomers, organizing CTF workshops, and preparing training sessions.
 * **Open Source Contributor** — Contributing security tools, scripts, and documentation for the infosec community.
