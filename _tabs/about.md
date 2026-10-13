@@ -30,5 +30,5 @@ I am a cybersecurity student and enthusiast with a focus on offensive security, 
 ### 📬 Connect With Me
 
 * **GitHub:** [github.com/elpidio-alex](https://github.com/elpidio-alex)
-* **LinkedIn:** *(Add your LinkedIn URL here)*
+* **LinkedIn:** [linkedin.com/in/elpidio-alexis-amoussou](https://www.linkedin.com/in/elpidio-alexis-amoussou)
 * **Email:** [amoussouelpidioalexis@gmail.com](mailto:amoussouelpidioalexis@gmail.com)
