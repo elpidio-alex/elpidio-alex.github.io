@@ -1,0 +1,7 @@
+# Names of the custom tabs, merged with the theme's own English locale.
+# Each key must be the lowercase `title` of the tab: the theme uses it for the browser title.
+
+tabs:
+  achievements: Achievements
+  selected projects: Selected Projects
+  writeups: Writeups
