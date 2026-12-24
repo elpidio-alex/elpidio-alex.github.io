@@ -16,7 +16,7 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 An international competitive CTF organized by the Cyber Security Society at the University of Sydney, featuring challenging problem sets ranging from beginner-friendly forensics to hardened binary exploitation and web application flaws.
 
-{% assign cssctf_posts = site.posts | where_exp: "item", "item.categories contains 'CSSCTF' or item.tags contains 'cssctf'" %}
+{% assign cssctf_posts = site.posts | where_exp: "item", "item.tags contains 'cssctf'" %}
 
 {% if cssctf_posts.size > 0 %}
 <div class="list-group mb-4">

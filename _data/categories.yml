@@ -1,0 +1,15 @@
+# Categories that always appear on the Categories page, even before they have a post.
+# Categories used by posts but missing here are still listed automatically.
+# A post joins a category through its front matter, for example: categories: [Achievements, Academic]
+
+- name: Achievements
+  children:
+    - Academic
+    - CTF Competitions
+    - Community
+
+- name: Projects
+
+- name: Writeups
+  children:
+    - CTF

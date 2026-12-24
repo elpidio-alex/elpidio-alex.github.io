@@ -1,7 +1,7 @@
 ---
 title: "CSSCTF 2026: The False Timeline (Forensics)"
 date: 2026-10-13 14:15:00 +0000
-categories: [Writeups, CSSCTF]
+categories: [Writeups, CTF]
 tags: [ctf, cssctf, forensics, dfir, incident-response, sqlite, timestomping, aes-gcm]
 image:
   path: /assets/img/posts/cssctf/the-false-timeline-challenge.png

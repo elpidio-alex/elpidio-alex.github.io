@@ -35,7 +35,7 @@ This document outlines mandatory rules and stylistic conventions for this projec
 ## 4. CTF Writeups Architecture
 
 * **Post Location:** Store writeup posts in `_posts/` with the filename convention `YYYY-MM-DD-event-challenge-name.md`.
-* **Front Matter Categories:** Always set categories as `[Writeups, <EVENT_NAME>]` (example: `[Writeups, CSSCTF]`).
+* **Front Matter Categories:** Always set categories as `[Writeups, CTF]` for CTF writeups, and add the event name as a tag (example: `cssctf`).
 * **Metadata Table:** Include a structured summary table at the beginning of each writeup (Event, Category, Difficulty, Points, Solves, Connection, Solved By).
 * **Author Handle:** Challenge solutions are solved by **5KY11D01** (Elpidio Alexis).
 * **Screenshots and Media:** Store all images in `assets/img/posts/<event_name>/` and reference them with responsive classes `{: .shadow .rounded-10 }`.
