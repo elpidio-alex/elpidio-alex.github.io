@@ -5,6 +5,7 @@
 - name: Achievements
   children:
     - Academic
+    - Certifications
     - CTF Competitions
     - Community
 
