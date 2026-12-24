@@ -138,8 +138,8 @@ class ChimeraVault:
         return self.M
 ```
 
-> [!NOTE]
 > The source defines a fallback fake flag `CSSCTF{I_4m_r0ck_f4k3}` for local testing. The remote instance provides the authentic flag.
+{: .prompt-info }
 
 ---
 

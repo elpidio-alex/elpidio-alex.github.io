@@ -42,8 +42,3 @@ A curated selection of security tools, development projects, and research experi
 * **Tech Stack:** `Proxmox` `Vagrant` `Ansible` `Terraform`
 * **Highlights:**
   * Domain controllers, vulnerable endpoints, and centralized SIEM logging.
-
----
-
-> Update your showcased projects directly in `_tabs/selected-projects.md`{: .filepath }.
-{: .prompt-tip }

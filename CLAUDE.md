@@ -59,4 +59,4 @@ Use Chirpy's kramdown syntax: a blockquote followed by `{: .prompt-tip }` (also 
 
 A push to `main` runs `.github/workflows/pages-deploy.yml`, which builds, runs html-proofer, and deploys to GitHub Pages. A broken internal link therefore blocks the deployment.
 
-Jekyll copies root files that are not listed under `exclude` in `_config.yml` to the public site. This currently includes `AGENTS.md`, `rule.md`, and this file, so keep private information out of them.
+Jekyll copies root files that are not listed under `exclude` in `_config.yml` to the public site. Add any new internal file to that list, as was done for `AGENTS.md`, `rule.md`, and this file.

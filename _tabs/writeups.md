@@ -31,9 +31,9 @@ An international competitive CTF organized by the Cyber Security Society at the 
   {% endfor %}
 </div>
 {% else %}
-> [!TIP]
 > **CSSCTF Write-ups incoming!**  
 > Challenge solutions and detailed walk-throughs will be published below.
+{: .prompt-tip }
 {% endif %}
 
 ---
@@ -93,8 +93,8 @@ An international competitive CTF organized by the Cyber Security Society at the 
   {% endfor %}
 </ul>
 {% else %}
-> [!NOTE]
 > Write-up posts will appear here once published.
+{: .prompt-info }
 {% endif %}
 
 ---

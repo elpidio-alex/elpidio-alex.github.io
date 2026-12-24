@@ -18,8 +18,8 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 | **University Cyber Battle** | Team Captain | 2nd Place | 2024 |
 | **Regional CTF Qualifier** | Web & Forensics | Top 10 Finalist | 2024 |
 
-> [!TIP]
 > Each competition write-up and key takeaway is documented in the [Writeups](/writeups/) section.
+{: .prompt-tip }
 
 ---
 
@@ -35,8 +35,3 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 * **Cybersecurity Club Member / Lead** : Mentoring newcomers, organizing CTF workshops, and preparing training sessions.
 * **Open Source Contributor** : Contributing security tools, scripts, and documentation for the infosec community.
-
----
-
-> Add or update your achievements in `_tabs/achievements.md`{: .filepath }.
-{: .prompt-info }
