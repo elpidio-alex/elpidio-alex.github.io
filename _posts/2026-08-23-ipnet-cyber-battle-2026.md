@@ -2,7 +2,7 @@
 title: "IPNET CYBER BATTLE 2026: From Outsiders to Champions"
 description: "Seven months after joining the club, I won a 24-hour team CTF with Chibrax2000. This is how it felt from the inside."
 date: 2026-08-23 20:00:00 +0000
-categories: [Achievements, Academic]
+categories: [Achievements, Academic, CTF Competitions]
 tags: [cyber-battle, ipnet, chibrax2000, steganography, teamwork, togo]
 image:
   path: /assets/img/posts/ipnet-cyber-battle-2026/cover.jpg
