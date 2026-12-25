@@ -296,11 +296,6 @@ Afterwards, talking with the other top teams, I learned how close it had been. T
 
 We lifted the trophy together, with Essowèréou Charles ASSIMTI, the president of the club, at our side. He created the club in 2024 and led the committee that organized this edition.
 
-![The team lifting the trophy together](/assets/img/posts/ipnet-cyber-battle-2026/trophy-1.jpg){: w="1400" h="1091" .shadow .rounded-10 }
-_Lifting the Cyber Battle 2026 trophy_
-
-And another moment from the same celebration:
-
 ![The team shouting with joy around the trophy](/assets/img/posts/ipnet-cyber-battle-2026/trophy-2.jpg){: w="1400" h="982" .shadow .rounded-10 }
 _Celebrating with the president of the club_
 

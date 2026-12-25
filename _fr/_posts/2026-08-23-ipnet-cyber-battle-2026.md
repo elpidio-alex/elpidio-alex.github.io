@@ -296,11 +296,6 @@ Plus tard, en discutant avec les autres équipes du haut du classement, j'ai app
 
 On a soulevé le trophée ensemble, avec Essowèréou Charles ASSIMTI, le président du club, à nos côtés. C'est lui qui a créé le club en 2024 et qui a dirigé le comité d'organisation de cette édition.
 
-![L'équipe soulève le trophée ensemble](/assets/img/posts/ipnet-cyber-battle-2026/trophy-1.jpg){: w="1400" h="1091" .shadow .rounded-10 }
-_On soulève le trophée du Cyber Battle 2026_
-
-Et un autre moment de la même célébration :
-
 ![L'équipe crie de joie autour du trophée](/assets/img/posts/ipnet-cyber-battle-2026/trophy-2.jpg){: w="1400" h="982" .shadow .rounded-10 }
 _La fête avec le président du club_
 
