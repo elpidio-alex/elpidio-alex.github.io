@@ -30,7 +30,7 @@ _Participants, organizers and guests of the 2026 edition_
 
 ## Three Outsiders
 
-Chibrax2000 was made up of Fendi, Dooom and me, 5KY11D01. We were all cybersecurity students: two of us in first year, one in second year.
+Chibrax2000 was made up of Fendi, Dooom and me, 5KY11D01, the team captain. We were all cybersecurity students: two of us in first year, one in second year.
 
 <div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
   <div class="col">
@@ -49,7 +49,7 @@ Chibrax2000 was made up of Fendi, Dooom and me, 5KY11D01. We were all cybersecur
       <div class="card-body text-center">
         <h5 class="card-title mt-0 mb-1">5KY11D01</h5>
         <p class="card-text small mb-1">Elpidio Alexis AMOUSSOU (me)</p>
-        <p class="card-text text-muted small mb-0">First-year student<br>Arena: Steganography</p>
+        <p class="card-text text-muted small mb-0">Team captain, first-year student<br>Virtuoso Arena: Steganography</p>
       </div>
     </div>
   </div>
@@ -59,7 +59,7 @@ Chibrax2000 was made up of Fendi, Dooom and me, 5KY11D01. We were all cybersecur
       <div class="card-body text-center">
         <h5 class="card-title mt-0 mb-1">Dooom</h5>
         <p class="card-text small mb-1">Tchamiye Lidao TCHENDIE</p>
-        <p class="card-text text-muted small mb-0">Second-year student<br>Arena: Web</p>
+        <p class="card-text text-muted small mb-0">Second-year student<br>Virtuoso Arena: Web</p>
       </div>
     </div>
   </div>
@@ -80,11 +80,63 @@ _My teammate Dooom taking the microphone during the workshop_
 ![Students listening to a talk during the workshop](/assets/img/posts/ipnet-cyber-battle-2026/workshop-audience.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _Listening to the talks with a few friends. I am second from the left, in the beige jacket_
 
+## The First Challenge: Logging In
+
+The CTF opened with a surprise. The organizers handed us the rules on a printed sheet, with a QR code next to them. We had the address of the platform, but no account. There was no way to register either, only a login form, and nobody had given us any credentials.
+
+That was the first challenge: find our own credentials to get onto the platform.
+
+After five minutes, a couple of teams were already in. Ten minutes later, there were four. We were still staring into space. I told myself something was off, took out my phone and thought: why not scan the QR code printed right there? I scanned it and landed on this image:
+
+![Chibrax2000 credentials sheet, with the emails and passwords hidden](/assets/img/posts/ipnet-cyber-battle-2026/team-credentials.jpg){: w="960" h="1280" .shadow .rounded-10 .w-50 }
+_Our credentials, behind the QR code. Emails and passwords are hidden_
+
+The answer had been in our hands from the start. It was a brilliant way to open a CTF. We logged in and started solving.
+
+From then on, we were almost never first on the scoreboard. We moved between second, third and fourth place.
+
+## Code Review: Three Minutes of Java
+
+The teams went in one at a time. A piece of code was projected in front of us, and we had three minutes to identify the flaw and explain how to patch it, with no computer and no AI. Each piece of code contained only one type of vulnerability.
+
+When our turn came, the code was in Java. I had never read Java in my life. I was a first-year student who knew Python, JavaScript and a little C, and I had prepared mostly for overflows: buffer overflow, integer overflow and the like.
+
+So we read the code anyway, and something caught my eye: a value that looked like a key. A month earlier, I had built a project with Supabase as its database, and I remembered secret keys starting with something like `sk`. I kept reading and saw what looked like an API key again. Since there was only one type of vulnerability to find, it had to be **hard-coded credentials**: secrets written directly in the source code.
+
+The idea looks like this. This is a simplified illustration, not the code from the competition:
+
+```java
+// Vulnerable: anyone who can read the code can read the secret
+private static final String API_KEY = "sk_xxxxxxxxxxxx";
+```
+
+I gave the vulnerability and the fix to Dooom, who presented them for the team:
+
+1. Move the secrets out of the code and into a `.env` file.
+2. Load them from there. In Python, for example, the `python-dotenv` library does this.
+3. Add `.env` to `.gitignore`, so that the secrets are never committed to GitHub.
+
+```python
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.environ["API_KEY"]
+```
+
+### How I Had Prepared
+
+I had revised for this round with Claude. We went through 25 vulnerabilities and how to recognize and patch each of them: IDOR, SSRF, CSRF, SQL injection, command injection, RCE, buffer and integer overflows, reflected and stored XSS, and others.
+
+Hard-coded credentials were not among the ones I had studied. But before the round, I also asked Claude to build me a small interactive game in a single HTML file, with code review simulations in many languages. It included hard-coded credentials on its own, without my asking. That is exactly what came up.
+
+When we got the points, the first thing I said was: "Thank you, Claude."
+
 ## The Virtuoso Arena
 
-The main CTF ran for the full 24 hours, with several live rounds alongside it. One of them was the Virtuoso Arena. For each selected category, every team sent one specialist. The specialists all faced the same challenge, away from their teammates and without any AI. The first three to solve it earned bonus points for their team.
+Next came the Virtuoso Arena. For each selected category, every team sent one specialist. The specialists all faced the same challenge, away from their teammates and without any AI. The first three to solve it earned bonus points for their team.
 
-Dooom represented us in the web category.
+Dooom went first, for the web category.
 
 ![Dooom and other players concentrating on their laptops during the web round](/assets/img/posts/ipnet-cyber-battle-2026/arena-web.jpg){: w="1400" h="1052" .shadow .rounded-10 }
 _The web round of the Virtuoso Arena. Dooom is on the right_
@@ -115,7 +167,7 @@ Once the header is back, the file opens as a normal image and the usual steganog
 steghide extract -sf image.jpg
 ```
 
-The second half beat everyone. Not a single player in the arena found it. The clue was on the competition website, outside the file we were given.
+The second half beat everyone. Not a single player in the Virtuoso Arena found it. The clue was on the competition website, outside the file we were given.
 
 > Lesson learned: in steganography, the challenge is not always inside the file you are given. Look at everything around it too.
 {: .prompt-tip }
@@ -123,29 +175,29 @@ The second half beat everyone. Not a single player in the arena found it. The cl
 ![Players at their laptops, with me in the center](/assets/img/posts/ipnet-cyber-battle-2026/arena-steganography-2.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _The steganography round again. I am in the center_
 
-## Code Review and Lockpicking
+## Lockpicking
 
-Two other live rounds had nothing to do with the usual CTF board.
+Fendi closed the live rounds with lockpicking. There was no terminal and no command to run, only a real lock to open by hand. Fendi opened it and brought 100 points back to the team.
 
-**Code Review** was a team effort. We stood in front of the jury with a piece of vulnerable code and three minutes to find the flaws, name them and explain how to fix them, with no computer and no AI. I found the vulnerabilities, and Dooom did the talking for the team.
+## A Long Night
 
-**Lockpicking** was Fendi's moment. There was no terminal and no command to run, only a real lock to open by hand. Fendi opened it and brought 100 points back to the team.
+Then there was the night, and sleep catching up with us. At two or three in the morning, Dooom and I left the building and went for a walk to clear our heads. Then we came back and carried on.
 
-## The Moment We Believed It
+One thing is certain: the food was good. Hats off to our president, Charles ASSIMTI, for that.
 
-We had come to learn. Then, towards the end, we realized that we could actually win.
+## The Last Hour
 
-The final gap was small:
+When I came back from the steganography round, our team had dropped to **8th place**, with about an hour left.
 
-| Rank | Team | Points |
-|:---|:---|:---|
-| **1st** | **Chibrax2000** | **2765** |
-| 2nd | n0_m3Rcy | 2675 |
-| 3rd | Cyber_Rangers | 2575 |
+We started solving whatever we could. There was no coordination anymore, and we did not even know who was solving what. Everyone took what they could solve. Then the organizers froze the scoreboard, and nobody could see the ranking.
 
-Ninety points separated us from second place after 24 hours.
+In my head, we were third.
 
-When they announced that we had won, I could not hold it in. These two photos say it better than I can.
+They announced the third place. It was not us. They announced the second place. It was not us either: it was the team I expected to finish first. So who had won? I thought that a team from outside the top five must have climbed all the way up.
+
+Then they called our name.
+
+I could not hold it in. These two photos say it better than I can.
 
 ![Laughing with joy after the announcement](/assets/img/posts/ipnet-cyber-battle-2026/victory-reaction-1.jpg){: w="1400" h="931" .shadow .rounded-10 }
 _Right after the announcement_
@@ -154,6 +206,14 @@ _Right after the announcement_
 _I really did not expect it_
 
 By the grace of God, the outsiders had won.
+
+| Rank | Team | Points |
+|:---|:---|:---|
+| **1st** | **Chibrax2000** | **2765** |
+| 2nd | n0_m3Rcy | 2675 |
+| 3rd | Cyber_Rangers | 2575 |
+
+Ninety points separated us from second place after 24 hours. Afterwards, talking with the other top teams, I learned how close it had been: there was one more 90-point challenge for which they had found the flag, but time ran out before they could submit it. That one challenge made the difference.
 
 ## Lifting the Trophy
 
@@ -165,28 +225,38 @@ _Lifting the Cyber Battle 2026 trophy_
 ![The team shouting with joy around the trophy](/assets/img/posts/ipnet-cyber-battle-2026/trophy-2.jpg){: w="1400" h="982" .shadow .rounded-10 }
 _Celebrating with the president of the club_
 
-Along with the trophy and the medals, the first prize included:
+Along with the trophy, the medals and the certificates, the first prize included:
 
 * A cheque for 100,000 FCFA
-* Three annual Hack The Box Pro Labs and VIP+ subscriptions
-* The champions' T-shirts
+* A one-month Hack The Box VIP subscription and a Hack The Box Pro Lab
+* A one-month Hackviser VIP+ subscription
+* Two vouchers for Hackviser's CAPT certification (Certified Associate Penetration Tester)
+* A 50% discount on Hackviser's CWSE certification
 
 ![The team holding the cheque, the trophy and the certificates](/assets/img/posts/ipnet-cyber-battle-2026/prizes-1.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _The cheque, the trophy and our certificates_
 
 ![The team with two members of the organization, holding the first prize](/assets/img/posts/ipnet-cyber-battle-2026/prizes-2.jpg){: w="1400" h="861" .shadow .rounded-10 }
-_With two members of the event staff_
+_With two members of the event staff: Jennifer, on the far left, and Major, on the far right_
+
+Jennifer and Major are also our classmates. They looked after the audio, among other things, and they helped us feel at ease. In a 24-hour competition, seeing familiar faces on the staff really helps.
+
+![Participants and organizers celebrating together after the results](/assets/img/posts/ipnet-cyber-battle-2026/final-group.jpg){: w="1400" h="933" .shadow .rounded-10 }
+_All together at the end of the CTF_
 
 ## What I Take Away
 
 * **Experience is not everything.** I had seven months of CTF behind me, and we finished ahead of people who had been at it for years.
 * **Coming to learn is a good strategy.** We came for the experience and left with the first prize.
-* **A team is more than three individuals.** Fendi opened the lock, Dooom took the web arena and spoke for us, and I handled the steganography and the code review. Each of us brought something the others needed.
+* **Look at what is right in front of you.** Our first challenge was solved by scanning a QR code we had been holding all along.
+* **A team is more than three individuals.** We started the CTF together and did the code review together: I found the vulnerability and Dooom presented it. Then Dooom took the web round of the Virtuoso Arena, I took the steganography round, and Fendi finished with the lockpicking.
 
-Thank you to Fendi and Dooom, to the IPNET CYBER CLUB, and to everyone who kept the event running for 24 hours.
+Thank you to Fendi and Dooom, to Jennifer and Major, to the IPNET CYBER CLUB, and to everyone who kept the event running for 24 hours.
+
+Thank you also to **n0_m3Rcy** and **Cyber_Rangers**, who completed the top three. When we play CTFs, it is usually these same three teams at the top, and only the order changes. They are friends, like the players in all ten teams: we all knew each other from the club long before this competition.
 
 ## Further Reading
 
-The facts about the format, the scores and the prizes come from the organizer's own account, which covers the whole event in much more detail: [IPNET CYBER BATTLE 2026: Building a 24-Hour University CTF](https://assimti-charles.tech/posts/ipnet-cyber-battle-2026/), by Essowèréou Charles ASSIMTI.
+The facts about the format and the scores come from the organizer's own account, which covers the whole event in much more detail: [IPNET CYBER BATTLE 2026: Building a 24-Hour University CTF](https://assimti-charles.tech/posts/ipnet-cyber-battle-2026/), by Essowèréou Charles ASSIMTI.
 
 _Photos: IPNET CYBER BATTLE_
