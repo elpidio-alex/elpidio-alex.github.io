@@ -209,6 +209,7 @@ exclude:
   - AGENTS.md
   - CLAUDE.md
   - rule.md
+  - PROJECT_STATUS.md
   - LICENSE
   - purgecss.js
   - "*.config.js"

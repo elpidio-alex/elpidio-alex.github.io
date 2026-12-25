@@ -2,6 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Current state
+
+`PROJECT_STATUS.md` at the repository root records where the blog stands right now: what is published, the
+site configuration decisions already made, and the content still pending. Read it first, and update it
+whenever the site's state changes.
+
 ## Mandatory rules
 
 The project rules live in `rule.md` and are imported here. They cover language, forbidden characters, writeup structure, and the commit-and-push workflow.

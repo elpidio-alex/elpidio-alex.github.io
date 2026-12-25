@@ -1,0 +1,81 @@
+# Project status
+
+Internal progress and handoff notes for this blog. Not published (listed in `_config.yml` `exclude`).
+Keep it in English, like the other internal docs. Update it whenever the site's state changes.
+
+Last updated: 2026-12-25.
+
+## What this is
+
+Personal cybersecurity blog of AMOUSSOU Elpidio Alexis (handle `5KY11D01`), built with Jekyll + the
+jekyll-theme-chirpy gem. Bilingual: English at the root, French under `/fr/`. Repository is private and
+stays private. Hosting and deployment are on hold until the content is finished; do not raise them until
+the user does.
+
+The rules that govern all work are in `rule.md` and `CLAUDE.md` (read both first):
+- All conversation with the user is in French; repo files outside the French site are in English.
+- No emojis and no em/en dashes anywhere (content, commits, file names, chat).
+- Every content change is made in both languages, each hand-written, never raw machine translation.
+- Commit messages are conventional, English, pushed to `origin/main`.
+
+## How to run and check locally
+
+```bash
+bundle exec jekyll serve --livereload --host 127.0.0.1 --port 4000   # local site (restart after _config.yml changes)
+bash tools/test.sh                                                    # production build + html-proofer (full check, same as CI)
+```
+
+On Windows, html-proofer needs a `libcurl.dll` on the DLL search path (local setup issue, not a content error).
+
+## Current content
+
+Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names):
+
+- `2026-08-23-ipnet-cyber-battle-2026` : main event article, "From Outsiders to Champions".
+  Categories `[Achievements, Academic, CTF Competitions]`. Shown on the home feed. Links to the four
+  write-ups below.
+- `2026-08-24-ipnet-cyber-battle-ekpe-connect` (Web), `-trust-the-process` (Misc), `-suivi-colis` (Pwn),
+  `-le-defi-des-evala` (Reverse) : the four IPNET CYBER BATTLE 2026 challenge write-ups.
+  Categories `[Writeups, CTF]`, tag `ipnet-cyber-battle`, `hidden: true`.
+- `2026-10-13-cssctf-the-false-timeline` (Forensics), `2026-10-13-cssctf-chimera-vault` (Cryptography) :
+  the two CSSCTF 2026 write-ups. Tag `cssctf`, `hidden: true`.
+
+Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`).
+
+## Site configuration decisions already made
+
+- **Bilingual build:** `_plugins/bilingual.rb` builds English then French (`_config.fr.yml`,
+  `_fr/_posts`, `_fr/_tabs`). Language switch in the top bar (`_includes/lang-switch.html`,
+  `_includes/topbar.html`, `_includes/metadata-hook.html`). French categories in `_data/categories_fr.yml`,
+  French labels in `_data/locales/fr-FR.yml`.
+- **Sidebar:** the Writeups tab is hidden from the sidebar (`_includes/sidebar.html` skips `/writeups/`),
+  but the page stays reachable by URL and from the Achievements pages. Sidebar shows: Home, Categories,
+  Tags, Archives, Achievements, Selected Projects, About.
+- **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups and (future)
+  certification posts carry `hidden: true`, so the home shows only the main posts. They still appear on
+  the Writeups page, in Archives, and under their categories.
+- **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: CSSCTF
+  (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
+- **Author / footer:** `social.name` in `_config.yml` is "AMOUSSOU Elpidio Alexis" (footer owner and
+  default post author).
+
+## Pending work (waiting on content from the user)
+
+The following are not done yet. The site currently shows sample or placeholder content for some of them.
+
+- **Kamina Radio (crypto)** : the fifth IPNET write-up. Only the challenge description was written in the
+  user's Notion export, no solution, so it was not published. Publish it once the user provides the
+  resolution (source export is the Notion `CyberBattle 2026 5KY11D01` block).
+- **Certifications** : no certification posts yet. The Certifications sub-category is empty on purpose.
+  New certification posts must carry `hidden: true`.
+- **Selected Projects** : current entries are sample content, to be replaced by the user's real projects.
+- **Community / Achievements** : real community entries still to come.
+- **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
+  `writeups.md` and its French counterpart, filtered by an event tag).
+- **Profiles** : Hack The Box, TryHackMe and Root-Me profile links are "coming soon" placeholders in
+  `writeups.md`.
+
+## Git
+
+Branch `main`, pushed to `origin/main` (`https://github.com/elpidio-alex/www.elpidio.site.git`).
+`.claude/` is local only and intentionally never committed. `.claude/launch.json` is local only too.
