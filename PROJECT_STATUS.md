@@ -49,7 +49,8 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
   `_includes/topbar.html`, `_includes/metadata-hook.html`). French categories in `_data/categories_fr.yml`,
   French labels in `_data/locales/fr-FR.yml`.
 - **Sidebar:** the Writeups tab is hidden from the sidebar (`_includes/sidebar.html` skips `/writeups/`),
-  but the page stays reachable by URL and from the Achievements pages. Sidebar shows: Home, Categories,
+  but the page stays reachable by URL and from the Achievements pages. Final decision of the user
+  (2026-12-25): keep the page, out of the menu. Sidebar shows: Home, Categories,
   Tags, Archives, Achievements, Selected Projects, About.
 - **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
   `hidden: true`, so the home shows only the main posts. They still appear on
@@ -70,8 +71,6 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 
 The following are not done yet. The site currently shows sample or placeholder content for some of them.
 
-- **Writeups tab** : hidden from the sidebar for now. The user is considering removing the page
-  altogether and will decide; do not remove it before that.
 - **Selected Projects** : current entries are sample content, to be replaced by the user's real projects.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
