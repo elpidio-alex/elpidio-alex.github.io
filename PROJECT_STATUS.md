@@ -37,8 +37,13 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
 - `2026-08-24-ipnet-cyber-battle-ekpe-connect` (Web), `-trust-the-process` (Misc), `-suivi-colis` (Pwn),
   `-le-defi-des-evala` (Reverse) : the four IPNET CYBER BATTLE 2026 challenge write-ups.
   Categories `[Writeups, IPNET CYBER BATTLE 2026]`, tag `ipnet-cyber-battle`, `hidden: true`.
-- `2026-10-13-cssctf-the-false-timeline` (Forensics), `2026-10-13-cssctf-chimera-vault` (Cryptography) :
-  the two CSSCTF 2026 write-ups. Categories `[Writeups, CSSCTF 2026]`, tag `cssctf`, `hidden: true`.
+- Nine CSSCTF 2026 write-ups, all `2026-10-13-cssctf-*`, categories `[Writeups, CSSCTF 2026]`, tag
+  `cssctf`, `hidden: true`: `the-false-timeline` (Forensics), `chimera-vault` (Cryptography),
+  `echoes-of-the-relay` (Forensics), `ghost-frequency` (Forensics), `severed-symmetry` (Cryptography),
+  `silicon-snare` (Reverse), `maintenance-log` (Pwn), `flappy-board` (Reverse), `prince-walk` (Reverse).
+  `maintenance-log` and `prince-walk` are published without their flag (not kept), as the user chose.
+  Generated from the user's French drafts (`Sidney CSS CTF.zip`): hand-written FR, professional-English EN,
+  emojis, long dashes and personal paths removed.
 - `2026-10-13-cssctf-2026` : CSSCTF event article (training for Togo's national CTF, 82nd of 799 on
   CTFtime). Categories `[Achievements, CTF Competitions]`, on the home feed. Its tag is `css-ctf`, not
   `cssctf`, so that it is not listed among the write-ups.
@@ -76,9 +81,6 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 
 The following are not done yet. The site currently shows sample or placeholder content for some of them.
 
-- **Remaining CSSCTF write-ups** : the user supplied seven more drafts (Ghost Frequency, Echoes of the
-  Relay, Severed Symmetry, Silicon Snare, Maintenance Log, Flappy Board, prince_walk). Not published yet.
-  Once they are, add them to the write-up list of the CSSCTF article.
 - **Selected Projects** : current entries are sample content, to be replaced by the user's real projects.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
