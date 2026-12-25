@@ -12,7 +12,6 @@ tags: [ctf, ipnet-cyberclub, stegano]
 |:---|:---|
 | **Événement** | IPNET Cyberclub |
 | **Catégorie** | Stéganographie |
-| **Difficulté** | Facile |
 | **Flag** | `IPNET{g00d_w4y_to_encode_4_m41l_m3ss4g3}` |
 | **Résolu par** | **5KY11D01** |
 
