@@ -748,10 +748,6 @@ if __name__ == "__main__":
     main()
 ~~~~
 
-## Résumé
-
-La clé secrète est absente, mais la clé publique garde une empreinte de sa structure. Les 4 vinaigres peuvent être essayés, et les 12 huiles deviennent linéaires une fois ces vinaigres fixés. Cette propriété suffit à ouvrir la boîte.
-
 ## La logique du challenge
 
 Le challenge repose sur une mauvaise utilisation d'un schéma multivarié : l'absence de termes huile-huile dans le second étage rend le système linéaire une fois les vinaigres fixés. La clé publique, censée masquer cette structure, en garde l'empreinte dans ses coefficients de degré 4 et dans les noyaux de ses matrices hessiennes.

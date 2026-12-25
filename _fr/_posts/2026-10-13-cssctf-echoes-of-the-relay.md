@@ -236,10 +236,6 @@ Le script affiche les fichiers contenus dans l’archive, le texte de la transmi
 
 **CSSCTF{d3l3t3d_d03snt_m34n_g0n3}**
 
-## Résumé en une phrase
-
-Le message n’avait pas disparu : il était dans un ZIP caché après la fin du PNG, et la note de l’opérateur donnait le mot de passe pour l’ouvrir.
-
 ## La logique du challenge
 
 Le challenge illustre un principe clé en forensique : supprimer ou cacher un fichier ne détruit pas ses octets. L'archive est stockée dans l'espace de l'image situé après le marqueur de fin du PNG (IEND), là où les outils classiques ne regardent pas, et le mot de passe traîne en clair dans une note.

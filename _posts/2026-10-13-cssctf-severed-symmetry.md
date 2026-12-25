@@ -748,10 +748,6 @@ if __name__ == "__main__":
     main()
 ~~~~
 
-## Summary
-
-The secret key is absent, but the public key keeps a fingerprint of its structure. The 4 vinegar values can be tried, and the 12 oil values become linear once those vinegar values are fixed. This property is enough to open the box.
-
 ## The logic behind the challenge
 
 The challenge hinges on a misuse of a multivariate scheme: the lack of oil-oil terms in the second stage makes the system linear once the vinegar values are fixed. The public key, meant to hide this structure, keeps its fingerprint in the degree-4 coefficients and in the kernels of its Hessian matrices.

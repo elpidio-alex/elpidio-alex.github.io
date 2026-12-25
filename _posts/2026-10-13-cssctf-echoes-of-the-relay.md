@@ -236,10 +236,6 @@ The script prints the files held in the archive, the text of the transmission, t
 
 **CSSCTF{d3l3t3d_d03snt_m34n_g0n3}**
 
-## One-sentence summary
-
-The message had not vanished: it was in a ZIP hidden after the end of the PNG, and the operator note gave the password to open it.
-
 ## The logic behind the challenge
 
 The challenge illustrates a key forensic principle: deleting or hiding a file does not destroy its bytes. The archive is stored in the region of the image after the PNG end marker (IEND), where standard tools do not look, and the password is left in clear in a note.
