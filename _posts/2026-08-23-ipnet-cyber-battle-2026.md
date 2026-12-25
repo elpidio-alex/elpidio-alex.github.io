@@ -65,6 +65,9 @@ Chibrax2000 was made up of Fendi, Dooom and me, 5KY11D01, the team captain. We w
   </div>
 </div>
 
+![Official Chibrax2000 poster with the names and handles of the three members](/assets/img/posts/ipnet-cyber-battle-2026/team-poster.jpg){: w="1280" h="1156" .shadow .rounded-10 }
+_The official team poster for the 3rd edition_
+
 ![The three members of Chibrax2000 in front of the event banner](/assets/img/posts/ipnet-cyber-battle-2026/chibrax2000-team.jpg){: w="1400" h="958" .shadow .rounded-10 }
 _Chibrax2000, from left to right: Fendi, me and Dooom_
 
