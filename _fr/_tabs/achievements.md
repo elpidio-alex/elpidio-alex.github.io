@@ -23,9 +23,15 @@ Les étapes marquantes de mon parcours en cybersécurité : compétitions, CTF, 
 
 ### Certifications et attestations
 
-* **Fondamentaux de la sécurité et labs pratiques** : *En cours / Vérifié*
-* **Défense réseau et tests d'intrusion** : *Labs pratiques*
-* **Administration Linux et systèmes** : *Pratique avancée*
+Un clic sur un certificat permet de l'agrandir.
+
+#### Formations et certifications
+
+{% include certifications.html group="training" %}
+
+#### Événements et compétitions
+
+{% include certifications.html group="participation" %}
 
 ---
 

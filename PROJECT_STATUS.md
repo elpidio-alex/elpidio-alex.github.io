@@ -51,11 +51,18 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 - **Sidebar:** the Writeups tab is hidden from the sidebar (`_includes/sidebar.html` skips `/writeups/`),
   but the page stays reachable by URL and from the Achievements pages. Sidebar shows: Home, Categories,
   Tags, Archives, Achievements, Selected Projects, About.
-- **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups and (future)
-  certification posts carry `hidden: true`, so the home shows only the main posts. They still appear on
+- **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
+  `hidden: true`, so the home shows only the main posts. They still appear on
   the Writeups page, in Archives, and under their categories.
 - **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: CSSCTF
   (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
+- **Certifications:** no posts, by the user's choice. They are a gallery on the Achievements pages, built by
+  `_includes/certifications.html` from `_data/certifications.yml`, with images in
+  `assets/img/certifications/`. To add one, drop the image there and add an entry to the data file.
+- **Favicon:** the user's photo, cropped from `assets/img/avatar.jpg`, in `assets/img/favicons/` (same file
+  names as the theme's, which they override).
+- **IPNET write-ups:** the four published ones are final. Kamina Radio (crypto) is dropped: the user has no
+  solution for it and the competition platform is closed.
 - **Author / footer:** `social.name` in `_config.yml` is "AMOUSSOU Elpidio Alexis" (footer owner and
   default post author).
 
@@ -63,11 +70,8 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 
 The following are not done yet. The site currently shows sample or placeholder content for some of them.
 
-- **Kamina Radio (crypto)** : the fifth IPNET write-up. Only the challenge description was written in the
-  user's Notion export, no solution, so it was not published. Publish it once the user provides the
-  resolution (source export is the Notion `CyberBattle 2026 5KY11D01` block).
-- **Certifications** : no certification posts yet. The Certifications sub-category is empty on purpose.
-  New certification posts must carry `hidden: true`.
+- **Writeups tab** : hidden from the sidebar for now. The user is considering removing the page
+  altogether and will decide; do not remove it before that.
 - **Selected Projects** : current entries are sample content, to be replaced by the user's real projects.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in

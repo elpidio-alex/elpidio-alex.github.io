@@ -23,9 +23,15 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 ### Certifications & Credentials
 
-* **Security Fundamentals & Practical Labs** : *In Progress / Verified*
-* **Network Defense & Penetration Testing** : *Hands-on Labs*
-* **Linux & Systems Administration** : *Advanced Practice*
+Select a certificate to enlarge it.
+
+#### Training and certifications
+
+{% include certifications.html group="training" %}
+
+#### Events and competitions
+
+{% include certifications.html group="participation" %}
 
 ---
 

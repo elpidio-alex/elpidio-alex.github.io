@@ -1,0 +1,33 @@
+{%- comment -%}
+  Grid of certificates from `_data/certifications.yml`. A click enlarges the image.
+  Usage: include certifications.html group="training"
+{%- endcomment -%}
+{%- assign french = false -%}
+{%- if site.lang contains 'fr' -%}{%- assign french = true -%}{%- endif -%}
+{%- assign months = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ',' -%}
+{%- assign entries = site.data.certifications[include.group] | sort: 'date' | reverse -%}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 mb-4 certifications">
+  {%- for entry in entries -%}
+    {%- assign title = entry.title -%}
+    {%- assign date = entry.date | date: '%B %Y' -%}
+    {%- if french -%}
+      {%- assign title = entry.fr.title | default: entry.title -%}
+      {%- assign month = entry.date | date: '%-m' | minus: 1 -%}
+      {%- assign year = entry.date | date: '%Y' -%}
+      {%- assign date = months[month] | append: ' ' | append: year -%}
+    {%- endif -%}
+    <div class="col">
+      <div class="card h-100 p-2">
+        <img src="/assets/img/certifications/{{ entry.image }}.jpg" alt="{{ title | escape }}">
+        <div class="px-1 pt-2">
+          <strong class="d-block">{{ title | escape }}</strong>
+          <span class="text-muted small">{{ entry.issuer | escape }}<br>{{ date }}</span>
+        </div>
+      </div>
+    </div>
+  {%- endfor -%}
+</div>
+<style>
+  .certifications .img-link { display: block; }
+  .certifications img { width: 100%; aspect-ratio: 7 / 5; object-fit: contain; }
+</style>

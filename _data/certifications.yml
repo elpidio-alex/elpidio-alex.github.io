@@ -1,0 +1,84 @@
+# Certificates shown on the Achievements page, by `_includes/certifications.html`.
+# Each `image` is a file name in `assets/img/certifications/`, without the .jpg extension.
+# `fr` holds the French wording when it differs. Entries are sorted by date, newest first.
+
+training:
+  - title: "Microsoft Applied Skills: Administer Active Directory Domain Services"
+    issuer: Microsoft
+    date: 2026-06-21
+    image: microsoft-active-directory
+    fr:
+      title: "Microsoft Applied Skills : Administrer Active Directory Domain Services"
+
+  - title: AWS Security - Encryption Fundamentals
+    issuer: AWS Training & Certification
+    date: 2026-03-07
+    image: aws-encryption-fundamentals
+
+  - title: Cybersecurity for Businesses - The Fundamental Edition
+    issuer: CodeRed
+    date: 2026-01-14
+    image: codered-cybersecurity-for-businesses
+
+  - title: Introduction to SQL
+    issuer: DataCamp
+    date: 2026-07-14
+    image: datacamp-introduction-to-sql
+
+  - title: English for IT 1
+    issuer: Cisco Networking Academy, OpenEDG
+    date: 2026-03-21
+    image: cisco-english-for-it-1
+
+  - title: English for IT 2
+    issuer: Cisco Networking Academy, OpenEDG
+    date: 2026-03-21
+    image: cisco-english-for-it-2
+
+  - title: IT Customer Support Basics
+    issuer: Cisco Networking Academy
+    date: 2026-03-07
+    image: cisco-it-customer-support-basics
+
+  - title: MIABE Hackathon 2026, training phase
+    issuer: MIABE Hackathon
+    date: 2026-03-05
+    image: miabe-hackathon-2026
+    fr:
+      title: MIABE Hackathon 2026, phase de formation
+
+  - title: Python Essentials 1
+    issuer: Cisco Networking Academy
+    date: 2026-02-10
+    image: cisco-python-essentials-1
+
+  - title: JavaScript Essentials 1
+    issuer: Cisco Networking Academy
+    date: 2026-02-03
+    image: cisco-javascript-essentials-1
+
+  - title: Computer Hardware Basics
+    issuer: Cisco Networking Academy, IPNET
+    date: 2025-12-01
+    image: cisco-computer-hardware-basics
+    fr:
+      title: Les bases du matériel informatique
+
+participation:
+  - title: HackTheWeb CTF 2026
+    issuer: Peshawar Pentesters
+    date: 2026-12-05
+    image: hacktheweb-ctf-2026
+
+  # The certificate carries no date: this is the date of the CSSCTF write-ups.
+  - title: "CSSCTF 2026: Return of Nexus"
+    issuer: Cybersecurity Society Sydney
+    date: 2026-10-13
+    image: cssctf-2026
+    fr:
+      title: "CSSCTF 2026 : Return of Nexus"
+
+  - title: PyCon Togo 2026
+    issuer: PyCon Togo
+    date: 2026-08-30
+    image: pycon-togo-2026
