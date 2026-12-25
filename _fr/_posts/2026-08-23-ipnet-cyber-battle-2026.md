@@ -319,6 +319,15 @@ Jennifer et Majoie sont aussi nos camarades de classe. Elles étaient hôtesses 
 ![Participants et organisateurs fêtent ensemble la fin de la compétition après les résultats](/assets/img/posts/ipnet-cyber-battle-2026/final-group.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _Tous ensemble à la fin du CTF_
 
+## Les writeups des challenges
+
+J'ai écrit des solutions détaillées pour plusieurs des challenges, pendant et après l'événement. Voici celles que j'ai eu le temps de finir avant la fermeture de la plateforme de la compétition :
+
+* [Ekpe Connect (Web)](/fr/posts/ipnet-cyber-battle-ekpe-connect/) : un Spring Boot Actuator laissé ouvert, menant à une injection SpEL et à la lecture arbitraire de fichiers.
+* [Trust the Process (Misc)](/fr/posts/ipnet-cyber-battle-trust-the-process/) : reconnaître et casser un hash MD5.
+* [Suivi Colis (Pwn)](/fr/posts/ipnet-cyber-battle-suivi-colis/) : une fuite par format string contourne un stack canary, puis un buffer overflow fait un ret2win.
+* [Le Defi des Evala (Reverse)](/fr/posts/ipnet-cyber-battle-le-defi-des-evala/) : un flag encodé en XOR avec une clé fixe, récupéré en statique sans exécuter le binaire.
+
 ## Ce que je retiens
 
 * **L'expérience ne fait pas tout.** J'avais sept mois de CTF derrière moi, et on a fini devant des gens qui en faisaient depuis des années. Être débutant n'est pas une raison pour rester chez soi.

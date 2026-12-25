@@ -38,6 +38,32 @@ An international competitive CTF organized by the Cyber Security Society at the 
 
 ---
 
+#### **IPNET CYBER BATTLE 2026**
+> Event: [IPNET CYBER BATTLE 2026](/posts/ipnet-cyber-battle-2026/) &nbsp;|&nbsp; Organizer: **IPNET CYBER CLUB** &nbsp;|&nbsp; Focus: **Web, Pwn, Reverse, Misc**
+
+The 24-hour university CTF my team Chibrax2000 won. These are the challenge write-ups I had time to finish before the competition platform was closed.
+
+{% assign ipnet_posts = site.posts | where_exp: "item", "item.tags contains 'ipnet-cyber-battle'" %}
+
+{% if ipnet_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in ipnet_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-success me-2">IPNET</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%b %d, %Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **IPNET CYBER BATTLE write-ups incoming!**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 ### Challenge Categories & Domains
 
 <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">

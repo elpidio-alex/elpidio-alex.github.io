@@ -319,6 +319,15 @@ At the end of the CTF, we also took a photo all together: players, organizers an
 ![Participants and organizers celebrating together after the results](/assets/img/posts/ipnet-cyber-battle-2026/final-group.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _All together at the end of the CTF_
 
+## The Challenge Write-ups
+
+I wrote detailed solutions for several of the challenges during and after the event. These are the ones I had time to finish before the competition platform was taken offline:
+
+* [Ekpe Connect (Web)](/posts/ipnet-cyber-battle-ekpe-connect/): a Spring Boot Actuator left open, leading to a SpEL injection and arbitrary file read.
+* [Trust the Process (Misc)](/posts/ipnet-cyber-battle-trust-the-process/): recognising and cracking an MD5 hash.
+* [Suivi Colis (Pwn)](/posts/ipnet-cyber-battle-suivi-colis/): a format string leak defeats a stack canary, then a buffer overflow does a ret2win.
+* [Le Defi des Evala (Reverse)](/posts/ipnet-cyber-battle-le-defi-des-evala/): a flag XOR-encoded with a fixed key, recovered statically without running the binary.
+
 ## What I Take Away
 
 * **Experience is not everything.** I had seven months of CTF behind me, and we finished ahead of people who had been at it for years. Being a beginner is not a reason to stay at home.

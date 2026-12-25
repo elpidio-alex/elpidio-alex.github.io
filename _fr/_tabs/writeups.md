@@ -38,6 +38,32 @@ Un CTF international organisé par la Cyber Security Society de l'université de
 
 ---
 
+#### **IPNET CYBER BATTLE 2026**
+> Événement : [IPNET CYBER BATTLE 2026](/fr/posts/ipnet-cyber-battle-2026/) &nbsp;|&nbsp; Organisateur : **IPNET CYBER CLUB** &nbsp;|&nbsp; Domaines : **Web, Pwn, Reverse, Misc**
+
+Le CTF universitaire de 24 heures que mon équipe Chibrax2000 a remporté. Voici les writeups des challenges que j'ai eu le temps de finir avant la fermeture de la plateforme de la compétition.
+
+{% assign ipnet_posts = site.posts | where_exp: "item", "item.tags contains 'ipnet-cyber-battle'" %}
+
+{% if ipnet_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in ipnet_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-success me-2">IPNET</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups de l'IPNET CYBER BATTLE arrivent !**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 ### Catégories et domaines des challenges
 
 <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
