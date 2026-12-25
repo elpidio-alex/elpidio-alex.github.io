@@ -84,6 +84,9 @@ _Listening to the talks with a few friends. I am second from the left, in the be
 
 The CTF opened with a surprise. The organizers handed us the rules on a printed sheet, with a QR code next to them. We had the address of the platform, but no account. There was no way to register either, only a login form, and nobody had given us any credentials.
 
+![Home page of the IPNET CYBER BATTLE 2026 platform, with a countdown to the opening](/assets/img/posts/ipnet-cyber-battle-2026/platform-home.jpg){: w="1400" h="795" .shadow .rounded-10 }
+_The home page of the platform, a little over two days before the opening_
+
 That was the first challenge: find our own credentials to get onto the platform.
 
 After five minutes, a couple of teams were already in. Ten minutes later, there were four. We were still staring into space. I told myself something was off, took out my phone and thought: why not scan the QR code printed right there? I scanned it and landed on this image:
@@ -185,6 +188,9 @@ _The steganography round again. I am in the center_
 
 Fendi closed the live rounds with lockpicking. There was no terminal and no command to run, only a real lock to open by hand. Fendi opened it and brought 100 points back to the team.
 
+![Close-up of two hands working a pick into a transparent lock](/assets/img/posts/ipnet-cyber-battle-2026/lockpicking.jpg){: w="800" h="533" .shadow .rounded-10 }
+_The lockpicking round: a pick and a transparent lock_
+
 ## The Last Hour
 
 When I came back from the steganography round, our team had dropped to **8th place**, with about an hour left.
@@ -212,6 +218,9 @@ By the grace of God, the outsiders had won.
 | **1st** | **Chibrax2000** | **2765** |
 | 2nd | n0_m3Rcy | 2675 |
 | 3rd | Cyber_Rangers | 2575 |
+
+![Final scoreboard of IPNET CYBER BATTLE 2026, with Chibrax2000 in first place out of ten teams](/assets/img/posts/ipnet-cyber-battle-2026/final-scoreboard.jpg){: w="1400" h="788" .shadow .rounded-10 }
+_The final scoreboard, with all ten teams_
 
 Ninety points separated us from second place after 24 hours. Afterwards, talking with the other top teams, I learned how close it had been: there was one more 90-point challenge for which they had found the flag, but time ran out before they could submit it. That one challenge made the difference.
 
