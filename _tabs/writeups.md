@@ -11,6 +11,32 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 ### CTF Competitions & Events
 
+#### **IPNET Cyberclub**
+> Organizer: **IPNET Cyber Club** &nbsp;|&nbsp; Focus: **Steganography, Forensics, Reverse, Cryptography**
+
+Challenges solved in the weekly sessions of IPNET's cybersecurity club. Training write-ups, not a competition.
+
+{% assign ipnetcc_posts = site.posts | where_exp: "item", "item.tags contains 'ipnet-cyberclub'" %}
+
+{% if ipnetcc_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in ipnetcc_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-secondary me-2">CLUB</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%b %d, %Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **IPNET Cyberclub write-ups incoming!**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **HackTheWeb CTF 2026**
 > Event: [HackTheWeb CTF 2026](/posts/hacktheweb-2026/) &nbsp;|&nbsp; Organizer: **Peshawar Pentesters** &nbsp;|&nbsp; Platform: **WebVerse Labs** &nbsp;|&nbsp; Focus: **Web Application, API & Server-Side Security**
 

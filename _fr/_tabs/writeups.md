@@ -11,6 +11,32 @@ Writeups détaillés, solutions pas à pas et analyses techniques de challenges 
 
 ### Compétitions et événements CTF
 
+#### **IPNET Cyberclub**
+> Organisateur : **IPNET Cyber Club** &nbsp;|&nbsp; Domaines : **Stéganographie, forensics, reverse, cryptographie**
+
+Challenges résolus lors des séances hebdomadaires du club de cybersécurité d'IPNET. Des write-ups d'entraînement, pas une compétition.
+
+{% assign ipnetcc_posts = site.posts | where_exp: "item", "item.tags contains 'ipnet-cyberclub'" %}
+
+{% if ipnetcc_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in ipnetcc_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-secondary me-2">CLUB</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups IPNET Cyberclub arrivent !**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **HackTheWeb CTF 2026**
 > Événement : [HackTheWeb CTF 2026](/fr/posts/hacktheweb-2026/) &nbsp;|&nbsp; Organisateur : **Peshawar Pentesters** &nbsp;|&nbsp; Plateforme : **WebVerse Labs** &nbsp;|&nbsp; Domaines : **Sécurité des applications web, des API et côté serveur**
 
