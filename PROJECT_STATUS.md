@@ -39,7 +39,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   Categories `[Writeups, IPNET CYBER BATTLE 2026]`, tag `ipnet-cyber-battle`, `hidden: true`.
 - `2026-10-13-cssctf-the-false-timeline` (Forensics), `2026-10-13-cssctf-chimera-vault` (Cryptography) :
   the two CSSCTF 2026 write-ups. Categories `[Writeups, CSSCTF 2026]`, tag `cssctf`, `hidden: true`.
-- `2026-12-25-cssctf-2026` : CSSCTF event article (training for Togo's national CTF, 82nd of 799 on
+- `2026-10-13-cssctf-2026` : CSSCTF event article (training for Togo's national CTF, 82nd of 799 on
   CTFtime). Categories `[Achievements, CTF Competitions]`, on the home feed. Its tag is `css-ctf`, not
   `cssctf`, so that it is not listed among the write-ups.
 
