@@ -1,7 +1,7 @@
 ---
 title: "CSSCTF 2026 : Chimera Vault (Cryptographie)"
 date: 2026-10-13 13:30:00 +0000
-categories: [Writeups, CTF]
+categories: [Writeups, CSSCTF 2026]
 hidden: true
 tags: [ctf, cssctf, crypto, knapsack, fft, dsp, linear-algebra, merkle-hellman]
 image:

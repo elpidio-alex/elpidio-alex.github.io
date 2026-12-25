@@ -11,6 +11,8 @@
 
 - name: Projects
 
+# One sub-category per event
 - name: Writeups
   children:
-    - CTF
+    - CSSCTF 2026
+    - IPNET CYBER BATTLE 2026

@@ -2,7 +2,7 @@
 title: "IPNET CYBER BATTLE 2026: Le Defi des Evala (Reverse)"
 description: "Three rituals that look like a game, but the flag is XOR-encoded with a fixed key in the binary. Read it statically, decode it, done."
 date: 2026-08-24 11:30:00 +0000
-categories: [Writeups, CTF]
+categories: [Writeups, IPNET CYBER BATTLE 2026]
 hidden: true
 tags: [ctf, ipnet-cyber-battle, reverse, xor, objdump, cpp]
 image:

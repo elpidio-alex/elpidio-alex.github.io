@@ -70,10 +70,10 @@ participation:
     date: 2026-12-05
     image: hacktheweb-ctf-2026
 
-  # The certificate carries no date: this is the date of the CSSCTF write-ups.
+  # The certificate carries no date: this is the last day of the event.
   - title: "CSSCTF 2026: Return of Nexus"
     issuer: Cybersecurity Society Sydney
-    date: 2026-10-13
+    date: 2026-10-01
     image: cssctf-2026
     fr:
       title: "CSSCTF 2026 : Return of Nexus"

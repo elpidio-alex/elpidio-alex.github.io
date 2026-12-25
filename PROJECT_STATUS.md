@@ -36,9 +36,12 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   write-ups below.
 - `2026-08-24-ipnet-cyber-battle-ekpe-connect` (Web), `-trust-the-process` (Misc), `-suivi-colis` (Pwn),
   `-le-defi-des-evala` (Reverse) : the four IPNET CYBER BATTLE 2026 challenge write-ups.
-  Categories `[Writeups, CTF]`, tag `ipnet-cyber-battle`, `hidden: true`.
+  Categories `[Writeups, IPNET CYBER BATTLE 2026]`, tag `ipnet-cyber-battle`, `hidden: true`.
 - `2026-10-13-cssctf-the-false-timeline` (Forensics), `2026-10-13-cssctf-chimera-vault` (Cryptography) :
-  the two CSSCTF 2026 write-ups. Tag `cssctf`, `hidden: true`.
+  the two CSSCTF 2026 write-ups. Categories `[Writeups, CSSCTF 2026]`, tag `cssctf`, `hidden: true`.
+- `2026-12-25-cssctf-2026` : CSSCTF event article (training for Togo's national CTF, 82nd of 799 on
+  CTFtime). Categories `[Achievements, CTF Competitions]`, on the home feed. Its tag is `css-ctf`, not
+  `cssctf`, so that it is not listed among the write-ups.
 
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`).
 
@@ -52,6 +55,8 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
   but the page stays reachable by URL and from the Achievements pages. Final decision of the user
   (2026-12-25): keep the page, out of the menu. Sidebar shows: Home, Categories,
   Tags, Archives, Achievements, Selected Projects, About.
+- **Write-ups by event:** the Writeups category page lists one folder per event, and each folder lists its
+  write-ups (`_layouts/category.html`, second category of each write-up).
 - **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
   `hidden: true`, so the home shows only the main posts. They still appear on
   the Writeups page, in Archives, and under their categories.
@@ -71,6 +76,9 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 
 The following are not done yet. The site currently shows sample or placeholder content for some of them.
 
+- **Remaining CSSCTF write-ups** : the user supplied seven more drafts (Ghost Frequency, Echoes of the
+  Relay, Severed Symmetry, Silicon Snare, Maintenance Log, Flappy Board, prince_walk). Not published yet.
+  Once they are, add them to the write-up list of the CSSCTF article.
 - **Selected Projects** : current entries are sample content, to be replaced by the user's real projects.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in

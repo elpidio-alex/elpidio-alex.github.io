@@ -14,7 +14,7 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 | Event / Competition | Category / Role | Placement / Result | Date |
 |:--------------------|:----------------|:-------------------|:-----|
 | **[IPNET CYBER BATTLE 2026](/posts/ipnet-cyber-battle-2026/)** | Team CTF : Chibrax2000 | 1st Place | 2026 |
-| **CSSCTF** ([ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)) | Jeopardy CTF | Participant / Solver | 2026 |
+| **[CSSCTF 2026](/posts/cssctf-2026/)** | Team CTF : Chibrax2000 | 82nd out of 799 teams | 2026 |
 
 > Each competition write-up and key takeaway is documented in the [Writeups](/writeups/) section.
 {: .prompt-tip }

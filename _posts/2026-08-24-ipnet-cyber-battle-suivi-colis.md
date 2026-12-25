@@ -2,7 +2,7 @@
 title: "IPNET CYBER BATTLE 2026: Suivi Colis (Pwn)"
 description: "A format string leak defeats a stack canary, then a buffer overflow redirects execution to a win function. A full ret2win write-up."
 date: 2026-08-24 11:00:00 +0000
-categories: [Writeups, CTF]
+categories: [Writeups, IPNET CYBER BATTLE 2026]
 hidden: true
 tags: [ctf, ipnet-cyber-battle, pwn, buffer-overflow, format-string, canary, ret2win]
 image:

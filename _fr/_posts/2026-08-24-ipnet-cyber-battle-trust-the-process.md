@@ -2,7 +2,7 @@
 title: "IPNET CYBER BATTLE 2026 : Trust the Process (Misc)"
 description: "Un petit challenge misc : identifier un hash, reconnaitre du MD5, et le casser avec une recherche en ligne."
 date: 2026-08-24 10:30:00 +0000
-categories: [Writeups, CTF]
+categories: [Writeups, IPNET CYBER BATTLE 2026]
 hidden: true
 tags: [ctf, ipnet-cyber-battle, misc, md5, hash]
 image:

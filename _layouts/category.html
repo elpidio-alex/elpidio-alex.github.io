@@ -1,0 +1,45 @@
+---
+layout: page
+# The Category layout. "Writeups" lists one folder per event, other categories list their posts.
+---
+
+{% include lang.html %}
+
+<div id="page-category">
+  <h1 class="ps-lg-2">
+    <i class="far fa-folder-open fa-fw text-muted"></i>
+    {{ page.title }}
+    <span class="lead text-muted ps-2">{{ page.posts | size }}</span>
+  </h1>
+
+  <ul class="content ps-0">
+    {% if page.title == 'Writeups' %}
+      {% assign events = '' | split: '' %}
+      {% for post in page.posts %}
+        {% assign event = post.categories[1] %}
+        {% if event %}
+          {% unless events contains event %}
+            {% assign events = events | push: event %}
+          {% endunless %}
+        {% endif %}
+      {% endfor %}
+
+      {% for event in events %}
+        {% capture event_url %}/categories/{{ event | slugify | url_encode }}/{% endcapture %}
+        <li class="d-flex justify-content-between px-md-3">
+          <a href="{{ event_url | relative_url }}"><i class="far fa-folder fa-fw me-2"></i>{{ event }}</a>
+          <span class="dash flex-grow-1"></span>
+          <span class="text-muted small text-nowrap">{{ site.categories[event] | size }}</span>
+        </li>
+      {% endfor %}
+    {% else %}
+      {% for post in page.posts %}
+        <li class="d-flex justify-content-between px-md-3">
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <span class="dash flex-grow-1"></span>
+          {% include datetime.html date=post.date class='text-muted small text-nowrap' lang=lang %}
+        </li>
+      {% endfor %}
+    {% endif %}
+  </ul>
+</div>
