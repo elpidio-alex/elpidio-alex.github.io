@@ -236,10 +236,10 @@ Along with the trophy, the medals and the certificates, the first prize included
 ![The team holding the cheque, the trophy and the certificates](/assets/img/posts/ipnet-cyber-battle-2026/prizes-1.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _The cheque, the trophy and our certificates_
 
-![The team with two members of the organization, holding the first prize](/assets/img/posts/ipnet-cyber-battle-2026/prizes-2.jpg){: w="1400" h="861" .shadow .rounded-10 }
-_With two members of the event staff: Jennifer, on the far left, and Majoie, on the far right_
+![The team with two of the event hostesses, holding the first prize](/assets/img/posts/ipnet-cyber-battle-2026/prizes-2.jpg){: w="1400" h="861" .shadow .rounded-10 }
+_With two of the event hostesses: Jennifer, on the far left, and Majoie, on the far right_
 
-Jennifer and Majoie are also our classmates. They looked after the audio, among other things, and they helped us feel at ease. In a 24-hour competition, seeing familiar faces on the staff really helps.
+Jennifer and Majoie are also our classmates. They were hostesses for the event: they served us food, water and other drinks, and they helped us feel at ease. In a 24-hour competition, seeing familiar faces on the staff really helps.
 
 ![Participants and organizers celebrating together after the results](/assets/img/posts/ipnet-cyber-battle-2026/final-group.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _All together at the end of the CTF_
