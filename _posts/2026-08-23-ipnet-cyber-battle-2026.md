@@ -237,9 +237,9 @@ Along with the trophy, the medals and the certificates, the first prize included
 _The cheque, the trophy and our certificates_
 
 ![The team with two members of the organization, holding the first prize](/assets/img/posts/ipnet-cyber-battle-2026/prizes-2.jpg){: w="1400" h="861" .shadow .rounded-10 }
-_With two members of the event staff: Jennifer, on the far left, and Major, on the far right_
+_With two members of the event staff: Jennifer, on the far left, and Majoie, on the far right_
 
-Jennifer and Major are also our classmates. They looked after the audio, among other things, and they helped us feel at ease. In a 24-hour competition, seeing familiar faces on the staff really helps.
+Jennifer and Majoie are also our classmates. They looked after the audio, among other things, and they helped us feel at ease. In a 24-hour competition, seeing familiar faces on the staff really helps.
 
 ![Participants and organizers celebrating together after the results](/assets/img/posts/ipnet-cyber-battle-2026/final-group.jpg){: w="1400" h="933" .shadow .rounded-10 }
 _All together at the end of the CTF_
@@ -251,9 +251,9 @@ _All together at the end of the CTF_
 * **Look at what is right in front of you.** Our first challenge was solved by scanning a QR code we had been holding all along.
 * **A team is more than three individuals.** We started the CTF together and did the code review together: I found the vulnerability and Dooom presented it. Then Dooom took the web round of the Virtuoso Arena, I took the steganography round, and Fendi finished with the lockpicking.
 
-Thank you to Fendi and Dooom, to Jennifer and Major, to the IPNET CYBER CLUB, and to everyone who kept the event running for 24 hours.
+Thank you to Fendi and Dooom, to Jennifer and Majoie, to the IPNET CYBER CLUB, and to everyone who kept the event running for 24 hours.
 
-Thank you also to **n0_m3Rcy** and **Cyber_Rangers**, who completed the top three. When we play CTFs, it is usually these same three teams at the top, and only the order changes. They are friends, like the players in all ten teams: we all knew each other from the club long before this competition.
+Thank you also to **n0_m3Rcy** and **Cyber_Rangers**, who completed the top three. When we play CTFs, it is usually the same three teams at the top, theirs and ours, and only the order changes. They are friends, like the players in all ten teams: we all knew each other from the club long before this competition.
 
 ## Further Reading
 
