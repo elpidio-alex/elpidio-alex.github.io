@@ -47,8 +47,19 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
 - `2026-10-13-cssctf-2026` : CSSCTF event article (training for Togo's national CTF, 82nd of 799 on
   CTFtime). Categories `[Achievements, CTF Competitions]`, on the home feed. Its tag is `css-ctf`, not
   `cssctf`, so that it is not listed among the write-ups.
+- Six HackTheWeb CTF 2026 write-ups, all `2026-12-05-hacktheweb-*`, categories `[Writeups, HackTheWeb CTF 2026]`,
+  tag `hacktheweb`, `hidden: true`: `helper` (IDOR), `boxed` (SQLi), `mapped` (GraphQL), `baketake` (SSTI),
+  `gurgamer` (command injection), `furfable` (IDOR). Web-only CTF by Peshawar Pentesters on the WebVerse Labs
+  platform; author handle for this event is `0xR3v3ng3r` (the user's choice), flags kept. The user solved 15+
+  of 30 challenges; only these 6 were written up. No exact rank: the organizers published only the Top 25,
+  which does not include the user's handle.
+- `2026-12-05-hacktheweb-2026` : HackTheWeb event article. Categories `[Achievements, CTF Competitions]`, on
+  the home feed. Its tag is `hack-the-web`, not `hacktheweb`, so it is not listed among the write-ups. Cover
+  image reuses the certificate `assets/img/certifications/hacktheweb-ctf-2026.jpg`. Mentions the follow-up
+  Hack The Holidays CTF 2026 (26 December 2026).
 
-Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`).
+Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`). The HackTheWeb
+write-ups have no per-challenge images.
 
 ## Site configuration decisions already made
 
@@ -65,8 +76,9 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 - **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
   `hidden: true`, so the home shows only the main posts. They still appear on
   the Writeups page, in Archives, and under their categories.
-- **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: CSSCTF
-  (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
+- **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: HackTheWeb
+  (tag `hacktheweb`), CSSCTF (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all
+  write-ups.
 - **Certifications:** no posts, by the user's choice. They are a gallery on the Achievements pages, built by
   `_includes/certifications.html` from `_data/certifications.yml`, with images in
   `assets/img/certifications/`. To add one, drop the image there and add an entry to the data file.
@@ -85,6 +97,9 @@ The following are not done yet. The site currently shows sample or placeholder c
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).
+- **Hack The Holidays CTF 2026** : follow-up event on 26 December 2026 (same organizer, Peshawar Pentesters).
+  The user is registered; write-ups to be added afterwards. The structure is ready (just add an event section
+  and posts with an event tag, as for HackTheWeb).
 - **Profiles** : Hack The Box, TryHackMe and Root-Me profile links are "coming soon" placeholders in
   `writeups.md`.
 

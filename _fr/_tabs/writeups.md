@@ -11,6 +11,32 @@ Writeups détaillés, solutions pas à pas et analyses techniques de challenges 
 
 ### Compétitions et événements CTF
 
+#### **HackTheWeb CTF 2026**
+> Événement : [HackTheWeb CTF 2026](/fr/posts/hacktheweb-2026/) &nbsp;|&nbsp; Organisateur : **Peshawar Pentesters** &nbsp;|&nbsp; Plateforme : **WebVerse Labs** &nbsp;|&nbsp; Domaines : **Sécurité des applications web, des API et côté serveur**
+
+Un CTF mondial gratuit, 100 % web, de trois heures, avec des participants de plus de 70 pays. Voici les six challenges que j'ai résolus et eu le temps de rédiger, de l'IDOR au SSTI et à l'injection de commande.
+
+{% assign htw_posts = site.posts | where_exp: "item", "item.tags contains 'hacktheweb'" %}
+
+{% if htw_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in htw_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-danger me-2">HTW</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups HackTheWeb arrivent !**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **CSSCTF (Cyber Security Sydney CTF)**
 > Plateforme : [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/) &nbsp;|&nbsp; Catégorie : **CTF Jeopardy** &nbsp;|&nbsp; Domaines : **Web, exploitation binaire, forensics, cryptographie, reverse engineering**
 
