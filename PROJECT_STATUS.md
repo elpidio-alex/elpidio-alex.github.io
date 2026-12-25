@@ -57,9 +57,16 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   the home feed. Its tag is `hack-the-web`, not `hacktheweb`, so it is not listed among the write-ups. Cover
   image reuses the certificate `assets/img/certifications/hacktheweb-ctf-2026.jpg`. Mentions the follow-up
   Hack The Holidays CTF 2026 (26 December 2026).
+- **IPNET Cyberclub** : 16 write-ups from the IPNET cybersecurity club's training sessions (not a competition),
+  tag `ipnet-cyberclub`, category `[Writeups, IPNET Cyberclub]`, author handle `5KY11D01`, flags kept. Mostly
+  steganography (A Mail To You, reverse, Gnongou, Find Me, hidden hidden hideden, simple_stegano_practice,
+  agb3tikor, Intelligent dois-tu, Nutata, Au moins ca, Mysterious symbols, Dr Zeno, l00K_AT_m3, Iloveuforever,
+  Steg2grow) plus one stegano+forensics case (LOST USB, flag prefix `NCTF`). Each has its screenshots. Listed
+  in a dedicated section of the Writeups tab (badge `CLUB`) and declared in both category data files. There is
+  no event article and no Achievements table entry, since it is club training, not a competition.
 
-Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`). The HackTheWeb
-write-ups have no per-challenge images.
+Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
+`ipnet-cyberclub/<challenge>/`). The HackTheWeb write-ups have no per-challenge images.
 
 ## Site configuration decisions already made
 
