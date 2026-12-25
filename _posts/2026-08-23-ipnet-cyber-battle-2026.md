@@ -97,7 +97,7 @@ From then on, we were almost never first on the scoreboard. We moved between sec
 
 ## Code Review: Three Minutes of Java
 
-The teams went in one at a time. A piece of code was projected in front of us, and we had three minutes to identify the flaw and explain how to patch it, with no computer and no AI. Each piece of code contained only one type of vulnerability.
+The code review took place around midnight or one in the morning. The teams went in one at a time. A piece of code was projected in front of us, and we had three minutes to identify the flaw and explain how to patch it, with no computer and no AI. Each piece of code contained only one type of vulnerability.
 
 When our turn came, the code was in Java. I had never read Java in my life. I was a first-year student who knew Python, JavaScript and a little C, and I had prepared mostly for overflows: buffer overflow, integer overflow and the like.
 
@@ -132,9 +132,15 @@ Hard-coded credentials were not among the ones I had studied. But before the rou
 
 When we got the points, the first thing I said was: "Thank you, Claude."
 
+## A Long Night
+
+After the code review, sleep started catching up with us. At two or three in the morning, Dooom and I left the building and went for a walk to clear our heads. Then we came back, ate and carried on.
+
+One thing is certain: the food was good. Hats off to our president, Charles ASSIMTI, for that.
+
 ## The Virtuoso Arena
 
-Next came the Virtuoso Arena. For each selected category, every team sent one specialist. The specialists all faced the same challenge, away from their teammates and without any AI. The first three to solve it earned bonus points for their team.
+After that long night came the Virtuoso Arena. For each selected category, every team sent one specialist. The specialists all faced the same challenge, away from their teammates and without any AI. The first three to solve it earned bonus points for their team.
 
 Dooom went first, for the web category.
 
@@ -178,12 +184,6 @@ _The steganography round again. I am in the center_
 ## Lockpicking
 
 Fendi closed the live rounds with lockpicking. There was no terminal and no command to run, only a real lock to open by hand. Fendi opened it and brought 100 points back to the team.
-
-## A Long Night
-
-Then there was the night, and sleep catching up with us. At two or three in the morning, Dooom and I left the building and went for a walk to clear our heads. Then we came back and carried on.
-
-One thing is certain: the food was good. Hats off to our president, Charles ASSIMTI, for that.
 
 ## The Last Hour
 
