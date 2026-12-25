@@ -1,0 +1,107 @@
+---
+layout: page
+title: Writeups
+icon: fas fa-flag
+order: 6
+---
+
+Writeups détaillés, solutions pas à pas et analyses techniques de challenges Capture The Flag (CTF), de machines vulnérables et de recherches en sécurité.
+
+---
+
+### Compétitions et événements CTF
+
+#### **CSSCTF (Cyber Security Sydney CTF)**
+> Plateforme : [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/) &nbsp;|&nbsp; Catégorie : **CTF Jeopardy** &nbsp;|&nbsp; Domaines : **Web, exploitation binaire, forensics, cryptographie, reverse engineering**
+
+Un CTF international organisé par la Cyber Security Society de l'université de Sydney. Ses challenges vont du forensics accessible aux débutants à l'exploitation de binaires durcis et aux failles d'applications web.
+
+{% assign cssctf_posts = site.posts | where_exp: "item", "item.tags contains 'cssctf'" %}
+
+{% if cssctf_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in cssctf_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-primary me-2">CSSCTF</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups CSSCTF arrivent !**  
+> Les solutions détaillées des challenges seront publiées ici.
+{: .prompt-tip }
+{% endif %}
+
+---
+
+### Catégories et domaines des challenges
+
+<div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-primary"><i class="fas fa-globe me-2"></i>Exploitation web</h5>
+        <p class="card-text text-muted small">SQLi, SSRF, XSS, CSRF, IDOR, contournement d'authentification et failles de logique métier.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-success"><i class="fas fa-terminal me-2"></i>Binaire et PWN</h5>
+        <p class="card-text text-muted small">Buffer overflows, chaînes ROP, format strings et shellcodes.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-warning"><i class="fas fa-search me-2"></i>Forensics et DFIR</h5>
+        <p class="card-text text-muted small">Analyse de dumps mémoire, inspection de captures PCAP, images disque et stéganographie.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col">
+    <div class="card h-100 border-secondary">
+      <div class="card-body">
+        <h5 class="card-title text-info"><i class="fas fa-lock me-2"></i>Cryptographie</h5>
+        <p class="card-text text-muted small">Attaques sur RSA, modes AES, aléa faible, chiffrements classiques et cassage de hashs.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+---
+
+### Tous les writeups
+
+{% assign writeup_posts = site.posts | where_exp: "item", "item.categories contains 'Writeups' or item.tags contains 'writeup' or item.tags contains 'ctf'" %}
+
+{% if writeup_posts.size > 0 %}
+<ul class="list-unstyled">
+  {% for post in writeup_posts %}
+  <li class="d-flex justify-content-between align-items-center py-2 border-bottom">
+    <a href="{{ post.url | relative_url }}" class="fw-bold text-decoration-none">
+      <i class="fas fa-chevron-right me-2 text-muted small"></i>{{ post.title }}
+    </a>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+> Les writeups apparaîtront ici dès leur publication.
+{: .prompt-info }
+{% endif %}
+
+---
+
+### Plateformes et archives
+
+* **CSSCTF :** [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)
+* **Hack The Box :** profil bientôt disponible
+* **TryHackMe :** profil bientôt disponible
+* **Root-Me :** profil bientôt disponible

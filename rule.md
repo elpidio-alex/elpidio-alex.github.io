@@ -6,9 +6,12 @@ This document outlines mandatory rules and stylistic conventions for this projec
 
 ## 1. Language Rules
 
-* All blog content, articles, posts, pages, and technical documentation must be written strictly in English.
-* When the user provides drafts, notes, or challenge walk-throughs in French (or any other language), always translate and polish the content into fluent, professional, high-level technical English before adding it to the repository.
-* Conversational replies to the user can match the language used by the user, but all repository files must remain in English.
+* The site is bilingual. Every post and page exists in English (`_posts/`, `_tabs/`) and in French (`_fr/_posts/`, `_fr/_tabs/`), under the same file name.
+* Any change to one version must be made in the other version in the same commit.
+* Both versions are written by hand: natural, fluent text in each language, never raw machine translation. French text uses full accents.
+* Technical documentation, code comments, and commit messages must be written strictly in English.
+* When the user provides drafts, notes, or challenge walk-throughs in French (or any other language), polish it for the French version and translate it into fluent, professional, high-level technical English for the English version.
+* Conversational replies to the user can match the language used by the user, but all repository files outside the French version of the site must remain in English.
 
 ---
 
@@ -34,7 +37,7 @@ This document outlines mandatory rules and stylistic conventions for this projec
 
 ## 4. CTF Writeups Architecture
 
-* **Post Location:** Store writeup posts in `_posts/` with the filename convention `YYYY-MM-DD-event-challenge-name.md`.
+* **Post Location:** Store writeup posts in `_posts/`, and their French version in `_fr/_posts/`, with the filename convention `YYYY-MM-DD-event-challenge-name.md`.
 * **Front Matter Categories:** Always set categories as `[Writeups, CTF]` for CTF writeups, and add the event name as a tag (example: `cssctf`).
 * **Metadata Table:** Include a structured summary table at the beginning of each writeup (Event, Category, Difficulty, Points, Solves, Connection, Solved By).
 * **Author Handle:** Challenge solutions are solved by **5KY11D01** (Elpidio Alexis).

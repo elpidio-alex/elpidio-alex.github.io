@@ -41,9 +41,19 @@ This is a Jekyll site based on the Chirpy starter. Layouts, styles, scripts, and
 - **Sidebar contacts:** `_data/contact.yml` selects the icons, while the GitHub username and email address come from `_config.yml`.
 - **Static asset submodule:** `assets/lib` is not initialized and is not needed, because `assets.self_host` is disabled.
 
+### Two languages
+
+`_plugins/bilingual.rb` builds the site twice in one command: English at the root, then French into `<destination>/fr`, from `_fr/_posts` and `_fr/_tabs`, with the overrides in `_config.fr.yml`.
+
+- **Pairing:** a page and its translation share the same file name. `_includes/lang-switch.html` (EN / FR in the top bar) links them, and falls back to the home, categories, or tags page when there is no counterpart.
+- **Links in French Markdown:** write internal page links with the `/fr/` prefix. Image paths under `/assets/` stay the same.
+- **Categories:** the French posts use French category names, declared in `_data/categories_fr.yml`. Tags are identical in both languages.
+- **Labels:** `_data/locales/fr-FR.yml` completes the theme's French locale.
+- **Theme overrides:** `_includes/topbar.html` is a copy of the theme's file with the language switch added, and `_includes/metadata-hook.html` holds its style and the `hreflang` links.
+
 ### How writeups get listed
 
-`_tabs/writeups.md` lists posts with Liquid filters, so a new post needs no manual link if its front matter matches:
+`_tabs/writeups.md` (and its French version `_fr/_tabs/writeups.md`) lists posts with Liquid filters, so a new post needs no manual link if its front matter matches:
 
 | List | Matches |
 |:---|:---|

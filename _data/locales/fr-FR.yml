@@ -1,0 +1,25 @@
+# Additions to the theme's own French locale.
+# Tab keys: the file name of the tab, and its lowercase title for the browser title.
+
+tabs:
+  achievements: Réalisations
+  réalisations: Réalisations
+  selected-projects: Projets sélectionnés
+  projets sélectionnés: Projets sélectionnés
+  writeups: Writeups
+  à propos: À propos
+
+post:
+  posted: Publié le
+  updated: Mis à jour le
+  read_time:
+    unit: min
+    prompt: " de lecture"
+
+categories:
+  category_measure:
+    singular: catégorie
+    plural: catégories
+  post_measure:
+    singular: article
+    plural: articles

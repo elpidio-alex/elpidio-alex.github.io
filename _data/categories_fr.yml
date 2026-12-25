@@ -1,0 +1,14 @@
+# French counterpart of `categories.yml`, used by the French version of the site.
+
+- name: Réalisations
+  children:
+    - Académique
+    - Certifications
+    - Compétitions CTF
+    - Communauté
+
+- name: Projets
+
+- name: Writeups
+  children:
+    - CTF

@@ -1,0 +1,33 @@
+<!-- Language switch: links to the same page in the other language, or to the closest one -->
+{%- assign current = site.lang | slice: 0, 2 -%}
+{%- if current == 'fr' -%}
+  {%- assign root = site.baseurl | append: '|' | remove: '/fr|' -%}
+{%- else -%}
+  {%- assign root = site.baseurl | default: '' -%}
+{%- endif -%}
+
+{%- assign path = '/' -%}
+{%- if page.translated -%}
+  {%- assign path = page.url -%}
+{%- elsif page.layout == 'category' -%}
+  {%- assign path = '/categories/' -%}
+{%- elsif page.layout == 'tag' -%}
+  {%- assign path = '/tags/' -%}
+{%- endif -%}
+
+<nav id="lang-switch" aria-label="{% if current == 'fr' %}Langue{% else %}Language{% endif %}">
+  <a
+    href="{{ root }}{{ path }}"
+    lang="en"
+    hreflang="en"
+    title="English"
+    {% if current == 'en' %}aria-current="true"{% endif %}
+  >EN</a>
+  <a
+    href="{{ root }}/fr{{ path }}"
+    lang="fr"
+    hreflang="fr"
+    title="Français"
+    {% if current == 'fr' %}aria-current="true"{% endif %}
+  >FR</a>
+</nav>
