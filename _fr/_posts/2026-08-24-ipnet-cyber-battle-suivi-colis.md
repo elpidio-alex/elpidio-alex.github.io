@@ -3,6 +3,7 @@ title: "IPNET CYBER BATTLE 2026 : Suivi Colis (Pwn)"
 description: "Une fuite par format string contourne un stack canary, puis un buffer overflow redirige l'execution vers une fonction win. Un writeup ret2win complet."
 date: 2026-08-24 11:00:00 +0000
 categories: [Writeups, CTF]
+hidden: true
 tags: [ctf, ipnet-cyber-battle, pwn, buffer-overflow, format-string, canary, ret2win]
 image:
   path: /assets/img/posts/ipnet-cyber-battle-2026/suivi-colis-11.png

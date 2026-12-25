@@ -3,6 +3,7 @@ title: "IPNET CYBER BATTLE 2026: Ekpe Connect (Web)"
 description: "A Spring Boot Actuator left wide open leads to a SpEL injection and arbitrary file read. From robots.txt to the flag, step by step."
 date: 2026-08-24 10:00:00 +0000
 categories: [Writeups, CTF]
+hidden: true
 tags: [ctf, ipnet-cyber-battle, web, spring-boot, spel, rce, actuator]
 image:
   path: /assets/img/posts/ipnet-cyber-battle-2026/ekpe-connect-01.png
