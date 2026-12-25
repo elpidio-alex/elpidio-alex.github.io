@@ -314,9 +314,6 @@ En plus du trophée, des médailles et des attestations, le premier prix compren
 
 Sur les photos, c'est le chèque qu'on remarque, mais l'essentiel de la liste concerne l'apprentissage : des labs pour s'entraîner et des certifications à préparer. Pour une équipe venue apprendre, ça tombe plutôt bien.
 
-![L'équipe avec le chèque, le trophée et les attestations](/assets/img/posts/ipnet-cyber-battle-2026/prizes-1.jpg){: w="1400" h="933" .shadow .rounded-10 }
-_Le chèque, le trophée et nos attestations_
-
 ![L'équipe avec deux hôtesses de l'événement et le premier prix](/assets/img/posts/ipnet-cyber-battle-2026/prizes-2.jpg){: w="1400" h="861" .shadow .rounded-10 }
 _Avec deux hôtesses de l'événement : Jennifer, tout à gauche, et Majoie, tout à droite_
 

@@ -314,9 +314,6 @@ Along with the trophy, the medals and the certificates, the first prize included
 
 The cheque is what you notice in the photos, but most of the list is about learning: labs to practice on and certifications to prepare for. For a team that came to learn, that fits rather well.
 
-![The team holding the cheque, the trophy and the certificates](/assets/img/posts/ipnet-cyber-battle-2026/prizes-1.jpg){: w="1400" h="933" .shadow .rounded-10 }
-_The cheque, the trophy and our certificates_
-
 ![The team with two of the event hostesses, holding the first prize](/assets/img/posts/ipnet-cyber-battle-2026/prizes-2.jpg){: w="1400" h="861" .shadow .rounded-10 }
 _With two of the event hostesses: Jennifer, on the far left, and Majoie, on the far right_
 
