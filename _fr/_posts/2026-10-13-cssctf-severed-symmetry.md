@@ -7,24 +7,30 @@ math: true
 tags: [ctf, cssctf, crypto, multivariate, oil-and-vinegar, linear-algebra]
 ---
 
+## Résumé du challenge
+
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Cryptographie / Multivarié (huile et vinaigre) |
+| **Difficulté** | Difficile |
+| **Fichiers** | `out.txt`, `source.py` |
+| **Flag** | `CSSCTF{P35T0_5CH3M3_4TT4CK2026}` |
+| **Résolu par** | **5KY11D01** |
+
+---
+
 ## Réponse
 
 **Flag : CSSCTF{P35T0_5CH3M3_4TT4CK2026}**
 
-J’ai retrouvé puis vérifié les trois blocs du message chiffré. Ce document commence par une explication très simple, puis donne les détails techniques et le script complet.
+J’ai retrouvé puis vérifié les trois blocs du message chiffré. La suite détaille l'attaque, puis donne le script complet.
 
-## L’histoire, comme pour un enfant de 5 ans
+## Vue d'ensemble
 
-Imagine une boîte avec **32 petites roues**. Chaque roue peut montrer un nombre de 0 à 16. La boîte transforme ces nombres en **34 indices**. La clé secrète a disparu, mais il reste le programme qui a fabriqué la boîte et ses indices.
+Le chiffrement prend un bloc de 32 nombres modulo 17 et le transforme en 34 nombres publics, via un schéma de type huile et vinaigre (Oil and Vinegar). La clé privée a disparu : il ne reste que `source.py` et le fichier public `out.txt`.
 
-Essayer toutes les positions prendrait beaucoup trop longtemps : il y aurait \(17^{32}\) possibilités. C’est comme chercher une aiguille dans un nombre inimaginable de bottes de foin.
-
-Mais le programme a laissé une empreinte. Dans ses règles, il y a deux groupes cachés :
-
-- **4 roues vinaigre** : on peut essayer leurs valeurs. Cela fait seulement \(17^4=83\,521\) possibilités.
-- **12 roues huile** : dès qu’on connaît les 4 premières, on peut les calculer avec des équations linéaires, qui sont des équations assez simples.
-
-Le script retrouve ces groupes, essaie les vinaigres, calcule les huiles, puis vérifie si les 34 indices correspondent exactement. Il recommence pour les trois blocs.
+Une recherche exhaustive sur les 32 entrées coûterait 17^32 essais, ce qui est hors de portée. Mais la construction laisse une structure exploitable : parmi les variables internes, 4 jouent le rôle de variables vinaigre et 12 celui de variables huile. Dès que les 4 vinaigres sont fixés, les équations du second étage deviennent linéaires en les 12 huiles. On passe donc de 17^32 à seulement 17^4 = 83 521 essais, chacun résolu par un simple système linéaire modulo 17.
 
 ## Les fichiers et les paramètres
 
@@ -745,6 +751,24 @@ if __name__ == "__main__":
 ## Résumé
 
 La clé secrète est absente, mais la clé publique garde une empreinte de sa structure. Les 4 vinaigres peuvent être essayés, et les 12 huiles deviennent linéaires une fois ces vinaigres fixés. Cette propriété suffit à ouvrir la boîte.
+
+## La logique du challenge
+
+Le challenge repose sur une mauvaise utilisation d'un schéma multivarié : l'absence de termes huile-huile dans le second étage rend le système linéaire une fois les vinaigres fixés. La clé publique, censée masquer cette structure, en garde l'empreinte dans ses coefficients de degré 4 et dans les noyaux de ses matrices hessiennes.
+
+Le chemin jusqu'au flag suit cette empreinte : on isole les 16 combinaisons qui annulent les termes de degré 4, on retrouve l'espace huile via les noyaux, on énumère les 17^4 vinaigres en résolvant les huiles par algèbre linéaire, puis on reconstruit les octets du message bloc par bloc jusqu'au flag.
+
+## Comment corriger la faille
+
+Pour corriger la faille, il faut casser la séparation huile/vinaigre qui rend le système linéaire : employer un schéma multivarié moderne et audité (par exemple UOV avec des paramètres sûrs et un mélange affine qui empêche de récupérer les directions huile), ou préférer une primitive éprouvée. Augmenter simplement le corps ou le nombre de variables ne suffit pas : c'est la structure, et non la taille, qui est attaquée ici.
+
+## Résumé par phases
+
+1. **Recon** : lire `source.py` et `out.txt`, identifier les paramètres (p=17, n=32, m=34) et le schéma huile et vinaigre.
+2. **Analyse** : repérer l'absence de termes huile-huile et la linéarité conditionnelle du second étage.
+3. **Algèbre** : annuler les termes de degré 4, retrouver les directions huile via les hessiennes.
+4. **Recherche** : énumérer les 17^4 vinaigres, résoudre les huiles par système linéaire modulo 17.
+5. **Reconstruction** : réassembler les octets des trois blocs jusqu'au flag.
 
 ---
 

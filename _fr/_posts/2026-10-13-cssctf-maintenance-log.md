@@ -6,10 +6,17 @@ hidden: true
 tags: [ctf, cssctf, pwn, off-by-one, stack-pivot, ret2win]
 ---
 
-**Catégorie :** Pwn
-**Difficulté :** Easy / Medium
-**Auteur :** 5KY11D01
-**Flag format :** `CSSCTF{...}`
+## Résumé du challenge
+
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Pwn / Exploitation de binaire |
+| **Difficulté** | Facile-Moyen |
+| **Connexion** | `nc 34.116.80.78 7312` |
+| **Fichiers** | `sector01_handout.zip` |
+| **Flag** | non conservé (lu sur le serveur distant) |
+| **Résolu par** | **5KY11D01** |
 
 ---
 
@@ -341,6 +348,24 @@ Les deux fonctions que nous contrôlons (`report` et `tagging`) n’en ont **pas
 ```
 CSSCTF{...}    flag récupéré sur le serveur distant
 ```
+
+## La logique du challenge
+
+La faille est un off-by-one dans la fonction `tagging` : un `read` d'un octet de trop écrase le LSB du RBP sauvegardé. Comme cette fonction et `report` n'ont pas de canary et que le binaire est en No PIE, cet unique octet suffit à détourner l'exécution.
+
+Le chemin jusqu'au flag : fuiter l'adresse du buffer de `report` via `%p`, écrire une fausse frame et une chaîne ROP dans ce buffer, puis, en modifiant le LSB du RBP, faire pivoter la pile (stack pivot) dans notre buffer au `leave ; ret`. La ROP place `rdi = 0xdeadbeef` et `rsi = 0xcafebabe` puis appelle `win`, qui lit et affiche le flag.
+
+## Comment corriger la faille
+
+La correction est directe : supprimer l'off-by-one en lisant au plus la taille du buffer (`read(0, buf, 0x20)` et non `0x21`). En défense en profondeur, il faut compiler avec les protections activées partout : stack canaries sur toutes les fonctions, PIE complet et Full RELRO, pour qu'un octet débordé ne suffise plus à prendre le contrôle du flux et que les adresses ne soient pas fixes.
+
+## Résumé par phases
+
+1. **Recon** : extraire le handout, repérer le service distant et les protections (No PIE, NX, canary partiel).
+2. **Reverse** : analyser `main`, `report`, `tagging` et `win`, repérer le leak `%p` et l'off-by-one.
+3. **Analyse** : comprendre l'écrasement du LSB du RBP et le stack pivot.
+4. **Exploitation** : construire la ROP (`rdi`, `rsi`, `win`) dans le buffer fuité.
+5. **Flag** : déclencher `win` sur le service distant et récupérer le flag.
 
 ---
 

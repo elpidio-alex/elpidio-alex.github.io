@@ -6,27 +6,30 @@ hidden: true
 tags: [ctf, cssctf, forensics, carving, png, zip]
 ---
 
+## Challenge Summary
+
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Forensics / File carving |
+| **Difficulty** | Easy-Medium |
+| **Files** | `relay_backup.img` (32 MiB) |
+| **Flag** | `CSSCTF{d3l3t3d_d03snt_m34n_g0n3}` |
+| **Solved By** | **5KY11D01** |
+
+---
+
 ## Answer
 
 **Flag: CSSCTF{d3l3t3d_d03snt_m34n_g0n3}**
 
 The message is hidden in a ZIP archive appended right after the end of a PNG image. An operator note gives the password of that archive.
 
-## The story, explained to a five-year-old
+## Overview
 
-Imagine a big box with lots of drawers. We open the drawers we can see, but the message is not in them.
+The provided file is a 32 MiB disk image whose beginning is filled only with zeros, which hides its useful content from a shallow inspection. Scanning the raw bytes reveals a PNG image, some logs, and above all a ZIP archive appended right after the end of the PNG.
 
-So, instead of looking only at the drawers, we examine the whole box, one small piece at a time. We find a picture. And right after the end of that picture, there is another little hidden box.
-
-That little box is locked with a password. A forgotten note gives the password. We open the box, and we find the final message.
-
-That is the whole trick of the challenge:
-
-1. look at the raw bytes of the disk image;
-2. find the PNG image and read its end marker;
-3. look right after that marker and find the ZIP;
-4. recover the password from the operator note;
-5. open the ZIP and read the transmission.
+That archive is password-protected, and the password is found in an operator note stored in the image. It is then enough to carve out the ZIP part, open it with that password, and read the final transmission, which holds the flag.
 
 ## What is inside the file
 
@@ -236,6 +239,23 @@ The script prints the files held in the archive, the text of the transmission, t
 ## One-sentence summary
 
 The message had not vanished: it was in a ZIP hidden after the end of the PNG, and the operator note gave the password to open it.
+
+## The logic behind the challenge
+
+The challenge illustrates a key forensic principle: deleting or hiding a file does not destroy its bytes. The archive is stored in the region of the image after the PNG end marker (IEND), where standard tools do not look, and the password is left in clear in a note.
+
+The path to the flag is to read the image at the byte level, precisely locate the end of the PNG, isolate the ZIP by its signatures (PK 03 04 and PK 05 06), recover the password from the note, then extract and read the transmission.
+
+## Hardening and remediation
+
+On the defensive side, the lesson is that sensitive data must never be simply appended to the end of a file nor protected by a password stored next to it. To truly erase data, you must overwrite the region (wipe) rather than rely on a logical deletion; and any secret must be encrypted with a key that does not travel with the data.
+
+## Phase summary
+
+1. **Recon**: note the image size and its zeroed start, search for readable strings.
+2. **Carving**: find the end of the PNG (IEND) and the ZIP signature that follows.
+3. **Extraction**: recover the password from the note, open the archive.
+4. **Reading**: read the transmission and extract the flag.
 
 ---
 

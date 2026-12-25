@@ -6,13 +6,24 @@ hidden: true
 tags: [ctf, cssctf, reverse, game, simulation, xorshift]
 ---
 
+## Challenge Summary
+
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Reverse / Game simulation |
+| **Difficulty** | Medium-Hard |
+| **Target** | `FLAPPY BOARD` binary (ELF x86-64) + HTTP API |
+| **Flag** | `CSSCTF{birdddd}` |
+| **Solved By** | **5KY11D01** |
+
+---
+
 ## Flag
 
 **CSSCTF{birdddd}**
 
 The challenge tells the story of a drone that must cross three sectors. The FLAPPY BOARD file hides a Flappy Bird style game: you have to make a bird rise between pipes without touching them.
-
-For a child: the server gives a maze of pipes, and we tell the bird when to flap its wings.
 
 For a CTF player: the server gives a seed and a target. We reverse the game rules, simulate the pipes and the bird in Python, compute a list of actions called a replay, then send that replay to the API.
 
@@ -563,6 +574,16 @@ If the server rejects the replay, check in this order:
 7. **Flag**: decode the final response and recover CSSCTF{birdddd}.
 
 To remember: a game that seems to need reflexes can become a simulation problem as soon as it is deterministic and you can supply the server with a list of actions.
+
+## The logic behind the challenge
+
+The game looks like it needs reflexes, but it is fully deterministic: the seed fixes the sequence of pipes, and the server validates a round from a plain list of actions (the replay). So it is enough to faithfully reproduce the binary's physics to compute a winning run offline.
+
+The path to the flag is: reverse the pseudo-random generator and the movement and collision rules, model everything with integers, search a safe trajectory with dynamic programming (bitsets), verify the replay locally, then send it to the API, sector after sector, until the flag is recovered.
+
+## Hardening and remediation
+
+On the server side, the weakness is that a round is validated entirely from a client-supplied replay, for a fully deterministic and replayable game. To fix this, the result must be made non-replayable offline: run the simulation server-side from timestamped and signed inputs, rate-limit the actions, bind each round to a unique nonce, and never accept a pre-computed action list as proof of play.
 
 ---
 

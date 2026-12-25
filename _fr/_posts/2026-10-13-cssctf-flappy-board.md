@@ -6,13 +6,24 @@ hidden: true
 tags: [ctf, cssctf, reverse, game, simulation, xorshift]
 ---
 
+## Résumé du challenge
+
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Reverse / Simulation de jeu |
+| **Difficulté** | Moyen-Difficile |
+| **Cible** | binaire `FLAPPY BOARD` (ELF x86-64) + API HTTP |
+| **Flag** | `CSSCTF{birdddd}` |
+| **Résolu par** | **5KY11D01** |
+
+---
+
 ## Flag
 
 **CSSCTF{birdddd}**
 
 Le challenge raconte l’histoire d’un drone qui doit traverser trois secteurs. Le fichier FLAPPY BOARD cache un jeu de type Flappy Bird : il faut faire monter un oiseau entre des tuyaux sans les toucher.
-
-Pour un enfant : le serveur donne un labyrinthe de tuyaux, et on dit à l’oiseau à quels moments battre des ailes.
 
 Pour un CTF player : le serveur donne un seed et une cible. On reverse les règles du jeu, on simule les tuyaux et l’oiseau en Python, on calcule une liste d’actions appelée replay, puis on envoie ce replay à l’API.
 
@@ -563,6 +574,16 @@ Si le serveur refuse le replay, vérifier dans cet ordre :
 7. **Flag** : décoder la réponse finale et récupérer CSSCTF{birdddd}.
 
 À retenir : un jeu qui semble demander des réflexes peut devenir un problème de simulation dès qu’il est déterministe et qu’on peut fournir au serveur une liste d’actions.
+
+## La logique du challenge
+
+Le jeu paraît exiger des réflexes, mais il est entièrement déterministe : le seed fixe la suite des tuyaux, et le serveur valide une manche à partir d'une simple liste d'actions (le replay). Il suffit donc de reproduire fidèlement la physique du binaire pour calculer une partie gagnante hors ligne.
+
+Le chemin jusqu'au flag est : reverser le générateur pseudo-aléatoire et les règles de mouvement et de collision, modéliser le tout en entiers, chercher une trajectoire sûre par programmation dynamique (bitsets), vérifier le replay localement, puis l'envoyer à l'API, secteur après secteur, jusqu'à récupérer le flag.
+
+## Comment corriger la faille
+
+Côté serveur, la faille est que la validation d'une manche repose entièrement sur un replay fourni par le client, pour un jeu entièrement déterministe et rejouable. Pour corriger cela, il faut rendre le résultat non rejouable hors ligne : exécuter la simulation côté serveur à partir d'entrées horodatées et signées, limiter la cadence des actions, lier chaque manche à un nonce unique, et ne jamais accepter une liste d'actions calculée à l'avance comme preuve de jeu.
 
 ---
 

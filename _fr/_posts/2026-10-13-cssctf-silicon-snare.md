@@ -6,15 +6,24 @@ hidden: true
 tags: [ctf, cssctf, reverse, hardware, logic-gates, sat]
 ---
 
-## Le défi, expliqué simplement
+## Résumé du challenge
 
-Imagine 32 petits interrupteurs. Chacun peut être éteint (`0`) ou allumé (`1`). Ils sont appelés `I00`, `I01`, …, `I31`.
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Reverse / Logique matérielle |
+| **Difficulté** | Moyen |
+| **Fichiers** | schéma SVG |
+| **Flag** | `CSSCTF{01010000010000010101001101010011}` |
+| **Résolu par** | **5KY11D01** |
 
-Les interrupteurs envoient leurs signaux dans un grand labyrinthe de petites boîtes. Chaque boîte applique une règle très simple : certaines boîtes combinent deux signaux, d’autres en inversent un. À la fin, tous ces chemins arrivent au cercle au milieu du dessin.
+---
 
-Le but est de trouver quels interrupteurs allumer pour que le cercle central s’allume. Le texte du schéma appelle ce cercle l’**override** et précise qu’il s’active quand son signal vaut `1`.
+## Vue d'ensemble
 
-Le flag attendu est la liste des 32 réglages, dans l’ordre indiqué par le dessin : `I00` d’abord, puis dans le sens horaire jusqu’à `I31`.
+Le fichier est un schéma SVG représentant un circuit logique : 32 entrées binaires `I00` à `I31`, disposées autour d'un cercle central appelé override, alimentent un réseau de portes logiques. L'objectif est de trouver la combinaison d'entrées qui met le signal de l'override à `1`.
+
+Le flag est la suite des 32 bits d'entrée, lus dans l'ordre du schéma (`I00` en premier, puis dans le sens horaire jusqu'à `I31`). Plutôt que d'essayer les 2^32 combinaisons, on transcrit le circuit en équations booléennes et on laisse un solveur SAT trouver l'affectation qui active l'override.
 
 ## 1. Comprendre les deux chiffres
 
@@ -166,6 +175,24 @@ Les lettres forment `PASS`. C’est un bon contrôle pour vérifier qu’on a ga
 ```text
 CSSCTF{01010000010000010101001101010011}
 ```
+
+## La logique du challenge
+
+Le challenge est un problème de reverse matériel : comprendre un circuit combinatoire dessiné, où chaque composant (`f` = ET, `n` = NON, `m` = XOR, `s` = deux sorties, OR et AND-NOT) applique une règle simple, et où les points de jonction propagent le même signal sur plusieurs fils.
+
+Le chemin jusqu'au flag consiste à relever chaque porte et ses connexions, à traduire le tout en contraintes booléennes, à imposer override = 1 (et I00 = 0 pour sélectionner la bonne combinaison), puis à demander une solution au solveur. Les 32 bits obtenus, lus en ASCII, donnent `PASS`, ce qui confirme l'ordre.
+
+## Comment corriger la faille
+
+Ce challenge n'expose pas une vulnérabilité logicielle classique : la leçon est qu'un circuit combinatoire, même grand, se résout instantanément dès qu'on le modélise correctement. Pour le rendre plus résistant, un auteur ajouterait de l'état séquentiel (bascules, rétroaction) ou de l'obscurcissement du schéma ; mais toute logique purement combinatoire reste à la portée d'un solveur SAT.
+
+## Résumé par phases
+
+1. **Recon** : ouvrir le SVG, repérer les 32 entrées, l'override et la légende des composants.
+2. **Relevé** : suivre chaque fil et noter les portes, leurs entrées et leurs sorties.
+3. **Modélisation** : traduire chaque porte en contrainte booléenne.
+4. **Résolution** : imposer override = 1 et I00 = 0, lancer le solveur SAT.
+5. **Vérification** : recalculer le circuit, lire les 32 bits (ASCII `PASS`) et former le flag.
 
 ---
 

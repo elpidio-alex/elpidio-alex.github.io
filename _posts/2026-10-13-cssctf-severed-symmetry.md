@@ -7,24 +7,30 @@ math: true
 tags: [ctf, cssctf, crypto, multivariate, oil-and-vinegar, linear-algebra]
 ---
 
+## Challenge Summary
+
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Cryptography / Multivariate (Oil and Vinegar) |
+| **Difficulty** | Hard |
+| **Files** | `out.txt`, `source.py` |
+| **Flag** | `CSSCTF{P35T0_5CH3M3_4TT4CK2026}` |
+| **Solved By** | **5KY11D01** |
+
+---
+
 ## Answer
 
 **Flag: CSSCTF{P35T0_5CH3M3_4TT4CK2026}**
 
-I recovered and then verified the three blocks of the encrypted message. This write-up starts with a very simple explanation, then gives the technical details and the full script.
+I recovered and then verified the three blocks of the encrypted message. The sections below detail the attack, then give the full script.
 
-## The story, explained to a five-year-old
+## Overview
 
-Imagine a box with **32 small wheels**. Each wheel can show a number from 0 to 16. The box turns these numbers into **34 clues**. The secret key is gone, but we still have the program that built the box and its clues.
+The cipher takes a block of 32 numbers modulo 17 and turns it into 34 public numbers, through an Oil and Vinegar style scheme. The private key is gone: only `source.py` and the public file `out.txt` remain.
 
-Trying every position would take far too long: there would be \(17^{32}\) possibilities. It is like looking for a needle in an unimaginable number of haystacks.
-
-But the program left a fingerprint. Inside its rules there are two hidden groups:
-
-- **4 vinegar wheels**: we can try their values. That is only \(17^4=83\,521\) possibilities.
-- **12 oil wheels**: as soon as the first four are known, they can be computed with linear equations, which are fairly simple equations.
-
-The script recovers these groups, tries the vinegar values, computes the oil values, then checks whether the 34 clues match exactly. It repeats this for the three blocks.
+A brute force over the 32 inputs would cost 17^32 tries, which is out of reach. But the construction leaves an exploitable structure: among the internal variables, 4 act as vinegar variables and 12 as oil variables. Once the 4 vinegar values are fixed, the second-stage equations become linear in the 12 oil values. So we drop from 17^32 to only 17^4 = 83,521 tries, each solved by a simple linear system modulo 17.
 
 ## The files and the parameters
 
@@ -745,6 +751,24 @@ if __name__ == "__main__":
 ## Summary
 
 The secret key is absent, but the public key keeps a fingerprint of its structure. The 4 vinegar values can be tried, and the 12 oil values become linear once those vinegar values are fixed. This property is enough to open the box.
+
+## The logic behind the challenge
+
+The challenge hinges on a misuse of a multivariate scheme: the lack of oil-oil terms in the second stage makes the system linear once the vinegar values are fixed. The public key, meant to hide this structure, keeps its fingerprint in the degree-4 coefficients and in the kernels of its Hessian matrices.
+
+The path to the flag follows that fingerprint: isolate the 16 combinations that cancel the degree-4 terms, recover the oil space through the kernels, enumerate the 17^4 vinegar values while solving the oil values by linear algebra, then rebuild the message bytes block by block up to the flag.
+
+## Hardening and remediation
+
+To fix the weakness, you must break the oil/vinegar separation that makes the system linear: use a modern, audited multivariate scheme (for example UOV with safe parameters and an affine mixing that prevents recovering the oil directions), or prefer a proven primitive. Simply enlarging the field or the number of variables is not enough: it is the structure, not the size, that is attacked here.
+
+## Phase summary
+
+1. **Recon**: read `source.py` and `out.txt`, identify the parameters (p=17, n=32, m=34) and the Oil and Vinegar scheme.
+2. **Analysis**: spot the absence of oil-oil terms and the conditional linearity of the second stage.
+3. **Algebra**: cancel the degree-4 terms, recover the oil directions through the Hessians.
+4. **Search**: enumerate the 17^4 vinegar values, solve the oil values with a linear system modulo 17.
+5. **Reconstruction**: reassemble the bytes of the three blocks up to the flag.
 
 ---
 

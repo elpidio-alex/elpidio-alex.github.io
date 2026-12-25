@@ -6,15 +6,24 @@ hidden: true
 tags: [ctf, cssctf, reverse, hardware, logic-gates, sat]
 ---
 
-## The challenge, explained simply
+## Challenge Summary
 
-Imagine 32 small switches. Each one can be off (`0`) or on (`1`). They are called `I00`, `I01`, ..., `I31`.
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Reverse / Hardware logic |
+| **Difficulty** | Medium |
+| **Files** | SVG schematic |
+| **Flag** | `CSSCTF{01010000010000010101001101010011}` |
+| **Solved By** | **5KY11D01** |
 
-The switches send their signals into a large maze of small boxes. Each box applies a very simple rule: some boxes combine two signals, others invert one. In the end, all these paths reach the circle in the middle of the drawing.
+---
 
-The goal is to find which switches to turn on so that the central circle lights up. The text of the schematic calls this circle the **override** and states that it activates when its signal is `1`.
+## Overview
 
-The expected flag is the list of the 32 settings, in the order given by the drawing: `I00` first, then clockwise up to `I31`.
+The file is an SVG schematic of a logic circuit: 32 binary inputs `I00` to `I31`, arranged around a central circle called the override, feed a network of logic gates. The goal is to find the input combination that sets the override signal to `1`.
+
+The flag is the sequence of the 32 input bits, read in the order of the schematic (`I00` first, then clockwise up to `I31`). Rather than trying the 2^32 combinations, we transcribe the circuit into boolean equations and let a SAT solver find the assignment that activates the override.
 
 ## 1. Understanding the two digits
 
@@ -166,6 +175,24 @@ The letters spell `PASS`. This is a good check that we kept the right order and 
 ```text
 CSSCTF{01010000010000010101001101010011}
 ```
+
+## The logic behind the challenge
+
+The challenge is a hardware reversing problem: understanding a drawn combinational circuit, where each component (`f` = AND, `n` = NOT, `m` = XOR, `s` = two outputs, OR and AND-NOT) applies a simple rule, and where junction dots propagate the same signal onto several wires.
+
+The path to the flag is to transcribe every gate and its connections, translate everything into boolean constraints, force override = 1 (and I00 = 0 to select the right combination), then ask the solver for a solution. The 32 resulting bits, read as ASCII, spell `PASS`, which confirms the order.
+
+## Hardening and remediation
+
+This challenge does not expose a classic software vulnerability: the lesson is that a combinational circuit, however large, is solved instantly once it is modelled correctly. To make it more resistant, an author would add sequential state (flip-flops, feedback) or schematic obfuscation; but any purely combinational logic stays within reach of a SAT solver.
+
+## Phase summary
+
+1. **Recon**: open the SVG, locate the 32 inputs, the override and the component legend.
+2. **Transcription**: follow each wire and note the gates, their inputs and outputs.
+3. **Modeling**: translate each gate into a boolean constraint.
+4. **Solving**: force override = 1 and I00 = 0, run the SAT solver.
+5. **Verification**: recompute the circuit, read the 32 bits (ASCII `PASS`) and form the flag.
 
 ---
 

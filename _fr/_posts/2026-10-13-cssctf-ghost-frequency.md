@@ -6,23 +6,30 @@ hidden: true
 tags: [ctf, cssctf, forensics, sstv, bell202, dsp]
 ---
 
+## Résumé du challenge
+
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Forensics / DSP (SSTV, Bell 202) |
+| **Difficulté** | Moyen-Difficile |
+| **Fichiers** | enregistrement WAV stéréo |
+| **Flag** | `CSSCTF{th3_gh0st_fr3qu3ncy_w4s_n3v3r_s1l3nt}` |
+| **Résolu par** | **5KY11D01** |
+
+---
+
 ## Le défi en une phrase
 
 Un enregistrement contient deux messages en même temps : une image et des petits paquets radio. L’image explique comment lire les paquets. Certains paquets manquent, alors on les reconstruit avec des morceaux de secours.
 
 **Flag :** `CSSCTF{th3_gh0st_fr3qu3ncy_w4s_n3v3r_s1l3nt}`
 
-## Explication comme à un enfant de 5 ans
+## Vue d'ensemble
 
-Imagine deux talkies-walkies qui parlent en même temps :
+L'enregistrement WAV est stéréo et transporte deux canaux indépendants : le canal gauche contient une image SSTV (mode Martin M1), le canal droit une transmission numérique en Bell 202. L'image décodée sert de mode d'emploi : elle donne les paramètres radio, les CRC32 attendus et les formules de réparation.
 
-- Le premier dessine une image, ligne après ligne.
-- Le deuxième fait des sons rapides qui veulent dire des 0 et des 1.
-- L’image donne le mode d’emploi du deuxième talkie-walkie.
-- Le deuxième talkie-walkie répète parfois un vieux paquet. Il faut garder la bonne version.
-- Il manque aussi deux paquets. Des paquets de secours permettent de les refaire.
-
-Quand tous les morceaux sont remis dans l’ordre, ils forment une archive. On ouvre cette archive et on lit le message final.
+Certains paquets numériques manquent (D2 et D5) ou sont périmés (une vieille copie de D6), mais des blocs de parité permettent de reconstituer les paquets absents par XOR. Une fois les huit blocs remis dans l'ordre et vérifiés, ils forment une archive gzip/TAR contenant le message final et le flag.
 
 ## 1. Séparer les deux canaux
 
@@ -413,6 +420,24 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+## La logique du challenge
+
+Le challenge superpose deux protocoles de transmission dans un même fichier et oblige à traiter le signal : démoduler l'image SSTV, puis échantillonner le canal Bell 202 à 1200 bauds pour en extraire les octets. La difficulté est de gérer les imperfections d'une vraie liaison radio : doublons, paquets périmés et pertes.
+
+Le chemin jusqu'au flag combine DSP et intégrité des données : on lit les paramètres dans l'image, on décode les paquets, on écarte la mauvaise session et la copie périmée de D6 grâce aux CRC, on reconstruit D2 et D5 par XOR de parité, puis on réassemble l'archive gzip et on lit le message.
+
+## Comment corriger la faille
+
+Côté conception, ce challenge montre l'intérêt d'un contrôle d'intégrité (CRC32) et d'un code correcteur simple (parité XOR) pour survivre aux pertes. Côté défense, il rappelle qu'un canal stéréo ou une sous-porteuse peut cacher un second flux : l'analyse d'un média suspect doit examiner chaque canal et chaque bande de fréquence, pas seulement le contenu audible.
+
+## Résumé par phases
+
+1. **Recon** : constater le WAV stéréo, séparer les deux canaux.
+2. **DSP** : décoder l'image SSTV et démoduler le canal Bell 202.
+3. **Intégrité** : vérifier les CRC, écarter la mauvaise session et le doublon périmé.
+4. **Réparation** : reconstruire D2 et D5 par XOR de parité.
+5. **Assemblage** : reformer l'archive gzip/TAR et lire le flag.
 
 ---
 

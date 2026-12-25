@@ -128,11 +128,7 @@ from pathlib import Path
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-ORIGINAL_IMAGE = Path(
-    r"C:\Users\amous\Downloads\Edge download\nexus_relay (1).img.xz"
-)
-LOCAL_IMAGE = Path(__file__).resolve().with_name("nexus_relay (1).img.xz")
-IMAGE_PATH = LOCAL_IMAGE if LOCAL_IMAGE.exists() else ORIGINAL_IMAGE
+IMAGE_PATH = Path(__file__).resolve().with_name("nexus_relay (1).img.xz")
 
 SQLITE_MAGIC = b"SQLite format 3\x00"
 BLOB_MAGIC = b"NXKEY_V1"

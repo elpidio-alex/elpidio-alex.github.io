@@ -6,27 +6,30 @@ hidden: true
 tags: [ctf, cssctf, forensics, carving, png, zip]
 ---
 
+## Résumé du challenge
+
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Forensics / Carving de fichiers |
+| **Difficulté** | Facile-Moyen |
+| **Fichiers** | `relay_backup.img` (32 Mio) |
+| **Flag** | `CSSCTF{d3l3t3d_d03snt_m34n_g0n3}` |
+| **Résolu par** | **5KY11D01** |
+
+---
+
 ## Réponse
 
 **Flag : CSSCTF{d3l3t3d_d03snt_m34n_g0n3}**
 
 Le message est caché dans une archive ZIP ajoutée juste après la fin d’une image PNG. Une note de l’opérateur donne le mot de passe de cette archive.
 
-## L’histoire, comme pour un enfant de 5 ans
+## Vue d'ensemble
 
-Imagine une grande boîte avec plein de tiroirs. On ouvre les tiroirs que l’on voit, mais le message n’y est pas.
+Le fichier fourni est une image disque de 32 Mio dont le début n'est rempli que de zéros, ce qui masque son contenu utile à une inspection superficielle. En parcourant les octets bruts, on trouve une image PNG, des journaux, et surtout une archive ZIP ajoutée juste après la fin du PNG.
 
-Alors, au lieu de regarder seulement les tiroirs, on examine la boîte entière, petit morceau après petit morceau. On trouve une image. Et juste après la fin de cette image, il y a une autre petite boîte cachée.
-
-Cette petite boîte est fermée avec un mot de passe. Une note oubliée donne le mot de passe. On ouvre la boîte, et on trouve le message final.
-
-C’est tout le truc du challenge :
-
-1. regarder les octets bruts de l’image disque ;
-2. trouver l’image PNG et lire son marqueur de fin ;
-3. regarder juste après ce marqueur et trouver le ZIP ;
-4. retrouver le mot de passe dans la note de l’opérateur ;
-5. ouvrir le ZIP et lire la transmission.
+Cette archive est protégée par un mot de passe que l'on retrouve dans une note d'opérateur présente dans l'image. Il suffit alors de découper (carving) la partie ZIP, de l'ouvrir avec ce mot de passe et de lire la transmission finale, qui contient le flag.
 
 ## Ce qu’il y a dans le fichier
 
@@ -236,6 +239,23 @@ Le script affiche les fichiers contenus dans l’archive, le texte de la transmi
 ## Résumé en une phrase
 
 Le message n’avait pas disparu : il était dans un ZIP caché après la fin du PNG, et la note de l’opérateur donnait le mot de passe pour l’ouvrir.
+
+## La logique du challenge
+
+Le challenge illustre un principe clé en forensique : supprimer ou cacher un fichier ne détruit pas ses octets. L'archive est stockée dans l'espace de l'image situé après le marqueur de fin du PNG (IEND), là où les outils classiques ne regardent pas, et le mot de passe traîne en clair dans une note.
+
+Le chemin jusqu'au flag consiste à lire l'image au niveau des octets, localiser précisément la fin du PNG, isoler le ZIP par ses signatures (PK 03 04 et PK 05 06), récupérer le mot de passe dans la note, puis extraire et lire la transmission.
+
+## Comment corriger la faille
+
+Côté défense, on retient qu'une donnée sensible ne doit jamais être simplement ajoutée en fin de fichier ni protégée par un mot de passe stocké à côté. Pour réellement effacer des données, il faut écraser l'espace concerné (wipe) et non se contenter d'une suppression logique ; et tout secret doit être chiffré avec une clé qui ne voyage pas avec la donnée.
+
+## Résumé par phases
+
+1. **Recon** : repérer la taille de l'image et son début nul, chercher des chaînes lisibles.
+2. **Carving** : trouver la fin du PNG (IEND) et la signature ZIP qui suit.
+3. **Extraction** : récupérer le mot de passe dans la note, ouvrir l'archive.
+4. **Lecture** : lire la transmission et extraire le flag.
 
 ---
 

@@ -6,31 +6,26 @@ hidden: true
 tags: [ctf, cssctf, reverse, vm, memory-editing]
 ---
 
-| | |
-|---|---|
-| **Category** | Reverse engineering / Memory editing |
-| **Binary** | `prince_walk`, ELF 64-bit PIE, x86-64, stripped |
-| **Tools** | `file`, Ghidra, `readelf`, Python 3 (and PINCE for the dynamic path) |
-| **Goal** | Understand the program and recover the hidden message |
-| **Result** | the final message (not kept) |
+## Challenge Summary
+
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Reverse / Memory editing + VM |
+| **Difficulty** | Medium-Hard |
+| **Files** | `prince_walk` (ELF x86-64 PIE, stripped) |
+| **Flag** | not kept (printed in-game) |
+| **Solved By** | **5KY11D01** |
 
 ---
 
-## Part 1: Explained to a five-year-old
+## Overview
 
-Imagine a little character walking on an **endless magic map**. There is grass, water, rocks and trees.
+`prince_walk` is a 64-bit ELF binary (PIE, stripped): a terminal sandbox designed to practice memory editing with PINCE. The player moves on an infinite, deterministic map; the destination `(999999, 999999)` is far too distant to reach on foot (about two million steps).
 
-At the very end of the map, very very far away, there is a **treasure**: a secret message. To get there on foot, you would have to walk **almost two million steps**. That is huge, we would be very tired.
+Two paths lead to the hidden message: the dynamic path, which edits the two position integers in memory to teleport to the destination, and the static path (used here), which reimplements the decryption virtual machine outside the binary. The message appears only when the position is exactly the destination.
 
-But the game has a **shortcut**: the character's position is written in a little **notebook** (the computer's memory). With a special tool (**PINCE**), we can **erase** the numbers in the notebook and write the treasure's numbers. The character arrives at once. The game notices and says: *"Reality has shifted!"*
-
-The secret message is then locked in a **chest with many locks** (a tiny computer inside the game). To open it, you have to turn the locks in the right order, 8,320 times. I did not try to open the chest with my hands: I **copied the recipe of the locks** into a small Python program, which opened the chest by itself.
-
-**Moral:** when a game hides a secret, you can either **cheat in the game** (change the notebook), or **read the game's blueprint** (do reverse engineering) and find the secret without playing.
-
----
-
-## Part 2: Technical write-up
+## Technical analysis
 
 ### 1. Reconnaissance
 
@@ -373,14 +368,23 @@ The valid FNV-1a checksum proves that the decryption is exact: a single wrong bi
 
 ---
 
-## Part 3: Takeaways
+## The logic behind the challenge
 
-1. **A table in `.rodata` is invisible in the decompilation**: Ghidra only shows `DAT_xxxx`. You have to go read the bytes yourself.
-2. **PIE: Ghidra address != file address.** You have to go through the program headers (`PT_LOAD`) to convert correctly.
-3. **A state-dependent VM** (each instruction's hash depends on the previous state) forbids decoding the table in one block. You have to execute it faithfully, in order.
-4. **The end checks (length, ASCII, FNV-1a)** serve as proof of success: if the checksum passes, the port is correct.
-5. **Two paths, same result**: cheat in memory (dynamic) or reimplement the logic (static). The static path does not even require running the binary.
-6. **The game detects cheating but does not prevent it**: the challenge is made to be bypassed with PINCE, the anti-cheat only changes the displayed message.
+The core of the challenge is a state-dependent virtual machine, hidden in an encrypted table in the `.rodata` section. Each instruction is decrypted with a hash that depends on the current state, which evolves at every turn: the table cannot be decoded in one block, it must be executed in order, from the correct seed (999999).
+
+The path to the message: recognize the sandbox and its cheat detection, locate the table in `.rodata` (converting the Ghidra address to a file offset via the `PT_LOAD`), reimplement the interpreter and its opcodes, run it with the initial state 999999, then validate the result by its format and its FNV-1a checksum.
+
+## Hardening and remediation
+
+This binary is deliberately built to be bypassed (it even allows a debugger to attach via `PR_SET_PTRACER`), so there is no flaw to fix in the strict sense. If the goal were to protect a real secret, the lessons are clear: never trust a position or a state stored client-side, do not rely on a mere cheat detection that only changes a message, and remember that a table in `.rodata` and a home-made VM can always be reimplemented statically.
+
+## Phase summary
+
+1. **Recon**: identify the stripped PIE ELF and the PINCE sandbox.
+2. **Reverse**: analyse the game loop, the cheat detection and the hidden function `FUN_00102c52`.
+3. **Location**: find the encrypted table in `.rodata`, convert the address via the `PT_LOAD`.
+4. **Modeling**: reimplement the state-dependent VM and its opcodes.
+5. **Execution**: run with state 999999, validate by the format and the FNV-1a checksum.
 
 ---
 

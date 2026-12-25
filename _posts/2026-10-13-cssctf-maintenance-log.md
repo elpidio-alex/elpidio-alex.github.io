@@ -6,10 +6,17 @@ hidden: true
 tags: [ctf, cssctf, pwn, off-by-one, stack-pivot, ret2win]
 ---
 
-**Category:** Pwn
-**Difficulty:** Easy / Medium
-**Author:** 5KY11D01
-**Flag format:** `CSSCTF{...}`
+## Challenge Summary
+
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Pwn / Binary exploitation |
+| **Difficulty** | Easy-Medium |
+| **Connection** | `nc 34.116.80.78 7312` |
+| **Files** | `sector01_handout.zip` |
+| **Flag** | not kept (read from the remote server) |
+| **Solved By** | **5KY11D01** |
 
 ---
 
@@ -342,6 +349,24 @@ The two functions we control (`report` and `tagging`) have **none**, which makes
 ```
 CSSCTF{...}    flag récupéré sur le serveur distant
 ```
+
+## The logic behind the challenge
+
+The flaw is an off-by-one in the `tagging` function: a `read` of one extra byte overwrites the LSB of the saved RBP. Because this function and `report` have no canary and the binary is No PIE, that single byte is enough to hijack execution.
+
+The path to the flag: leak the address of report's buffer via `%p`, write a fake frame and a ROP chain into that buffer, then, by changing the LSB of the RBP, pivot the stack into our buffer on the `leave ; ret`. The ROP sets `rdi = 0xdeadbeef` and `rsi = 0xcafebabe` then calls `win`, which reads and prints the flag.
+
+## Hardening and remediation
+
+The fix is direct: remove the off-by-one by reading at most the buffer size (`read(0, buf, 0x20)` instead of `0x21`). As defense in depth, compile with every protection enabled: stack canaries on all functions, full PIE and Full RELRO, so that a single overflowed byte is no longer enough to take control of the flow and addresses are not fixed.
+
+## Phase summary
+
+1. **Recon**: extract the handout, note the remote service and the protections (No PIE, NX, partial canary).
+2. **Reverse**: analyse `main`, `report`, `tagging` and `win`, spot the `%p` leak and the off-by-one.
+3. **Analysis**: understand the LSB-of-RBP overwrite and the stack pivot.
+4. **Exploitation**: build the ROP (`rdi`, `rsi`, `win`) in the leaked buffer.
+5. **Flag**: trigger `win` on the remote service and recover the flag.
 
 ---
 

@@ -6,23 +6,30 @@ hidden: true
 tags: [ctf, cssctf, forensics, sstv, bell202, dsp]
 ---
 
+## Challenge Summary
+
+| Attribute | Details |
+|:---|:---|
+| **Event** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Category** | Forensics / DSP (SSTV, Bell 202) |
+| **Difficulty** | Medium-Hard |
+| **Files** | stereo WAV recording |
+| **Flag** | `CSSCTF{th3_gh0st_fr3qu3ncy_w4s_n3v3r_s1l3nt}` |
+| **Solved By** | **5KY11D01** |
+
+---
+
 ## The challenge in one sentence
 
 A recording holds two messages at the same time: an image and small radio packets. The image explains how to read the packets. Some packets are missing, so we rebuild them with backup pieces.
 
 **Flag:** `CSSCTF{th3_gh0st_fr3qu3ncy_w4s_n3v3r_s1l3nt}`
 
-## Explained to a five-year-old
+## Overview
 
-Imagine two walkie-talkies talking at the same time:
+The WAV recording is stereo and carries two independent channels: the left channel holds an SSTV image (Martin M1 mode), the right channel a Bell 202 digital transmission. The decoded image is the instruction sheet: it gives the radio parameters, the expected CRC32 values and the repair formulas.
 
-- The first one draws a picture, line after line.
-- The second one makes quick sounds that mean 0s and 1s.
-- The picture gives the instructions for the second walkie-talkie.
-- The second walkie-talkie sometimes repeats an old packet. We have to keep the right version.
-- Two packets are also missing. Backup packets let us rebuild them.
-
-When all the pieces are put back in order, they form an archive. We open that archive and read the final message.
+Some digital packets are missing (D2 and D5) or stale (an old copy of D6), but parity blocks let us rebuild the missing packets with XOR. Once the eight blocks are reordered and verified, they form a gzip/TAR archive holding the final message and the flag.
 
 ## 1. Separate the two channels
 
@@ -413,6 +420,24 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+## The logic behind the challenge
+
+The challenge layers two transmission protocols in one file and forces signal processing: demodulate the SSTV image, then sample the Bell 202 channel at 1200 baud to extract its bytes. The difficulty is handling the flaws of a real radio link: duplicates, stale packets and losses.
+
+The path to the flag combines DSP and data integrity: read the parameters from the image, decode the packets, discard the wrong session and the stale copy of D6 using the CRCs, rebuild D2 and D5 by parity XOR, then reassemble the gzip archive and read the message.
+
+## Hardening and remediation
+
+On the design side, this challenge shows the value of an integrity check (CRC32) and a simple error-correcting code (XOR parity) to survive losses. On the defensive side, it is a reminder that a stereo channel or a subcarrier can hide a second stream: analysing a suspicious medium must examine every channel and every frequency band, not just the audible content.
+
+## Phase summary
+
+1. **Recon**: notice the stereo WAV, split the two channels.
+2. **DSP**: decode the SSTV image and demodulate the Bell 202 channel.
+3. **Integrity**: check the CRCs, discard the wrong session and the stale duplicate.
+4. **Repair**: rebuild D2 and D5 by parity XOR.
+5. **Assembly**: reform the gzip/TAR archive and read the flag.
 
 ---
 

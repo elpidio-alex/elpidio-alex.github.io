@@ -6,31 +6,26 @@ hidden: true
 tags: [ctf, cssctf, reverse, vm, memory-editing]
 ---
 
-| | |
-|---|---|
-| **Catégorie** | Reverse engineering / Memory editing |
-| **Binaire** | `prince_walk`, ELF 64-bit PIE, x86-64, stripped |
-| **Outils** | `file`, Ghidra, `readelf`, Python 3 (et PINCE pour la voie dynamique) |
-| **Objectif** | Comprendre le programme et retrouver le message caché |
-| **Résultat** | le message final (non conservé) |
+## Résumé du challenge
+
+| Attribut | Détails |
+|:---|:---|
+| **Événement** | [CSSCTF 2026](https://ctf.cybersecurity.sydney/) |
+| **Catégorie** | Reverse / Édition mémoire + VM |
+| **Difficulté** | Moyen-Difficile |
+| **Fichiers** | `prince_walk` (ELF x86-64 PIE, strippé) |
+| **Flag** | non conservé (affiché dans le jeu) |
+| **Résolu par** | **5KY11D01** |
 
 ---
 
-##  Partie 1 : Explication pour un enfant de 5 ans
+## Vue d'ensemble
 
-Imagine un petit bonhomme qui se promène sur une **carte magique sans fin**. Il y a de l'herbe, de l'eau, des cailloux et des arbres.
+`prince_walk` est un binaire ELF 64 bits (PIE, strippé) : un bac à sable terminal conçu pour s'entraîner à l'édition mémoire avec PINCE. Le joueur se déplace sur une carte infinie et déterministe ; la destination `(999999, 999999)` est bien trop loin pour être atteinte à pied (environ deux millions de pas).
 
-Au tout bout de la carte, très très loin, il y a un **trésor** : un message secret. Pour y aller à pied, il faudrait marcher **presque deux millions de pas**. C'est énorme, on serait très fatigué.
+Deux voies mènent au message caché : la voie dynamique, qui modifie en mémoire les deux entiers de position pour se téléporter à la destination, et la voie statique (utilisée ici), qui réimplémente hors du binaire la machine virtuelle de déchiffrement. Le message n'apparaît que lorsque la position vaut exactement la destination.
 
-Mais le jeu a une **cachette** : la position du bonhomme est écrite dans un petit **cahier** (la mémoire de l'ordinateur). Avec un outil spécial (**PINCE**), on peut **gommer** les chiffres du cahier et écrire les chiffres du trésor. Le bonhomme arrive d'un coup. Le jeu le remarque et dit : *« La réalité a changé ! »*
-
-Le message secret est ensuite enfermé dans un **coffre avec plein de serrures** (un mini-ordinateur à l'intérieur du jeu). Pour l'ouvrir, il faut tourner les serrures dans le bon ordre, 8 320 fois. Moi, je n'ai pas cherché à ouvrir le coffre avec mes mains : j'ai **copié la recette des serrures** dans un petit programme Python, qui a ouvert le coffre tout seul.
-
-**Morale :** quand un jeu cache un secret, on peut soit **tricher dans le jeu** (changer le cahier), soit **lire le plan du jeu** (faire du reverse) et trouver le secret sans jouer.
-
----
-
-##  Partie 2 : Write-up technique
+## Analyse technique
 
 ### 1. Reconnaissance
 
@@ -373,16 +368,23 @@ Le checksum FNV-1a valide prouve que le déchiffrement est exact : un seul bit f
 
 ---
 
-##  Partie 3 : Ce qu'on retient
+## La logique du challenge
 
-1. **Une table dans `.rodata` est invisible dans le décompilé** : Ghidra ne montre que `DAT_xxxx`. Il faut aller lire les octets soi-même.
-2. **PIE : adresse Ghidra ≠ adresse fichier.** Il faut passer par les en-têtes de programme (`PT_LOAD`) pour convertir correctement.
-3. **Une VM à état dépendant** (le hash de chaque instruction dépend de l'état précédent) interdit de décoder la table en bloc. Il faut l'exécuter fidèlement, dans l'ordre.
-4. **Les checks de fin (longueur, ASCII, FNV-1a)** servent de preuve de réussite : si le checksum passe, le port est correct.
-5. **Deux voies, même résultat** : tricher en mémoire (dynamique) ou réimplémenter la logique (statique). La voie statique ne demande même pas de lancer le binaire.
-6. **Le jeu détecte la triche mais ne l'empêche pas** : le challenge est fait pour être contourné avec PINCE, l'anti-triche ne fait que changer le message affiché.
+Le cœur du challenge est une machine virtuelle à état dépendant, cachée dans une table chiffrée de la section `.rodata`. Chaque instruction est déchiffrée avec un hash qui dépend de l'état courant, lequel évolue à chaque tour : impossible de décoder la table d'un bloc, il faut l'exécuter dans l'ordre, à partir de la bonne graine (999999).
 
----
+Le chemin jusqu'au message : reconnaître le bac à sable et sa détection de triche, localiser la table dans `.rodata` (en convertissant l'adresse Ghidra en offset fichier via les `PT_LOAD`), réimplémenter l'interpréteur et ses opcodes, l'exécuter avec l'état initial 999999, puis valider le résultat par son format et son checksum FNV-1a.
+
+## Comment corriger la faille
+
+Ce binaire est volontairement conçu pour être contourné (il autorise même l'attache d'un débogueur via `PR_SET_PTRACER`), donc il n'y a pas de faille à corriger au sens strict. S'il s'agissait de protéger un vrai secret, les leçons sont claires : ne jamais faire confiance à une position ou à un état stockés côté client, ne pas se reposer sur une simple détection de triche qui se contente de changer un message, et savoir qu'une table en `.rodata` et une VM maison peuvent toujours être réimplémentées statiquement.
+
+## Résumé par phases
+
+1. **Recon** : identifier l'ELF PIE strippé et le bac à sable PINCE.
+2. **Reverse** : analyser la boucle de jeu, la détection de triche et la fonction cachée `FUN_00102c52`.
+3. **Localisation** : trouver la table chiffrée en `.rodata`, convertir l'adresse via les `PT_LOAD`.
+4. **Modélisation** : réimplémenter la VM à état dépendant et ses opcodes.
+5. **Exécution** : lancer avec l'état 999999, valider par le format et le checksum FNV-1a.
 
 ---
 
