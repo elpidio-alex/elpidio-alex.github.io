@@ -12,6 +12,7 @@
 # One sub-category per event
 - name: Writeups
   children:
+    - Hack The Holidays CTF 2026
     - HackTheWeb CTF 2026
     - CSSCTF 2026
     - IPNET CYBER BATTLE 2026

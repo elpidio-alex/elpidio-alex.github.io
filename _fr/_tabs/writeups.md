@@ -11,6 +11,32 @@ Writeups détaillés, solutions pas à pas et analyses techniques de challenges 
 
 ### Compétitions et événements CTF
 
+#### **Hack The Holidays CTF 2026**
+> Événement : **Hack The Holidays CTF 2026** &nbsp;|&nbsp; Organisateur : **Peshawar Pentesters** &nbsp;|&nbsp; Plateforme : **WebVerse Labs** &nbsp;|&nbsp; Domaines : **Sécurité web, API et côté serveur**
+
+La suite de fin d'année de HackTheWeb, même organisateur et même plateforme. Voici les quatorze challenges web que j'ai résolus, de l'injection SQL et l'IDOR jusqu'au SSTI, au XXE et à la désérialisation non sécurisée.
+
+{% assign hth_posts = site.posts | where_exp: "item", "item.tags contains 'hacktheholidays'" %}
+
+{% if hth_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in hth_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-warning text-dark me-2">HTH</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups Hack The Holidays arrivent !**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **NCTF 2026**
 > Événement : **NCTF 2026** (CTF national du Togo) &nbsp;|&nbsp; Portée : **Nationale** &nbsp;|&nbsp; Domaines : **Web, Cloud, Cryptographie, Forensics, Pwn**
 

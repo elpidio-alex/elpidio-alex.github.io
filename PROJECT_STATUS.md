@@ -65,6 +65,21 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   in a dedicated section of the Writeups tab (badge `CLUB`) and declared in both category data files. There is
   no event article and no Achievements table entry, since it is club training, not a competition.
 
+- **Hack The Holidays CTF 2026** : 14 write-ups, all `2026-12-26-hack-the-holidays-*`, categories
+  `[Writeups, Hack The Holidays CTF 2026]`, tag `hacktheholidays`, `hidden: true`, author handle `0xR3v3ng3r`
+  (same handle and platform as HackTheWeb), flags kept. The holiday follow-up to HackTheWeb, same organizer
+  (Peshawar Pentesters) on WebVerse Labs; all challenges are web. Generated from the user's own polished French
+  write-ups (`Write-up Hack The Holiday's CTF 2026.zip`, one folder per challenge with writeup.md, writeup.pdf,
+  exploit.py and figures): hand-written FR, professional-English EN, with per-challenge figures. Challenges and
+  difficulty: scribe (Hard, SSTI Handlebars plus privesc), tangent (Hard, stored XSS), rosterly (Hard, Java
+  deserialization), clearclaim (Hard, XXE via XInclude), rostrum (Hard, stored XSS plus CSP/OOB), castiron
+  (Medium, GraphQL IDOR), expensed (Medium, HTML injection to LFI in wkhtmltopdf), opened (Medium, Ruby open()
+  RCE), topout (Medium, IDOR plus Cloudflare email decode), mealrun (Medium, NoSQL injection), relationwho
+  (Easy, PHP type juggling), doublefigure (Easy, broken access control), menace-comics (Easy, SQLi numeric
+  oracle), tockerry (Easy, SSI injection). The Scribe post wraps its literal Handlebars braces in Liquid raw
+  tags. No Achievements table entry and no event article yet (waiting on the certificate); the Writeups-tab
+  section header is plain text, not yet linked to an event post.
+
 - **NCTF 2026** : 31 write-ups from the NCTF 2026 (Togo National CTF), all `2026-11-2*-nctf-*`, categories
   `[Writeups, NCTF 2026]`, tag `nctf`, `hidden: true`, author handle `5KY11D01`. Both solved and unsolved
   challenges, by the user's choice. Flags kept where captured; unsolved ones carry a `Status` row (English)
@@ -78,7 +93,8 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   (the user has not asked for one).
 
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
-`ipnet-cyberclub/<challenge>/`). The HackTheWeb and NCTF 2026 write-ups have no per-challenge images.
+`ipnet-cyberclub/<challenge>/`). The HackTheWeb and NCTF 2026 write-ups have no per-challenge images. The Hack The Holidays CTF 2026 write-ups
+do have per-challenge figures, in `assets/img/posts/hack-the-holidays-2026/<slug>/`.
 
 ## Site configuration decisions already made
 
@@ -95,7 +111,7 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
 - **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
   `hidden: true`, so the home shows only the main posts. They still appear on
   the Writeups page, in Archives, and under their categories.
-- **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: HackTheWeb
+- **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: Hack The Holidays (tag `hacktheholidays`, badge `HTH`), HackTheWeb
   (tag `hacktheweb`), NCTF 2026 (tag `nctf`, badge `NCTF`), IPNET Cyberclub (tag `ipnet-cyberclub`), CSSCTF
   (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
 - **Certifications:** no posts, by the user's choice. They are a gallery on the Achievements pages, built by
@@ -116,9 +132,9 @@ The following are not done yet. The site currently shows sample or placeholder c
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).
-- **Hack The Holidays CTF 2026** : follow-up event on 26 December 2026 (same organizer, Peshawar Pentesters).
-  The user is registered; write-ups to be added afterwards. The structure is ready (just add an event section
-  and posts with an event tag, as for HackTheWeb).
+- **Hack The Holidays CTF 2026** : the 14 bilingual challenge write-ups are published (`2026-12-26-hack-the-holidays-*`,
+  handle `0xR3v3ng3r`, flags kept, with per-challenge figures). Still pending: the event article (waiting on the
+  certificate), and linking the Writeups-tab section header to that article once it exists.
 - **Profiles** : Hack The Box, TryHackMe and Root-Me profile links are "coming soon" placeholders in
   `writeups.md`.
 

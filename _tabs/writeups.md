@@ -11,6 +11,32 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 ### CTF Competitions & Events
 
+#### **Hack The Holidays CTF 2026**
+> Event: **Hack The Holidays CTF 2026** &nbsp;|&nbsp; Organizer: **Peshawar Pentesters** &nbsp;|&nbsp; Platform: **WebVerse Labs** &nbsp;|&nbsp; Focus: **Web Application, API & Server-Side Security**
+
+The holiday follow-up to HackTheWeb, same organizer and platform. These are the fourteen web challenges I solved, from SQL injection and IDOR to SSTI, XXE and insecure deserialization.
+
+{% assign hth_posts = site.posts | where_exp: "item", "item.tags contains 'hacktheholidays'" %}
+
+{% if hth_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in hth_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-warning text-dark me-2">HTH</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%b %d, %Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Hack The Holidays write-ups incoming!**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **NCTF 2026**
 > Event: **NCTF 2026** (Togo National CTF) &nbsp;|&nbsp; Scope: **National** &nbsp;|&nbsp; Focus: **Web, Cloud, Cryptography, Forensics, Pwn**
 
