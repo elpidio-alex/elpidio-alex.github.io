@@ -3,7 +3,7 @@
 Internal progress and handoff notes for this blog. Not published (listed in `_config.yml` `exclude`).
 Keep it in English, like the other internal docs. Update it whenever the site's state changes.
 
-Last updated: 2026-12-25.
+Last updated: 2026-12-26.
 
 ## What this is
 
@@ -65,8 +65,20 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   in a dedicated section of the Writeups tab (badge `CLUB`) and declared in both category data files. There is
   no event article and no Achievements table entry, since it is club training, not a competition.
 
+- **NCTF 2026** : 31 write-ups from the NCTF 2026 (Togo National CTF), all `2026-11-2*-nctf-*`, categories
+  `[Writeups, NCTF 2026]`, tag `nctf`, `hidden: true`, author handle `5KY11D01`. Both solved and unsolved
+  challenges, by the user's choice. Flags kept where captured; unsolved ones carry a `Status` row (English)
+  / `Statut` (French) and a `*Challenge by ...*` footer instead of `*... solved by ...*`. Domains tagged per
+  post (web, crypto, cloud, pwn, forensics, active-directory); crypto posts carry `math: true`. Solved: bibliotech,
+  be-git-exposed, sokode, agbodrafo, aneho, kpata, atike, forensics-breach, enye, olink, yeye, koutammakou,
+  queue-prefix, proformat, togoville, boazak-pagne, nexora, shallow-fords, curfew, ghostflag, bridged-deser,
+  cms-smuggle, cine-noctambule, boazak-agbale, identity-prefix, lockstep. Unsolved (Status row): mq-0xdefault,
+  boot2root-webapp, dodo, adzogbo, good-luck. Source had no images (text/code only). Post dates are November 2026
+  placeholders the user can adjust. NCTF is a real national competition; no Achievements table entry was added
+  (the user has not asked for one).
+
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
-`ipnet-cyberclub/<challenge>/`). The HackTheWeb write-ups have no per-challenge images.
+`ipnet-cyberclub/<challenge>/`). The HackTheWeb and NCTF 2026 write-ups have no per-challenge images.
 
 ## Site configuration decisions already made
 
@@ -84,8 +96,8 @@ Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`,
   `hidden: true`, so the home shows only the main posts. They still appear on
   the Writeups page, in Archives, and under their categories.
 - **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: HackTheWeb
-  (tag `hacktheweb`), CSSCTF (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all
-  write-ups.
+  (tag `hacktheweb`), NCTF 2026 (tag `nctf`, badge `NCTF`), IPNET Cyberclub (tag `ipnet-cyberclub`), CSSCTF
+  (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
 - **Certifications:** no posts, by the user's choice. They are a gallery on the Achievements pages, built by
   `_includes/certifications.html` from `_data/certifications.yml`, with images in
   `assets/img/certifications/`. To add one, drop the image there and add an entry to the data file.
