@@ -76,7 +76,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   (Medium, GraphQL IDOR), expensed (Medium, HTML injection to LFI in wkhtmltopdf), opened (Medium, Ruby open()
   RCE), topout (Medium, IDOR plus Cloudflare email decode), mealrun (Medium, NoSQL injection), relationwho
   (Easy, PHP type juggling), doublefigure (Easy, broken access control), menace-comics (Easy, SQLi numeric
-  oracle), tockerry (Easy, SSI injection). The Scribe post wraps its literal Handlebars braces in Liquid raw
+  oracle), tockerry (Easy, SSI injection). Each post embeds its full `exploit.py` in a code block wrapped in Liquid raw tags; Scribe's also contains literal Handlebars braces, hence the raw
   tags. No Achievements table entry and no event article yet (waiting on the certificate); the Writeups-tab
   section header is plain text, not yet linked to an event post.
 
