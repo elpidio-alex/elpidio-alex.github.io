@@ -11,6 +11,32 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 
 ### CTF Competitions & Events
 
+#### **NCTF 2026**
+> Event: **NCTF 2026** (Togo National CTF) &nbsp;|&nbsp; Scope: **National** &nbsp;|&nbsp; Focus: **Web, Cloud, Cryptography, Forensics, Pwn**
+
+The Togo national Capture The Flag. These are my write-ups for the challenges I worked on, solved and unsolved alike, across web, cloud, crypto and forensics.
+
+{% assign nctf_posts = site.posts | where_exp: "item", "item.tags contains 'nctf'" %}
+
+{% if nctf_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in nctf_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-dark me-2">NCTF</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%b %d, %Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **NCTF 2026 write-ups incoming!**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **IPNET Cyberclub**
 > Organizer: **IPNET Cyber Club** &nbsp;|&nbsp; Focus: **Steganography, Forensics, Reverse, Cryptography**
 

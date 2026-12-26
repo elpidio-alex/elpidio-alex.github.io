@@ -11,6 +11,32 @@ Writeups détaillés, solutions pas à pas et analyses techniques de challenges 
 
 ### Compétitions et événements CTF
 
+#### **NCTF 2026**
+> Événement : **NCTF 2026** (CTF national du Togo) &nbsp;|&nbsp; Portée : **Nationale** &nbsp;|&nbsp; Domaines : **Web, Cloud, Cryptographie, Forensics, Pwn**
+
+Le Capture The Flag national du Togo. Voici mes write-ups des challenges sur lesquels j'ai travaillé, résolus comme non résolus, en web, cloud, crypto et forensics.
+
+{% assign nctf_posts = site.posts | where_exp: "item", "item.tags contains 'nctf'" %}
+
+{% if nctf_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in nctf_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-dark me-2">NCTF</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups NCTF 2026 arrivent !**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **IPNET Cyberclub**
 > Organisateur : **IPNET Cyber Club** &nbsp;|&nbsp; Domaines : **Stéganographie, forensics, reverse, cryptographie**
 
