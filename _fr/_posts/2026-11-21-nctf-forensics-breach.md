@@ -17,6 +17,9 @@ tags: [ctf, nctf, forensics]
 
 ---
 
+![Breach Investigation : aperçu](/assets/img/posts/nctf/nctf-forensics-breach-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Breach Investigation
 
 On fournit une capture réseau `nctf_breach_investigation.pcapng`. Scénario : un poste d'un hôtel est infecté ; un script téléchargé depuis un serveur de commande (C2) collecte discrètement des données et les exfiltre. Il faut retrouver le flag.
@@ -71,6 +74,9 @@ Ce challenge illustre une technique réelle d'exfiltration « bas bruit » : plu
 #### Comment se défendre
 
 Côté défense, il faut surveiller les **anomalies comportementales** plutôt que les seules signatures : un poste qui émet des centaines de cookies à forte entropie vers un domaine jamais vu est détectable par un IDS/NDR et par des règles de DLP (Data Loss Prevention). On segmente le réseau (le poste invité d'un hôtel ne devrait pas joindre librement Internet), on force le trafic sortant via un proxy qui journalise et inspecte les en-têtes HTTP, et on bloque le DNS/HTTP vers des domaines non catégorisés. Enfin, l'exécution de scripts téléchargés (`keylogger.py`) doit être empêchée par de l'allow-listing d'applications et la journalisation des processus (EDR), de sorte que le téléchargement du C2 déclenche une alerte avant même l'exfiltration.
+
+
+![Breach Investigation : exécution](/assets/img/posts/nctf/nctf-forensics-breach-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

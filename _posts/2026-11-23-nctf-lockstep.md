@@ -18,6 +18,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Lockstep: overview](/assets/img/posts/nctf/nctf-lockstep-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Lockstep write-up
 
 A corporate workspace with an internal URL-preview tool (the server fetches a page for you). Admin access is closed to members. Logging in as `amina / welcome2026`, we abuse the preview fetcher as an SSRF to reach internal services, read the admin session from an unauthenticated Redis, and replay it.
@@ -74,6 +77,9 @@ The core is an **SSRF** in the preview service, and several flaws add up. (a) Th
 - **Forbid dangerous schemes:** allow only `http`/`https`, ban `gopher`/`file`/`dict`/`ftp`, and re-validate on redirects.
 - **Secure Redis:** do not expose it, enable `requirepass` and protected-mode, isolate it on a private segment, and never store an admin session id in cleartext under a guessable key.
 - **Defense in depth:** isolate the fetcher with egress filtering, and rotate/expire sessions so a stolen sid does not stay valid.
+
+
+![Lockstep: exploit run](/assets/img/posts/nctf/nctf-lockstep-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

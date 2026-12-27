@@ -17,6 +17,9 @@ tags: [ctf, nctf, web, forensics]
 
 ---
 
+![Be: overview](/assets/img/posts/nctf/nctf-be-git-exposed-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Be write-up
 
 The prompt talks about an "abandoned git repository". When a developer deploys a site with a `git clone` or `git pull` in the web directory **without removing the `.git/`**, the whole code history becomes downloadable. And history often holds secrets that were deleted "later" but are still present in the old commits.
@@ -72,6 +75,9 @@ This challenge teaches two pentest reflexes. First, **a website is not only its 
 #### How to defend against it
 
 **Never** deploy the `.git/` to production (deploy an *export* of the code, or block access to the folder on the server side: `location ~ /\.git { deny all; }` under nginx). Purge already-committed secrets with `git filter-repo`, and treat those secrets as **compromised** (rotate and revoke them). Finally, do not rely on ZIP encryption: use a real secret vault and high-entropy passwords.
+
+
+![Be: exploit run](/assets/img/posts/nctf/nctf-be-git-exposed-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

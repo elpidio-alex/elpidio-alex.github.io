@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![BiblioTech : aperçu](/assets/img/posts/nctf/nctf-bibliotech-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de BiblioTech
 
 **BiblioTech** est une application de bibliothèque qui accepte des données au format **XML** (import de fiches, recherche, etc.). Dès qu'un serveur **parse du XML fourni par l'utilisateur** sans désactiver les entités externes, on peut l'obliger à lire des fichiers locaux. C'est une faille **XML External Entity (XXE)**.
@@ -63,6 +66,9 @@ Le but pédagogique est de montrer que **« parser du XML » n'est pas une opér
 #### Comment corriger
 
 Désactiver explicitement les entités externes et les DOCTYPE dans le parseur. En Python avec `lxml` : `etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)` ; mieux encore, utiliser `defusedxml`, qui bloque XXE et billion-laughs par défaut. En Java, mettre `FEATURE_SECURE_PROCESSING` et `disallow-doctype-decl` à `true`. Règle générale : **interdire les DTD** quand le document vient de l'extérieur, et n'accepter que le schéma strictement attendu.
+
+
+![BiblioTech : exécution](/assets/img/posts/nctf/nctf-bibliotech-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

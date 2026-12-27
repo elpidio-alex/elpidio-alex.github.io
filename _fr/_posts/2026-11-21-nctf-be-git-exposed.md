@@ -17,6 +17,9 @@ tags: [ctf, nctf, web, forensics]
 
 ---
 
+![Be : aperçu](/assets/img/posts/nctf/nctf-be-git-exposed-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Be
 
 L'énoncé parle d'un « dépôt git abandonné ». Quand un développeur déploie son site en faisant un `git clone` ou `git pull` dans le dossier web **sans supprimer le `.git/`**, tout l'historique du code devient téléchargeable. Et l'historique contient souvent des secrets supprimés « plus tard »... mais toujours présents dans les anciens commits.
@@ -72,6 +75,9 @@ Ce challenge enseigne deux réflexes de pentest. D'abord, **un site web n'est pa
 #### Comment corriger
 
 Ne **jamais** déployer le `.git/` en production (déployer un *export* du code, ou bloquer l'accès au dossier côté serveur : `location ~ /\.git { deny all; }` sous nginx). Purger les secrets déjà committés avec `git filter-repo`, et considérer ces secrets comme **compromis** (les faire tourner et les révoquer). Enfin, ne pas se reposer sur le chiffrement ZIP : utiliser un vrai coffre à secrets et des mots de passe à haute entropie.
+
+
+![Be : exécution](/assets/img/posts/nctf/nctf-be-git-exposed-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

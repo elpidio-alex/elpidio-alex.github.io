@@ -20,6 +20,9 @@ tags: [ctf, cssctf, pwn, off-by-one, stack-pivot, ret2win]
 
 ---
 
+![Maintenance Log: overview](/assets/img/posts/cssctf/cssctf-maintenance-log-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## 1. Challenge overview
 
 We are given a file `sector01_handout.zip` holding:
@@ -367,6 +370,9 @@ The fix is direct: remove the off-by-one by reading at most the buffer size (`re
 3. **Analysis**: understand the LSB-of-RBP overwrite and the stack pivot.
 4. **Exploitation**: build the ROP (`rdi`, `rsi`, `win`) in the leaked buffer.
 5. **Flag**: trigger `win` on the remote service and recover the flag.
+
+
+![Maintenance Log: exploit run](/assets/img/posts/cssctf/cssctf-maintenance-log-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

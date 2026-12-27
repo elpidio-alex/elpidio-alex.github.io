@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![curfew: overview](/assets/img/posts/nctf/nctf-curfew-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### curfew write-up
 
 A school portal claims to have "cut" a student's session during an exam, yet the student keeps reconnecting with ever higher privileges. The goal: impersonate the admin while being a plain student, then read the flag file. Three flaws chain together: the JWT signature is not verified, the `jti` claim is injected into raw SQL, and an admin log-export tool is vulnerable to path traversal.
@@ -93,6 +96,9 @@ A broken trust model, three errors deep. (a) The JWT is decoded without verifyin
 - **Parameterize SQL:** `cursor.execute("... WHERE jti = ? AND revoked = 0", (jti,))`, and validate that `jti` is a UUID first.
 - **Fix the traversal:** allow-list known log names, or `os.path.basename` the input and confirm the resolved `realpath` stays inside the logs folder; block `..`, absolute paths, separators.
 - **Defense in depth:** keep the role in a signed/encrypted server session, apply least privilege (the web user cannot read `/flag.txt`), and do not expose source code.
+
+
+![curfew: exploit run](/assets/img/posts/nctf/nctf-curfew-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

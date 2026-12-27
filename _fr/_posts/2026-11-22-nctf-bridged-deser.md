@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![bridged-deser : aperçu](/assets/img/posts/nctf/nctf-bridged-deser-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de bridged-deser
 
 Un endpoint public `/fetch` sert de **pont** vers un RPC interne qui refuse l'accès direct, et ce RPC a un **désérialiseur non sécurisé**. La chaîne : utiliser `/fetch` pour atteindre `/internal/rpc`, puis déclencher l'instanciation de classe via une clé magique `__class__` à la racine du body.
@@ -77,6 +80,9 @@ Deux failles s'enchaînent. (1) **SSRF / pont de confiance :** le `/fetch` publi
 - **Désérialisation :** ne jamais instancier de classe à partir d'une entrée utilisateur. Supprimer tout mécanisme `__class__`/`py/object` ; mapper le JSON vers des objets avec un schéma strict (pydantic, marshmallow, dataclasses validées). Une liste blanche ne suffit pas si une classe autorisée a un effet de bord dangereux : auditer la construction de chaque classe.
 - **Pont / SSRF :** le relais ne doit pas atteindre des endpoints internes sensibles. Liste blanche stricte des chemins/hôtes, refuser tout ce qui ressemble à `/internal/*`, et ne pas baser l'autorisation d'un endpoint sur sa provenance. Authentifier `/internal/rpc` avec un vrai secret (token, mTLS) vérifié à chaque appel.
 - Le RPC interne ne devrait jamais exposer une classe de type `FlagDumper` : les secrets ne doivent pas être accessibles via une simple instanciation d'objet.
+
+
+![bridged-deser : exécution](/assets/img/posts/nctf/nctf-bridged-deser-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![koutammakou : aperçu](/assets/img/posts/nctf/nctf-koutammakou-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de koutammakou
 
 « koutammakou » est un service de partage de fichiers : il accepte une **archive ZIP**, l'extrait, et sert les fichiers extraits. Le flag est sur le serveur.
@@ -67,6 +70,9 @@ Le challenge enchaîne **deux failles** pour passer d'un simple upload à l'exé
 #### Comment corriger
 
 À l'extraction, **ne jamais concaténer aveuglément** le nom de l'entrée : normaliser le chemin (`os.path.realpath`) et **vérifier qu'il reste à l'intérieur** du dossier cible (`dest`), rejeter toute entrée contenant `..`, les chemins absolus et les symlinks. En Python : refuser si `not os.path.realpath(os.path.join(dest, name)).startswith(os.path.realpath(dest)+os.sep)`. Idéalement, extraire dans un **répertoire jetable isolé**, sans droit d'écriture sur le code de l'app, et servir les fichiers depuis un **stockage dédié** (hors de `/app`). Contre la SSTI, ne jamais rendre comme template un contenu d'origine utilisateur : utiliser un **sandbox** Jinja (`SandboxedEnvironment`) et traiter les uploads comme des **données statiques** (téléchargées, jamais interprétées). Enfin, appliquer le **moindre privilège** (process non-root, système de fichiers en lecture seule sauf le dossier d'uploads) limite fortement l'impact même si une écriture arbitraire survient.
+
+
+![koutammakou : exécution](/assets/img/posts/nctf/nctf-koutammakou-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

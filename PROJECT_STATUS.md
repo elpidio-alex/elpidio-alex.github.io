@@ -93,8 +93,13 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   (the user has not asked for one).
 
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
-`ipnet-cyberclub/<challenge>/`). The HackTheWeb and NCTF 2026 write-ups have no per-challenge images. The Hack The Holidays CTF 2026 write-ups
-do have per-challenge figures, in `assets/img/posts/hack-the-holidays-2026/<slug>/`.
+`ipnet-cyberclub/<challenge>/`, `nctf/`, `hacktheweb/`, `hack-the-holidays-2026/<slug>/`). The Hack The
+Holidays CTF 2026 write-ups have per-challenge figures in `assets/img/posts/hack-the-holidays-2026/<slug>/`.
+The NCTF 2026, CSSCTF 2026 and HackTheWeb CTF 2026 challenge write-ups that previously had no images now carry
+two generated SVG mock-ups each (same window-chrome style as Hack The Holidays, reused across EN and FR): an
+`<slug>-01-brief.svg` overview card and an `<slug>-02-run.svg` exploit-run terminal, under `assets/img/posts/nctf/`,
+`assets/img/posts/cssctf/` and `assets/img/posts/hacktheweb/`. The two CSSCTF write-ups that already had real
+screenshots (Chimera Vault, The False Timeline) were left unchanged.
 
 ## Site configuration decisions already made
 

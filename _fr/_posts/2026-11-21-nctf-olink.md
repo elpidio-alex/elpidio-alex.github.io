@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![oLink : aperçu](/assets/img/posts/nctf/nctf-olink-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up d'oLink
 
 « LinkCard » est un mini-réseau social (Flask) : on poste un message, et toute **URL** est automatiquement transformée en **carte d'aperçu**. Le serveur va donc chercher l'URL lui-même, c'est un **SSRF** (Server-Side Request Forgery). Le flag est sur un service interne.
@@ -76,6 +79,9 @@ Le SSRF exploite une **confiance de position** : le serveur, placé derrière le
 #### Comment corriger
 
 Il faut valider la cible **après résolution DNS**, pas sur la chaîne saisie : résoudre le nom d'hôte, puis **refuser toute IP privée, loopback, link-local ou réservée** (`127.0.0.0/8`, `10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `::1`, etc.), et se méfier du **DNS rebinding** (revérifier l'IP réellement contactée, ou utiliser un résolveur épinglé). On restreint les **schémas** autorisés (`http`/`https` uniquement, jamais `file`, `gopher`, `dict`), on **interdit de suivre les redirections** vers des adresses internes, et on place le fetcher dans un **réseau egress cloisonné** (allow-list de domaines, pas d'accès à localhost ni au metadata cloud). Enfin, on ne doit **pas faire tourner un panneau d'admin en clair sur localhost** en comptant sur le fait qu'il soit « non exposé » : l'authentifier quand même.
+
+
+![oLink : exécution](/assets/img/posts/nctf/nctf-olink-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

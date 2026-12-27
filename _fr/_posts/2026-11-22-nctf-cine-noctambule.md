@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![cine-noctambule : aperçu](/assets/img/posts/nctf/nctf-cine-noctambule-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de cine-noctambule
 
 Le site d'un cinéma de quartier cache un secret dans son JavaScript et un endpoint caché à appeler correctement. Un faux flag est planté pour piéger les joueurs pressés.
@@ -78,6 +81,9 @@ Sécurité par l'obscurité plus un leurre. Un script de debug laissé en produc
 - **Ne pas se fier à l'obfuscation.** Tout ce qui est envoyé au client (JS, clés, endpoints) est lisible ; les secrets restent côté serveur.
 - **Revoir la logique de `/keys.php` :** un endpoint ne doit pas donner un secret puis l'accepter comme preuve d'identité. L'accès au flag doit dépendre d'une vraie authentification/autorisation côté serveur, pas d'une clé publiquement récupérable.
 - **Supprimer les leurres**, qui n'ajoutent aucune sécurité.
+
+
+![cine-noctambule : exécution](/assets/img/posts/nctf/nctf-cine-noctambule-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

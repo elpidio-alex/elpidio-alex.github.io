@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, graphql, introspection]
 
 ---
 
+![Mapped : aperçu](/assets/img/posts/hacktheweb/hacktheweb-mapped-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Introspection GraphQL exposant une requête interne
 
 **Présentation.** Mapped est l'issue tracker « Trackline », entièrement servi par **un seul
@@ -72,6 +75,9 @@ Surtout, ne pas compter sur l'obscurité : chaque resolver sensible doit appliqu
 `deployToken` ne devraient jamais être exposés via l'API applicative. On sépare la surface
 d'administration de la surface publique (endpoint/scope distinct), on applique une allowlist de
 requêtes (persisted queries) quand c'est possible, et on traite le schéma comme une donnée sensible.
+
+
+![Mapped : exécution](/assets/img/posts/hacktheweb/hacktheweb-mapped-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

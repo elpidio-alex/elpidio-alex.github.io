@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![koutammakou: overview](/assets/img/posts/nctf/nctf-koutammakou-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### koutammakou write-up
 
 "koutammakou" is a file-sharing service: it accepts a **ZIP archive**, extracts it, and serves the extracted files. The flag is on the server.
@@ -67,6 +70,9 @@ The challenge chains **two flaws** to go from a simple upload to code execution,
 #### How to defend against it
 
 On extraction, **never blindly concatenate** the entry name: normalize the path (`os.path.realpath`) and **check it stays inside** the target folder (`dest`), reject any entry containing `..`, absolute paths, and symlinks. In Python: reject if `not os.path.realpath(os.path.join(dest, name)).startswith(os.path.realpath(dest)+os.sep)`. Ideally, extract into an **isolated throwaway directory** with no write access to the app code, and serve files from **dedicated storage** (outside `/app`). Against SSTI, never render user-origin content as a template: use a Jinja **sandbox** (`SandboxedEnvironment`) and treat uploads as **static data** (downloaded, never interpreted). Finally, **least privilege** (non-root process, read-only filesystem except the uploads folder) strongly limits the impact even if an arbitrary write happens.
+
+
+![koutammakou: exploit run](/assets/img/posts/nctf/nctf-koutammakou-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -20,6 +20,9 @@ tags: [ctf, hacktheweb, web, ssti, twig, rce]
 
 ---
 
+![BakeTake : aperçu](/assets/img/posts/hacktheweb/hacktheweb-baketake-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Server-Side Template Injection (Twig) - exécution de code
 
 **Présentation.** BakeTake est une pâtisserie : on conçoit un gâteau, on saisit un message, et le
@@ -79,6 +82,9 @@ réellement nécessaire, utiliser un environnement **sandboxé** de Twig (`Sandb
 allowlist stricte de tags/filtres/fonctions, et jamais `system`, `map`, `filter`, etc. En défense
 en profondeur : exécuter le service sous un utilisateur non privilégié, dans un conteneur sans accès
 au fichier flag, et valider/longueur-limiter l'entrée.
+
+
+![BakeTake : exécution](/assets/img/posts/hacktheweb/hacktheweb-baketake-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

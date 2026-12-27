@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![cms-smuggle : aperçu](/assets/img/posts/nctf/nctf-cms-smuggle-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de cms-smuggle
 
 « NovaCMS » met en cache chaque page par chemin. Des lots de contenu brut sont poussés au backend via `/ingest`, puis relus depuis le cache via `/page?p=<chemin>`. La page admin `/admin/flag` renvoie 403. L'idée : faire rendre `/admin/flag` en interne par `/ingest` (en contournant le 403), le mettre en cache, puis le relire via `/page`.
@@ -76,6 +79,9 @@ Une **confusion de confiance entre le rendu interne et le contrôle d'accès ext
 - **Appliquer le contrôle d'accès au niveau de la ressource**, pas de l'URL, pour que `/page?p=/admin/flag` soit aussi refusé à un non-admin.
 - **Ne jamais mettre en cache une réponse sensible sous une clé lisible publiquement.** Segmenter le cache par identité/rôle (inclure le contexte d'autorisation dans la clé de cache).
 - **Valider strictement l'entrée d'`/ingest` :** refuser tout chemin sous `/admin`, ne pas interpréter le corps comme des pseudo-requêtes, traiter le lot comme de la simple donnée.
+
+
+![cms-smuggle : exécution](/assets/img/posts/nctf/nctf-cms-smuggle-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

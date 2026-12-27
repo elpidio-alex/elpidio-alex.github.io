@@ -17,6 +17,9 @@ tags: [ctf, nctf, cloud]
 
 ---
 
+![identity-prefix: overview](/assets/img/posts/nctf/nctf-identity-prefix-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### identity-prefix write-up
 
 A small "cloud" service stores objects by prefix (`public/...` readable by everyone, `private/...` not). The flag is in `private/`. We escalate privileges to read it. The same exploit works for the whole `*-prefix` family (artifacts, backup, billing, cdn, gateway, identity).
@@ -81,6 +84,9 @@ Three classic cloud mistakes. (a) A **deploy secret stored in a public object**,
 - **Harden `/assume`:** a deploy secret should not be enough to obtain a role from outside. Require strong authentication, restrict by IP/origin, bind the token to a context, expire it quickly, and make it revocable.
 - **Consistent authorization and least privilege:** if `list` on `private/` is forbidden, `get` on `private/*` should be too (unless explicitly needed). The `backup-restore` role should not be able to read the flag; apply policies that limit exactly which keys each role can read.
 - **Do not rely on "secret" names:** security must never depend on not guessing `private/flag`.
+
+
+![identity-prefix: exploit run](/assets/img/posts/nctf/nctf-identity-prefix-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

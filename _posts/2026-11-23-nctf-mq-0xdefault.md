@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![MQ: overview](/assets/img/posts/nctf/nctf-mq-0xdefault-01-brief.svg){: .shadow .rounded-10 }
+
+
 > This challenge was **not solved**. The write-up documents the analysis and why the instance resisted the approaches I tried, so the reasoning is reusable.
 {: .prompt-warning }
 
@@ -39,6 +42,9 @@ NCTF{...}  # to be completed once the system is solved
 #### Why it is interesting anyway
 
 MQ (Multivariate Quadratic) problems sit at the heart of several post-quantum signature schemes. This challenge is a reminder that solving a generic random MQ system is **NP-hard**, and that the practical attacks (Groebner bases, hybrid approaches, SAT) only help when the system has structure or when its parameters are small enough. A dense random instance of this size is, by design, a wall without extra information.
+
+
+![MQ: exploit run](/assets/img/posts/nctf/nctf-mq-0xdefault-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

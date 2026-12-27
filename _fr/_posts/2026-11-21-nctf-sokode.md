@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Sokode : aperçu](/assets/img/posts/nctf/nctf-sokode-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Sokode
 
 Un formulaire de connexion adossé à **MongoDB**. Contrairement au SQL, Mongo interroge avec des **objets** (`{"username": "...", "password": "..."}`). Si l'application construit la requête directement à partir du JSON ou des paramètres envoyés, on peut y glisser des **opérateurs** Mongo comme `$ne` (*not equal*) ou `$gt` (*greater than*).
@@ -62,6 +65,9 @@ Le challenge casse l'idée reçue « *NoSQL = pas d'injection* ». La vulnérabi
 #### Comment corriger
 
 **Forcer le type** des entrées : rejeter tout ce qui n'est pas une chaîne pour `username` et `password` (`if (typeof username !== 'string') return 400`). Côté Express, assainir avec `express-mongo-sanitize` (il supprime les clés commençant par `$` ou contenant `.`). Et bien sûr, **ne jamais stocker les mots de passe en clair** : utiliser `bcrypt` ou `argon2` et comparer le hash, ainsi `{"$ne":null}` ne peut pas « matcher » un mot de passe.
+
+
+![Sokode : exécution](/assets/img/posts/nctf/nctf-sokode-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

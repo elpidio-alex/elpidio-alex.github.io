@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Agbodrafo : aperçu](/assets/img/posts/nctf/nctf-agbodrafo-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up d'Agbodrafo
 
 Un portail « médical ». Objectif : atteindre le panneau admin et lire le flag. La résolution est une **chaîne** de deux failles : on devient admin via SQLi, puis on exécute du code via une désérialisation non sécurisée.
@@ -63,6 +66,9 @@ Le fil conducteur est la **chaîne d'exploitation** : une faille « moyenne » (
 #### Comment corriger
 
 Pour la SQLi : **requêtes paramétrées** (`cur.execute("... WHERE username = ?", (u,))`), jamais de concaténation de chaînes. Pour la RCE : **ne jamais désérialiser avec `pickle` des données venant du client**. Utiliser un format de données inerte (JSON) ; si un objet complexe est nécessaire, signer les données (HMAC) ou utiliser un format sûr. Enfin, principe de moindre privilège : le process web ne devrait pas pouvoir lire `/flags/flag.txt`.
+
+
+![Agbodrafo : exécution](/assets/img/posts/nctf/nctf-agbodrafo-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

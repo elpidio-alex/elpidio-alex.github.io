@@ -18,6 +18,9 @@ tags: [ctf, nctf, pwn]
 
 ---
 
+![boot2root-webapp: overview](/assets/img/posts/nctf/nctf-boot2root-webapp-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### boot2root-webapp write-up
 
 "SnapNote": break into the app, escalate to root, read `/root/flag`. The intended chain is **SSTI to SUID to capability**. Steps 1 and 2 were validated; step 3 was blocked because the final `cap_setuid` capability was absent on the deployed instances (a probable infra issue).
@@ -112,6 +115,9 @@ Three chained privilege/configuration flaws. (1) A Jinja2 **SSTI**: SnapNote ren
 - **SUID `notebackup`:** do not build shell commands by concatenation; use `execve` with an argument array, call `tar` by absolute path, reset PATH and environment, validate arguments strictly, and drop privileges early. Ideally remove the setuid bit entirely.
 - **Capability:** never grant `cap_setuid` to a general-purpose interpreter (Python); it is equivalent to granting root. If elevation is required, use a minimal audited dedicated binary, apply least privilege and `NoNewPrivs`.
 - **Infra:** if the capability must exist, ensure the container storage preserves `security.capability` (avoid loss via overlayfs), otherwise the challenge is unsolvable, which is exactly what blocked this one.
+
+
+![boot2root-webapp: exploit run](/assets/img/posts/nctf/nctf-boot2root-webapp-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

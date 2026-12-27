@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![cine-noctambule: overview](/assets/img/posts/nctf/nctf-cine-noctambule-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### cine-noctambule write-up
 
 A local-cinema site hides a secret in its JavaScript and a hidden endpoint to call correctly. A fake flag is planted to trap hasty players.
@@ -78,6 +81,9 @@ Security by obscurity plus a decoy. A debug script left in production (revealed 
 - **Do not rely on obfuscation.** Anything sent to the client (JS, keys, endpoints) is readable; keep secrets server-side.
 - **Rework `/keys.php` logic:** an endpoint should not hand out a secret then accept it as proof of identity. Access to the flag must depend on real server-side authentication/authorization, not a publicly retrievable key.
 - **Remove the decoys**, which add no security.
+
+
+![cine-noctambule: exploit run](/assets/img/posts/nctf/nctf-cine-noctambule-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

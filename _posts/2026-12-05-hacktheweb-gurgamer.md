@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, command-injection, rce]
 
 ---
 
+![GurGamer: overview](/assets/img/posts/hacktheweb/hacktheweb-gurgamer-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### OS command injection in a network "probe"
 
 **Overview.** GurGamer is a game-server hosting panel. Each server has a "Network" tab with a "Server Query" tool that checks whether a host is reachable from the platform nodes. Briefing: *"look closely at how the probe runs its check against whatever host you hand it."*
@@ -46,6 +49,9 @@ curl -s -X POST "$BASE/api/probe" --data-urlencode "host=127.0.0.1; id; cat /fla
 **The logic behind the flaw.** The code passes user input to a **shell**, typically `os.system("ping -c 1 -W 2 " + host)` or `shell=True` in Python. The shell then interprets the metacharacters (`;`, `|`, `$()`, `&&`), so `host` is no longer an argument but a piece of script. This is the same root cause as every injection: data is evaluated as code by a subsystem (here the command interpreter). Returning the raw command and its output in the response makes the information leak even worse.
 
 **Remediation.** Do not invoke a shell. Run the binary directly with an **argument array** (`subprocess.run(["ping","-c","1","-W","2",host], shell=False)`), so `host` stays a single, uninterpreted argument. Additionally validate `host` against an **allowlist** (a strict IPv4/IPv6 or domain-name regex), limit its length, and ideally resolve/check the target to prevent SSRF as well. Never return the command or the raw output to the client: return a simple "reachable / unreachable" boolean. Run the service with least privilege, in an environment with no sensitive file accessible.
+
+
+![GurGamer: exploit run](/assets/img/posts/hacktheweb/hacktheweb-gurgamer-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

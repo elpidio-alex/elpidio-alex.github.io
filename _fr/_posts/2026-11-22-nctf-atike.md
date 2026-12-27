@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![Atike : aperçu](/assets/img/posts/nctf/nctf-atike-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up d'Atike
 
 Le service chiffre un message en **AES-CBC** et expose un oracle qui dit seulement si le **padding PKCS#7** du déchiffré est **valide** ou non. Comme pour Manger en RSA, ce « 1 bit » suffit à reconstruire tout le clair, octet par octet, **sans la clé**. C'est l'**attaque de Vaudenay**.
@@ -99,6 +102,9 @@ Atike est le jumeau « symétrique » de Kpata : encore une fois, **la fuite d'u
 #### Comment corriger
 
 Ne **jamais** utiliser CBC seul : passer à un mode **authentifié** (AES-GCM, ChaCha20-Poly1305) ou, à défaut, appliquer **Encrypt-then-MAC** et **vérifier le MAC d'abord** : un chiffré trafiqué est alors rejeté avant même qu'on regarde le padding, donc plus d'oracle. Côté implémentation, rendre les erreurs **indistinguables** (padding invalide contre MAC invalide : même message, même temps). Et ne pas exposer de service de déchiffrement « brut » qui révèle la validité du padding à un attaquant.
+
+
+![Atike : exécution](/assets/img/posts/nctf/nctf-atike-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

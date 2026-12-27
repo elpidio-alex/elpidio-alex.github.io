@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![ghostflag: overview](/assets/img/posts/nctf/nctf-ghostflag-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### ghostflag write-up
 
 An "agency" site that leaks its own secrets through chatty HTML comments, then hides the flag in a public directory. The challenge is about telling real from fake and understanding that security by obscurity is not security.
@@ -111,6 +114,9 @@ A very common real-world bad habit: putting sensitive data in publicly reachable
 - **Move secret files out of the web root.** A file like `flag.json` should never be server-reachable.
 - **Protect server files with real authentication** (server-side checks, not a `GHOST-\d{4}` regex) and correct permissions (`deny all` on `/secret_files/` in nginx, not just a `Disallow` in `robots.txt`, which only advertises the folder).
 - **Return real 404s** for missing resources; drop the decoys; never store credentials, even "deprecated" ones, in reachable files.
+
+
+![ghostflag: exploit run](/assets/img/posts/nctf/nctf-ghostflag-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

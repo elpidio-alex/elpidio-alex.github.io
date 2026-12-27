@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![cms-smuggle: overview](/assets/img/posts/nctf/nctf-cms-smuggle-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### cms-smuggle write-up
 
 "NovaCMS" caches each page by path. Raw content batches are pushed to the backend via `/ingest`, then read back from the cache via `/page?p=<path>`. The admin page `/admin/flag` returns 403. The idea: make `/ingest` render `/admin/flag` internally (bypassing the 403), cache it, then read it back through `/page`.
@@ -76,6 +79,9 @@ A **trust confusion between internal rendering and external access control**. Th
 - **Enforce access control at the resource level**, not the URL level, so `/page?p=/admin/flag` is also denied to non-admins.
 - **Never cache a sensitive response under a publicly readable key.** Segment the cache by identity/role (include the authorization context in the cache key).
 - **Strictly validate `/ingest` input:** reject any path under `/admin`, do not interpret the body as pseudo-requests, and treat the batch as plain data.
+
+
+![cms-smuggle: exploit run](/assets/img/posts/nctf/nctf-cms-smuggle-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

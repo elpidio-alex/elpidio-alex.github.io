@@ -17,6 +17,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![boazak--pagne : aperçu](/assets/img/posts/nctf/nctf-boazak-pagne-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de boazak--pagne
 
 Le magasin « Pagne » chiffre son profil `email=...&role=user` en **AES-ECB**. Objectif : découper et recoller des blocs chiffrés pour passer le rôle à `admin`. En ECB, chaque bloc de 16 octets est chiffré indépendamment, donc un même bloc clair donne le même bloc chiffré, et les blocs chiffrés sont **interchangeables**. Comme `/encrypt` est un oracle de chiffrement pour un clair qu'on contrôle en partie, on fait produire au serveur exactement les blocs voulus, puis on les recolle.
@@ -91,6 +94,9 @@ La faille est l'usage d'**AES-ECB** sur une donnée qui mêle une partie contrô
 - **Authentifier le jeton.** Même avec un bon chiffrement, ajouter un MAC/signature sur l'ensemble des données (encrypt-then-MAC).
 - **Séparer données de confiance et données utilisateur.** Le `role` ne doit pas vivre dans un blob chiffré renvoyé au client puis re-soumis. L'autorisation se décide côté serveur, à partir d'un identifiant de session opaque et aléatoire.
 - **Valider l'entrée.** Interdire les caractères de contrôle (`\x0b`) et les séparateurs `clé=valeur` (`&`, `=`) dans `email`, et vérifier le padding en temps constant.
+
+
+![boazak--pagne : exécution](/assets/img/posts/nctf/nctf-boazak-pagne-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

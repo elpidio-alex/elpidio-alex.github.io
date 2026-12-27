@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, command-injection, rce]
 
 ---
 
+![GurGamer : aperçu](/assets/img/posts/hacktheweb/hacktheweb-gurgamer-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Injection de commande OS dans un « probe » réseau
 
 **Présentation.** GurGamer est un panneau d'hébergement de serveurs de jeu. Chaque serveur a un
@@ -64,6 +67,9 @@ stricte d'IPv4/IPv6 ou de nom de domaine), limiter la longueur, et idéalement r
 cible pour éviter aussi le SSRF. Ne jamais renvoyer la commande ni la sortie brute au client :
 retourner un simple booléen « joignable / injoignable ». Faire tourner le service en moindre
 privilège, dans un environnement sans fichier sensible accessible.
+
+
+![GurGamer : exécution](/assets/img/posts/hacktheweb/hacktheweb-gurgamer-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

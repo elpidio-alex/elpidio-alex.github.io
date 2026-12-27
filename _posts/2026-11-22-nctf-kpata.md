@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![Kpata: overview](/assets/img/posts/nctf/nctf-kpata-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Kpata write-up
 
 The service decrypts an RSA-**OAEP** ciphertext and exposes an **oracle** that reveals a **single** fact: is the **first byte** of the decrypted block (before OAEP decoding) **zero** or not? This tiny leak is enough to rebuild the whole plaintext, without ever knowing the private key. This is **Manger's attack** (2001).
@@ -65,6 +68,9 @@ The challenge shows that a **tiny oracle** (one bit: "is the first byte zero?") 
 #### How to defend against it
 
 Make decryption **indistinguishable** on failure: same response, same timing, no detail about which step failed (exactly what PKCS#1 v2.2 recommends against Manger). Ideally, **do not expose** a decryption oracle at all; if a service must decrypt, use an **authenticated** scheme (for example RSA-KEM hybrid encapsulation plus AEAD) where a tampered ciphertext is rejected by authentication before any information leaks.
+
+
+![Kpata: exploit run](/assets/img/posts/nctf/nctf-kpata-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

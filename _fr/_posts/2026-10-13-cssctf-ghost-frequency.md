@@ -19,6 +19,9 @@ tags: [ctf, cssctf, forensics, sstv, bell202, dsp]
 
 ---
 
+![Ghost Frequency : aperçu](/assets/img/posts/cssctf/cssctf-ghost-frequency-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Le défi en une phrase
 
 Un enregistrement contient deux messages en même temps : une image et des petits paquets radio. L’image explique comment lire les paquets. Certains paquets manquent, alors on les reconstruit avec des morceaux de secours.
@@ -438,6 +441,9 @@ Côté conception, ce challenge montre l'intérêt d'un contrôle d'intégrité 
 3. **Intégrité** : vérifier les CRC, écarter la mauvaise session et le doublon périmé.
 4. **Réparation** : reconstruire D2 et D5 par XOR de parité.
 5. **Assemblage** : reformer l'archive gzip/TAR et lire le flag.
+
+
+![Ghost Frequency : exécution](/assets/img/posts/cssctf/cssctf-ghost-frequency-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

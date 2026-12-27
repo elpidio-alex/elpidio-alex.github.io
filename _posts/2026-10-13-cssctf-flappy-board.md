@@ -19,6 +19,9 @@ tags: [ctf, cssctf, reverse, game, simulation, xorshift]
 
 ---
 
+![Flappy Board: overview](/assets/img/posts/cssctf/cssctf-flappy-board-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Flag
 
 **CSSCTF{birdddd}**
@@ -584,6 +587,9 @@ The path to the flag is: reverse the pseudo-random generator and the movement an
 ## Hardening and remediation
 
 On the server side, the weakness is that a round is validated entirely from a client-supplied replay, for a fully deterministic and replayable game. To fix this, the result must be made non-replayable offline: run the simulation server-side from timestamped and signed inputs, rate-limit the actions, bind each round to a unique nonce, and never accept a pre-computed action list as proof of play.
+
+
+![Flappy Board: exploit run](/assets/img/posts/cssctf/cssctf-flappy-board-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

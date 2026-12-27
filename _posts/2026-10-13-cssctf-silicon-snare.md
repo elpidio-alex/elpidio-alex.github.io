@@ -19,6 +19,9 @@ tags: [ctf, cssctf, reverse, hardware, logic-gates, sat]
 
 ---
 
+![Silicon Snare: overview](/assets/img/posts/cssctf/cssctf-silicon-snare-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Overview
 
 The file is an SVG schematic of a logic circuit: 32 binary inputs `I00` to `I31`, arranged around a central circle called the override, feed a network of logic gates. The goal is to find the input combination that sets the override signal to `1`.
@@ -193,6 +196,9 @@ This challenge does not expose a classic software vulnerability: the lesson is t
 3. **Modeling**: translate each gate into a boolean constraint.
 4. **Solving**: force override = 1 and I00 = 0, run the SAT solver.
 5. **Verification**: recompute the circuit, read the 32 bits (ASCII `PASS`) and form the flag.
+
+
+![Silicon Snare: exploit run](/assets/img/posts/cssctf/cssctf-silicon-snare-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

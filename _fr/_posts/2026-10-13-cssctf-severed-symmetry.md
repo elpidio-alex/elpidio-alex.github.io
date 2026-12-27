@@ -20,6 +20,9 @@ tags: [ctf, cssctf, crypto, multivariate, oil-and-vinegar, linear-algebra]
 
 ---
 
+![Severed Symmetry : aperçu](/assets/img/posts/cssctf/cssctf-severed-symmetry-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Réponse
 
 **Flag : CSSCTF{P35T0_5CH3M3_4TT4CK2026}**
@@ -765,6 +768,9 @@ Pour corriger la faille, il faut casser la séparation huile/vinaigre qui rend l
 3. **Algèbre** : annuler les termes de degré 4, retrouver les directions huile via les hessiennes.
 4. **Recherche** : énumérer les 17^4 vinaigres, résoudre les huiles par système linéaire modulo 17.
 5. **Reconstruction** : réassembler les octets des trois blocs jusqu'au flag.
+
+
+![Severed Symmetry : exécution](/assets/img/posts/cssctf/cssctf-severed-symmetry-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

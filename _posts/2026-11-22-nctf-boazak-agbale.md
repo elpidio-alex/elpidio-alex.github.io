@@ -18,6 +18,9 @@ math: true
 
 ---
 
+![boazak-agbale: overview](/assets/img/posts/nctf/nctf-boazak-agbale-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### boazak-agbale write-up
 
 A server accepts a signed message such as `user=guest` with a signature `MD5(secret + message)`. We make it accept `user=admin` without knowing the secret, via a length-extension attack. The instance flag value is per-player.
@@ -73,6 +76,9 @@ The flaw is a home-made MAC of the form `MD5(secret + message)`, vulnerable to l
 - **Compare signatures in constant time** (`hmac.compare_digest`) to avoid timing attacks.
 - **Canonicalize and validate signed data:** parse parameters properly and reject duplicate keys (two `user=`), so an appended `&user=admin` cannot override the legitimate value.
 - **Drop MD5** for any security use; prefer SHA-256/SHA-3 via HMAC.
+
+
+![boazak-agbale: exploit run](/assets/img/posts/nctf/nctf-boazak-agbale-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

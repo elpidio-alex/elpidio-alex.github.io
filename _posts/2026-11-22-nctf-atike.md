@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![Atike: overview](/assets/img/posts/nctf/nctf-atike-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Atike write-up
 
 The service encrypts a message with **AES-CBC** and exposes an oracle that only says whether the **PKCS#7 padding** of the decrypted text is **valid** or not. As with Manger in RSA, this "one bit" is enough to rebuild the whole plaintext, byte by byte, **without the key**. This is **Vaudenay's attack**.
@@ -99,6 +102,9 @@ Atike is the "symmetric" twin of Kpata: once more, **a single-bit leak** (valid 
 #### How to defend against it
 
 **Never** use CBC alone: move to an **authenticated** mode (AES-GCM, ChaCha20-Poly1305) or, failing that, apply **Encrypt-then-MAC** and **verify the MAC first**: a tampered ciphertext is then rejected before you even look at the padding, so no more oracle. On the implementation side, make the errors **indistinguishable** (invalid padding versus invalid MAC: same message, same timing). And do not expose a "raw" decryption service that reveals padding validity to an attacker.
+
+
+![Atike: exploit run](/assets/img/posts/nctf/nctf-atike-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

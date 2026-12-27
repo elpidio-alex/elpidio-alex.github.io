@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Nexora: overview](/assets/img/posts/nctf/nctf-nexora-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Nexora write-up
 
 Nexora is a small messaging app. Instead of uploading a profile picture file, it asks for a **path** to the image, and the server fetches it. The field is labelled "profile photo **path**", not "URL", which is the hint: a path can be a local file such as `/flag.txt`. The server does not validate the scheme or the allowed directory, giving a **Local File Inclusion (LFI)**. Two obstacles guard the feature: a captcha and a Proof of Work (PoW), both bypassable automatically.
@@ -116,6 +119,9 @@ The core is a deliberate **URL-versus-path confusion**: the server reads a user-
 - **Captcha in the cookie:** keep the expected answer server-side only.
 - **PoW:** keep it as rate anti-spam, never as security; real security is input validation.
 - **System secrets:** do not leave `/flag.txt` readable by the app account; apply least privilege and isolate the app.
+
+
+![Nexora: exploit run](/assets/img/posts/nctf/nctf-nexora-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

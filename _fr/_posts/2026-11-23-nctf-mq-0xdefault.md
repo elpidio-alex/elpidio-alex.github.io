@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![MQ : aperçu](/assets/img/posts/nctf/nctf-mq-0xdefault-01-brief.svg){: .shadow .rounded-10 }
+
+
 > Ce challenge n'a **pas été résolu**. Le write-up documente l'analyse et les raisons pour lesquelles l'instance a résisté aux approches tentées, afin que le raisonnement serve à nouveau.
 {: .prompt-warning }
 
@@ -39,6 +42,9 @@ NCTF{...}  # à compléter une fois le système résolu
 #### Pourquoi c'est instructif malgré tout
 
 Les problèmes MQ (Multivariate Quadratic) sont au cœur de plusieurs schémas de signature post-quantiques. Ce challenge rappelle que résoudre un système MQ aléatoire générique est **NP-difficile**, et que les attaques pratiques (bases de Groebner, approches hybrides, SAT) n'aident que lorsque le système a une structure ou que ses paramètres sont assez petits. Une instance aléatoire dense de cette taille est, par conception, un mur sans information supplémentaire.
+
+
+![MQ : exécution](/assets/img/posts/nctf/nctf-mq-0xdefault-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

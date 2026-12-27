@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Sokode: overview](/assets/img/posts/nctf/nctf-sokode-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Sokode write-up
 
 A login form backed by **MongoDB**. Unlike SQL, Mongo queries with **objects** (`{"username": "...", "password": "..."}`). If the application builds the query straight from the JSON or parameters it receives, you can slip in Mongo **operators** such as `$ne` (*not equal*) or `$gt` (*greater than*).
@@ -62,6 +65,9 @@ The challenge breaks the myth that "NoSQL means no injection". The flaw does not
 #### How to defend against it
 
 **Enforce the type** of inputs: reject anything that is not a string for `username` and `password` (`if (typeof username !== 'string') return 400`). On the Express side, sanitize with `express-mongo-sanitize` (it strips keys starting with `$` or containing `.`). And of course, **never store passwords in clear text**: use `bcrypt` or `argon2` and compare the hash, so that `{"$ne":null}` cannot "match" a password.
+
+
+![Sokode: exploit run](/assets/img/posts/nctf/nctf-sokode-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

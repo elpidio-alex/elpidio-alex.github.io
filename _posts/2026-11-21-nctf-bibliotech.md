@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![BiblioTech: overview](/assets/img/posts/nctf/nctf-bibliotech-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### BiblioTech write-up
 
 **BiblioTech** is a library application that accepts data in **XML** form (record imports, search, and so on). As soon as a server **parses user-supplied XML** without disabling external entities, you can force it to read local files. This is an **XML External Entity (XXE)** vulnerability.
@@ -63,6 +66,9 @@ The teaching point is that **parsing XML is not a harmless operation**. Historic
 #### How to defend against it
 
 Explicitly disable external entities and DOCTYPEs in the parser. In Python with `lxml`: `etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)`; better still, use `defusedxml`, which blocks XXE and billion-laughs by default. In Java, set `FEATURE_SECURE_PROCESSING` and `disallow-doctype-decl` to `true`. The general rule: **forbid DTDs** when a document comes from the outside, and accept only the exact schema you expect.
+
+
+![BiblioTech: exploit run](/assets/img/posts/nctf/nctf-bibliotech-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

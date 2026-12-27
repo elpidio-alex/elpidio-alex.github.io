@@ -18,6 +18,9 @@ tags: [ctf, nctf, active-directory]
 
 ---
 
+![adzogbo : aperçu](/assets/img/posts/nctf/nctf-adzogbo-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de adzogbo
 
 Un contrôleur de domaine Active Directory Samba (`ADZOGBO.LOCAL`, `10.100.28.100`) exposé via le VPN WireGuard de l'équipe, avec LDAP et SMB. Le chemin est une casse de mots de passe faibles étape par étape jusqu'au compte qui détient l'accès confidentiel. Un foothold et trois comptes sont tombés ; `j.olympio` a résisté avant l'expiration de l'instance.
@@ -63,6 +66,9 @@ Des mauvaises configurations AD réalistes enchaînées. (1) **Lecture LDAP anon
 - **Activer le verrouillage de compte** (et le smart lockout) et surveiller les pics d'échecs Kerberos/SMB.
 - **Comptes de service :** utiliser des gMSA (mots de passe gérés longs) et le moindre privilège, pas un mot de passe trivial.
 - **Le partage `Confidential` :** ne pas faire reposer la confidentialité sur un seul mot de passe utilisateur faible ; chiffrer les données sensibles, restreindre par groupe, journaliser les accès, et sortir ces données du DC.
+
+
+![adzogbo : exécution](/assets/img/posts/nctf/nctf-adzogbo-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

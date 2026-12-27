@@ -20,6 +20,9 @@ tags: [ctf, cssctf, pwn, off-by-one, stack-pivot, ret2win]
 
 ---
 
+![Maintenance Log : aperçu](/assets/img/posts/cssctf/cssctf-maintenance-log-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## 1. Présentation du challenge
 
 On nous fournit un fichier `sector01_handout.zip` contenant :
@@ -366,6 +369,9 @@ La correction est directe : supprimer l'off-by-one en lisant au plus la taille d
 3. **Analyse** : comprendre l'écrasement du LSB du RBP et le stack pivot.
 4. **Exploitation** : construire la ROP (`rdi`, `rsi`, `win`) dans le buffer fuité.
 5. **Flag** : déclencher `win` sur le service distant et récupérer le flag.
+
+
+![Maintenance Log : exécution](/assets/img/posts/cssctf/cssctf-maintenance-log-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

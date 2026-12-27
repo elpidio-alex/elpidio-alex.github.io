@@ -18,6 +18,9 @@ tags: [ctf, nctf, forensics]
 
 ---
 
+![Good Luck: overview](/assets/img/posts/nctf/nctf-good-luck-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Good Luck write-up
 
 A photo of a backlit keyboard leaks the character set of an analyst's password. That alphabet brute-forces the passphrase protecting a file hidden in the image (steghide), which unpacks a password-protected zip holding the flag. The trap question ("the password was typed fast, so was it short?") implies no.
@@ -72,6 +75,9 @@ Not an application flaw but a visual OSINT plus password exercise. An innocent p
 - Use long random passphrases (generated, not typed quickly), which keep brute-force infeasible even when the alphabet is known.
 - Steghide security must not rest on a weak passphrase; prefer real encryption with a strong key.
 - Lock the session: a real screen lock would have prevented exploiting a workstation left powered on.
+
+
+![Good Luck: exploit run](/assets/img/posts/nctf/nctf-good-luck-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

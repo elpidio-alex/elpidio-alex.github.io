@@ -17,6 +17,9 @@ tags: [ctf, nctf, cloud]
 
 ---
 
+![queue-prefix : aperçu](/assets/img/posts/nctf/nctf-queue-prefix-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de queue-prefix
 
 L'énoncé dit : « Préfixe public -> credential fuité -> escalade de rôle. Le flag de cette instance se trouve sur le système de fichiers du service. » Le service imite un stockage objet de type S3 (un magasin clé-valeur où chaque objet a une clé façon chemin, rangée par préfixe : `public/`, `private/`). Le flag est sous `private/`, qu'un visiteur anonyme ne peut pas lister, et tout le challenge est une chaîne de deux failles : un secret de déploiement laissé dans le préfixe public, puis une route qui fabrique des jetons de rôle en faisant confiance à ce secret.
@@ -118,6 +121,9 @@ Le service modélise un stockage objet de type S3 où `public/` est lisible par 
 - **Classer et scanner les buckets.** « Deny by default » : tout est privé par défaut, seuls des objets explicitement marqués publics le sont, et on scanne le contenu public à la recherche de motifs sensibles (`secret`, `password`, `token`, clés privées).
 - **Durcir `/assume`.** Un secret de déploiement ne doit pas frapper des jetons admin à la demande. L'octroi d'un rôle doit exiger une authentification forte de l'appelant, être limité à des identités précises (allow-list), journalisé et audité. Idéalement, le secret de déploiement n'est jamais exposé à un client et `/assume` n'est accessible qu'en interne.
 - **Moindre privilège.** Le rôle par défaut (anonyme) ne doit lire que ce dont il a strictement besoin, et les jetons doivent être de courte durée (c'était déjà le cas, 900 s) et liés à une identité vérifiée, pour qu'un simple secret volé ne suffise pas.
+
+
+![queue-prefix : exécution](/assets/img/posts/nctf/nctf-queue-prefix-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

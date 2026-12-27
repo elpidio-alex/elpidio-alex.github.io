@@ -19,6 +19,9 @@ tags: [ctf, cssctf, reverse, vm, memory-editing]
 
 ---
 
+![prince_walk: overview](/assets/img/posts/cssctf/cssctf-prince-walk-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Overview
 
 `prince_walk` is a 64-bit ELF binary (PIE, stripped): a terminal sandbox designed to practice memory editing with PINCE. The player moves on an infinite, deterministic map; the destination `(999999, 999999)` is far too distant to reach on foot (about two million steps).
@@ -385,6 +388,9 @@ This binary is deliberately built to be bypassed (it even allows a debugger to a
 3. **Location**: find the encrypted table in `.rodata`, convert the address via the `PT_LOAD`.
 4. **Modeling**: reimplement the state-dependent VM and its opcodes.
 5. **Execution**: run with state 999999, validate by the format and the FNV-1a checksum.
+
+
+![prince_walk: exploit run](/assets/img/posts/cssctf/cssctf-prince-walk-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

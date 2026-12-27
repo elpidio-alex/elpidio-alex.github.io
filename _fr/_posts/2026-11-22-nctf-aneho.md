@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Aneho : aperçu](/assets/img/posts/nctf/nctf-aneho-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up d'Aneho
 
 Version « durcie » d'un portail clinique. Trois défenses annoncées : auth renforcée, import de notes « restreint », panneau admin protégé. La résolution enchaîne **trois** étapes.
@@ -88,6 +91,9 @@ Aneho est une leçon sur les **demi-mesures de sécurité**. Chaque défense *se
 #### Comment corriger
 
 WAF : ne pas s'appuyer sur un filtre de motifs ; utiliser des **requêtes paramétrées** (la SQLi disparaît d'elle-même). Dépickling : **ne pas désérialiser du `pickle` d'entrée utilisateur** ; si l'on tient à un dépickler restreint, n'autoriser **que** des types de données inertes (`str`, `int`, `list`, `dict`) et **jamais** d'exécutable comme `eval`, `exec` ou `getattr`. SSTI : ne jamais concaténer d'entrée dans un template (`render_template_string(... + user_input)`) ; passer les données en **variables** de contexte avec auto-échappement. Et moindre privilège : le flag ne devrait pas être dans l'environnement d'un process accessible en RCE, ni dans un dossier servi statiquement.
+
+
+![Aneho : exécution](/assets/img/posts/nctf/nctf-aneho-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

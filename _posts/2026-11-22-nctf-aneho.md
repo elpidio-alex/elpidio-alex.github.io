@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Aneho: overview](/assets/img/posts/nctf/nctf-aneho-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Aneho write-up
 
 A "hardened" version of a clinic portal. Three announced defenses: strengthened auth, "restricted" note import, protected admin panel. The solution chains **three** steps.
@@ -88,6 +91,9 @@ Aneho is a lesson on **half-measure security**. Each defense *looks* correct: th
 #### How to defend against it
 
 WAF: do not rely on pattern filtering; use **parameterized queries** (the SQLi disappears on its own). Unpickling: **do not deserialize `pickle` from user input**; if you insist on a restricted unpickler, allow **only** inert data types (`str`, `int`, `list`, `dict`) and **never** an executable like `eval`, `exec`, or `getattr`. SSTI: never concatenate input into a template (`render_template_string(... + user_input)`); pass data as **context variables** with auto-escaping. And least privilege: the flag should not sit in the environment of a process reachable by RCE, nor in a statically-served folder.
+
+
+![Aneho: exploit run](/assets/img/posts/nctf/nctf-aneho-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

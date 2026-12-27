@@ -18,6 +18,9 @@ tags: [ctf, nctf, active-directory]
 
 ---
 
+![adzogbo: overview](/assets/img/posts/nctf/nctf-adzogbo-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### adzogbo write-up
 
 A Samba Active Directory domain controller (`ADZOGBO.LOCAL`, `10.100.28.100`) exposed over the team WireGuard VPN, with LDAP and SMB. The path is step-by-step weak-password cracking up to the account that holds the confidential access. A foothold and three accounts fell; `j.olympio` resisted before the instance expired.
@@ -63,6 +66,9 @@ Realistic AD misconfigurations chained together. (1) **Anonymous LDAP read** plu
 - **Enable account lockout** (and smart lockout) and monitor Kerberos/SMB failure spikes.
 - **Service accounts:** use gMSAs (long managed passwords) and least privilege, not a trivial password.
 - **The `Confidential` share:** do not rest confidentiality on one weak user password; encrypt sensitive data, restrict by group, log access, and move such data off the DC.
+
+
+![adzogbo: exploit run](/assets/img/posts/nctf/nctf-adzogbo-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -19,6 +19,9 @@ tags: [ctf, cssctf, reverse, game, simulation, xorshift]
 
 ---
 
+![Flappy Board : aperçu](/assets/img/posts/cssctf/cssctf-flappy-board-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Flag
 
 **CSSCTF{birdddd}**
@@ -584,6 +587,9 @@ Le chemin jusqu'au flag est : reverser le générateur pseudo-aléatoire et les 
 ## Comment corriger la faille
 
 Côté serveur, la faille est que la validation d'une manche repose entièrement sur un replay fourni par le client, pour un jeu entièrement déterministe et rejouable. Pour corriger cela, il faut rendre le résultat non rejouable hors ligne : exécuter la simulation côté serveur à partir d'entrées horodatées et signées, limiter la cadence des actions, lier chaque manche à un nonce unique, et ne jamais accepter une liste d'actions calculée à l'avance comme preuve de jeu.
+
+
+![Flappy Board : exécution](/assets/img/posts/cssctf/cssctf-flappy-board-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

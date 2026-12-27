@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, idor, broken-access-control]
 
 ---
 
+![Helper: overview](/assets/img/posts/hacktheweb/hacktheweb-helper-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### IDOR / Broken Access Control through a versioned API
 
 **Overview.** Helper is a shared helpdesk: several companies use the same application, and each agent only sees the tickets of *their own* company. I am logged in as an agent of **Northwind Retail**. The briefing is explicit: *"There is more than one way to open a ticket. Look at how each one decides what you are allowed to see."* In other words, there are several paths to read a ticket, and they do not enforce access the same way.
@@ -94,6 +97,9 @@ with cf.ThreadPoolExecutor(max_workers=30) as ex:
 **The logic behind the flaw.** The root cause is not the numeric ID itself but the absence of an authorization check *at the object level* on one of the access paths. The application was correctly secured on the UUID route and on the API v2, but the API v1, probably the legacy implementation, simply runs `SELECT ... FROM tickets WHERE id = ?` without ever comparing the ticket's organization to the logged-in agent's. This is the perfect illustration of why IDOR tops the OWASP list: a **single** forgotten endpoint is enough to collapse the whole multi-tenant segmentation, and deprecated API versions are exactly the kind of surface that gets forgotten after the main endpoint is "fixed".
 
 **Remediation.** Access control must be enforced server-side, on *every* route and *every* object, at access time: the query must always include the tenant (`WHERE id = ? AND org_id = ?`) and return `404/403` when nothing matches. Ideally this check lives in a single authorization layer (middleware, decorator, org-scoped data-loader) that every path goes through, so that a new endpoint or an old version cannot escape it. Deprecated, unmaintained API versions must be removed or placed behind the same guard as the current one; opaque identifiers (UUIDs) limit enumeration but never replace the authorization check.
+
+
+![Helper: exploit run](/assets/img/posts/hacktheweb/hacktheweb-helper-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

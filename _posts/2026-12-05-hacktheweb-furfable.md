@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, idor, broken-access-control]
 
 ---
 
+![FurFable: overview](/assets/img/posts/hacktheweb/hacktheweb-furfable-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### IDOR on consultation summaries
 
 **Overview.** FurFable is a veterinary telemedicine platform: you take a video consultation and receive a written summary, readable "from a simple link." Briefing: *"It's a little too trusting about which summary that link will open."*
@@ -52,6 +55,9 @@ done
 **The logic behind the flaw.** As with Helper, the application authenticates the user but does not authorize access to the object: the `/visits/<id>` resolver loads the visit by its id alone, without checking the owner. The security "envelope" (you need an account to get in) gives a false sense of protection, while any authenticated user can read everyone else's data. The sequential id makes exploitation immediate: there is nothing to guess, you just count from 1 to N.
 
 **Remediation.** Tie each resource to its owner and check it at access time: `WHERE id = ? AND owner_id = session.user_id`, returning `404` otherwise. Centralize this check so it applies to every route that consumes a visit id. Non-guessable identifiers (UUIDs, or signed tokens with a limited lifetime for shareable links) reduce enumeration, but the server-side authorization check remains the real fix: it is that check, not the opacity of the id, that prevents cross-account access.
+
+
+![FurFable: exploit run](/assets/img/posts/hacktheweb/hacktheweb-furfable-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

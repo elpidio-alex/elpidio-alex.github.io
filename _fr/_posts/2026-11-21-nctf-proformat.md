@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Proformat : aperçu](/assets/img/posts/nctf/nctf-proformat-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Proformat
 
 Proformat est un générateur de factures proforma en ligne : on remplit un formulaire, le serveur fabrique un PDF avec **wkhtmltopdf** et le renvoie. Le piège est une double faille : la réponse du captcha est stockée en clair dans le cookie de session Flask, et le générateur de PDF rend le HTML utilisateur **sans l'échapper**. Comme wkhtmltopdf 0.12.6.1 est en réalité un mini-navigateur qui exécute le JavaScript et autorise le schéma `file://`, on injecte du JS qui lit `/flag.txt` (SSRF/LFI) et l'écrit dans le PDF, qui devient le canal d'exfiltration.
@@ -113,6 +116,9 @@ Deux failles se combinent. Le captcha est stocké en clair dans le cookie Flask 
 - **Durcir ou remplacer wkhtmltopdf.** `--disable-javascript`, `--disable-local-file-access`, pas de réseau ni de `file://` ; idéalement un générateur de PDF qui ne rend pas de HTML arbitraire, isolé dans un conteneur sans accès au système de fichiers ni au réseau.
 - **Ne jamais stocker un secret de sécurité côté client.** Garder la réponse du captcha en session serveur ; chiffrer le cookie, pas seulement le signer.
 - **Isoler le processus de rendu** (sandbox, utilisateur non privilégié) pour qu'une injection ne puisse lire aucun fichier sensible.
+
+
+![Proformat : exécution](/assets/img/posts/nctf/nctf-proformat-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

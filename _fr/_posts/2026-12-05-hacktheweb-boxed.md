@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, sqli, union, sqlite]
 
 ---
 
+![Boxed : aperçu](/assets/img/posts/hacktheweb/hacktheweb-boxed-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Injection SQL (numérique, UNION) et table cachée
 
 **Présentation.** Boxed est la boutique en ligne « Guildhall Games ». Chaque jeu a sa fiche
@@ -101,6 +104,9 @@ SQL, pas même un « simple » identifiant. En défense en profondeur : donner a
 droits minimaux (lecture seule, et surtout pas d'accès aux tables internes depuis le même rôle),
 appliquer le principe du moindre privilège sur le schéma, et ne pas s'appuyer sur un flag
 `published` manipulable comme unique barrière de confidentialité.
+
+
+![Boxed : exécution](/assets/img/posts/hacktheweb/hacktheweb-boxed-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, idor, broken-access-control]
 
 ---
 
+![Helper : aperçu](/assets/img/posts/hacktheweb/hacktheweb-helper-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### IDOR / Broken Access Control via une API versionnée
 
 **Présentation.** Helper est un helpdesk mutualisé : plusieurs sociétés partagent la même
@@ -119,6 +122,9 @@ centralise ce contrôle dans une couche d'autorisation unique (middleware, déco
 ancienne version ne puisse pas y échapper. Les versions d'API dépréciées et non maintenues doivent
 être retirées ou passées derrière la même garde que la version courante ; des identifiants opaques
 (UUID) limitent l'énumération mais ne remplacent jamais la vérification d'autorisation.
+
+
+![Helper : exécution](/assets/img/posts/hacktheweb/hacktheweb-helper-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

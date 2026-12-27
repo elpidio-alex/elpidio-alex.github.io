@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, sqli, union, sqlite]
 
 ---
 
+![Boxed: overview](/assets/img/posts/hacktheweb/hacktheweb-boxed-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### SQL injection (numeric, UNION) and a hidden table
 
 **Overview.** Boxed is the "Guildhall Games" online store. Each game has a product page loaded by an article number in the URL. Briefing: *"That lookup trusts the number more than it should. Find what they haven't announced yet."* The parameter is injectable and there is an unpublished product to find.
@@ -81,6 +84,9 @@ curl -s -G "$BASE/game.php" --data-urlencode \
 **The logic behind the flaw.** The code builds its query by string concatenation, something like `"SELECT ... FROM games WHERE id = " + request.args["id"] + " AND published = 1"`. Because the value is neither cast to an integer nor bound as a parameter, the attacker controls part of the SQL syntax: they can add `UNION SELECT` to read any table and `-- -` to drop the `published` filter. Hiding a product behind a simple `published` boolean and a side table protects nothing: once an injection exists, the entire database is readable, including tables never meant to be exposed to the client (here the internal SKUs).
 
 **Remediation.** Always use **parameterized queries**: `cur.execute("SELECT ... FROM games WHERE id = ? AND published = 1", (id,))`, casting `id` to an integer first and rejecting any non-numeric value. Data must never be concatenated into the SQL string, not even a "simple" identifier. As defense in depth: give the application account minimal rights (read-only, and certainly no access to internal tables from the same role), apply least privilege on the schema, and do not rely on a tamperable `published` flag as the sole confidentiality barrier.
+
+
+![Boxed: exploit run](/assets/img/posts/hacktheweb/hacktheweb-boxed-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

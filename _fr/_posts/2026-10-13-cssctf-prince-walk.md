@@ -19,6 +19,9 @@ tags: [ctf, cssctf, reverse, vm, memory-editing]
 
 ---
 
+![prince_walk : aperçu](/assets/img/posts/cssctf/cssctf-prince-walk-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Vue d'ensemble
 
 `prince_walk` est un binaire ELF 64 bits (PIE, strippé) : un bac à sable terminal conçu pour s'entraîner à l'édition mémoire avec PINCE. Le joueur se déplace sur une carte infinie et déterministe ; la destination `(999999, 999999)` est bien trop loin pour être atteinte à pied (environ deux millions de pas).
@@ -385,6 +388,9 @@ Ce binaire est volontairement conçu pour être contourné (il autorise même l'
 3. **Localisation** : trouver la table chiffrée en `.rodata`, convertir l'adresse via les `PT_LOAD`.
 4. **Modélisation** : réimplémenter la VM à état dépendant et ses opcodes.
 5. **Exécution** : lancer avec l'état 999999, valider par le format et le checksum FNV-1a.
+
+
+![prince_walk : exécution](/assets/img/posts/cssctf/cssctf-prince-walk-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

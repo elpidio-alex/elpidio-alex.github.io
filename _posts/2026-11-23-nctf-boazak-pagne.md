@@ -17,6 +17,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![boazak--pagne: overview](/assets/img/posts/nctf/nctf-boazak-pagne-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### boazak--pagne write-up
 
 The "Pagne" shop encrypts its profile `email=...&role=user` with **AES-ECB**. The goal: cut and paste ciphertext blocks to flip the role to `admin`. In ECB, each 16-byte block is encrypted independently, so identical plaintext blocks give identical ciphertext blocks, and ciphertext blocks are **interchangeable**. Since `/encrypt` is an encryption oracle for a plaintext we partly control, we make the server produce exactly the blocks we need, then reassemble them.
@@ -91,6 +94,9 @@ The flaw is using **AES-ECB** on data that mixes a user-controlled part (`email`
 - **Authenticate the token.** Even with good encryption, add a MAC/signature over all the data (encrypt-then-MAC).
 - **Separate trusted and user data.** `role` should not live in an encrypted blob returned to the client and resubmitted. Authorization belongs server-side, keyed by an opaque random session id.
 - **Validate the input.** Forbid control characters (`\x0b`) and `key=value` separators (`&`, `=`) in `email`, and verify padding in constant time.
+
+
+![boazak--pagne: exploit run](/assets/img/posts/nctf/nctf-boazak-pagne-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

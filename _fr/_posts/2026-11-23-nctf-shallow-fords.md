@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![Shallow Fords : aperçu](/assets/img/posts/nctf/nctf-shallow-fords-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Shallow Fords
 
 Le thème est une rivière et un griot dont le secret « voyage dans le courant profond » et « ne peut pas être traversé ». Derrière l'histoire se cache du **Diffie-Hellman**. On reçoit `pubkey.txt` (les nombres `p`, `g`, `A`, `g_q`) et `river.enc` (données chiffrées en AES), plus un oracle TLS. Objectif : retrouver le secret privé `x`, dériver la clé AES, et déchiffrer `river.enc`. Le concepteur a choisi des paramètres non sûrs, donc le secret tombe en quelques millisecondes.
@@ -100,6 +103,9 @@ Le challenge est un Diffie-Hellman maison. Le concepteur a choisi un `p` tel que
 - **Générateur :** utiliser un générateur du sous-groupe d'ordre premier, et non du groupe entier à ordre lisse.
 - **Mieux :** ne pas réimplémenter du Diffie-Hellman maison. Utiliser des paramètres standards (RFC 3526/7919) ou de la cryptographie sur courbes elliptiques (X25519) via des bibliothèques éprouvées.
 - **Dérivation de clé :** utiliser une vraie KDF (HKDF) avec un sel, pas un simple `SHA-256(secret)`, et préférer un mode authentifié (AES-GCM) à CBC.
+
+
+![Shallow Fords : exécution](/assets/img/posts/nctf/nctf-shallow-fords-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

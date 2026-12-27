@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![oLink: overview](/assets/img/posts/nctf/nctf-olink-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### oLink write-up
 
 "LinkCard" is a mini social network (Flask): you post a message, and any **URL** is automatically turned into a **preview card**. The server therefore fetches the URL itself, which is an **SSRF** (Server-Side Request Forgery). The flag sits on an internal service.
@@ -76,6 +79,9 @@ SSRF exploits a **positional trust**: the server, sitting behind the firewall, c
 #### How to defend against it
 
 Validate the target **after DNS resolution**, not on the typed string: resolve the hostname, then **reject any private, loopback, link-local, or reserved IP** (`127.0.0.0/8`, `10/8`, `172.16/12`, `192.168/16`, `169.254/16`, `::1`, and so on), and beware of **DNS rebinding** (re-check the actually-contacted IP, or use a pinned resolver). Restrict the allowed **schemes** (`http`/`https` only, never `file`, `gopher`, `dict`), **forbid following redirects** to internal addresses, and place the fetcher in a **segregated egress network** (domain allow-list, no access to localhost or cloud metadata). Finally, do **not run a cleartext admin panel on localhost** trusting that it is "not exposed": authenticate it anyway.
+
+
+![oLink: exploit run](/assets/img/posts/nctf/nctf-olink-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

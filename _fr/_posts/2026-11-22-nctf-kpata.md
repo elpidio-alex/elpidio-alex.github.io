@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![Kpata : aperçu](/assets/img/posts/nctf/nctf-kpata-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Kpata
 
 Le service déchiffre un RSA-**OAEP** et expose un **oracle** qui révèle **une seule** information : est-ce que le **premier octet** du bloc déchiffré (avant décodage OAEP) est **nul** ou non ? Cette fuite minuscule suffit à reconstituer tout le message clair, sans jamais connaître la clé privée. C'est l'**attaque de Manger** (2001).
@@ -65,6 +68,9 @@ Le challenge montre qu'un **oracle minuscule** (1 bit : « premier octet nul ? �
 #### Comment corriger
 
 Rendre le déchiffrement **indistinguable** en cas d'échec : même réponse, même temps, pas de détail sur l'étape qui a échoué (c'est exactement ce que recommande PKCS#1 v2.2 pour contrer Manger). Idéalement, **ne pas exposer** d'oracle de déchiffrement du tout ; si un service doit déchiffrer, utiliser un schéma **authentifié** (par exemple encapsulation hybride RSA-KEM plus AEAD) où un chiffré trafiqué est rejeté par l'authentification avant toute fuite d'information.
+
+
+![Kpata : exécution](/assets/img/posts/nctf/nctf-kpata-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

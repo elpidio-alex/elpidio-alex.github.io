@@ -17,6 +17,9 @@ tags: [ctf, nctf, forensics]
 
 ---
 
+![Breach Investigation: overview](/assets/img/posts/nctf/nctf-forensics-breach-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Breach Investigation write-up
 
 We are given a network capture, `nctf_breach_investigation.pcapng`. Scenario: a hotel workstation is infected; a script downloaded from a command-and-control (C2) server quietly collects data and exfiltrates it. We have to recover the flag.
@@ -71,6 +74,9 @@ This challenge models a real "low and slow" exfiltration technique: rather than 
 #### How to defend against it
 
 On the defensive side, watch **behavioral anomalies** rather than signatures alone: a workstation emitting hundreds of high-entropy cookies toward a never-seen domain is detectable by an IDS/NDR and by DLP (Data Loss Prevention) rules. Segment the network (a hotel guest machine should not reach the Internet freely), force outbound traffic through a proxy that logs and inspects HTTP headers, and block DNS/HTTP to uncategorized domains. Finally, the execution of downloaded scripts (`keylogger.py`) should be prevented by application allow-listing and process logging (EDR), so that the C2 download raises an alert before any exfiltration.
+
+
+![Breach Investigation: exploit run](/assets/img/posts/nctf/nctf-forensics-breach-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, graphql, introspection]
 
 ---
 
+![Mapped: overview](/assets/img/posts/hacktheweb/hacktheweb-mapped-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### GraphQL introspection exposing an internal query
 
 **Overview.** Mapped is the "Trackline" issue tracker, served entirely by **a single GraphQL endpoint**. Briefing: *"the API is proud of being self-describing. It describes a little more than the team meant to ship."* Introspection is enabled and reveals more than intended.
@@ -56,6 +59,9 @@ curl -s "$BASE/graphql" -H 'content-type: application/json' \
 **The logic behind the flaw.** GraphQL exposes its full schema through introspection by default, which is convenient in development but turns any "hidden" feature into a publicly discoverable one. Here the developer added an admin query (`internalDiagnostics`) assuming that, since it is not in the UI, nobody would find it: that is security through obscurity. Once introspection is on, "not bound in the interface" does not mean "inaccessible": an attacker reads the schema and calls the resolver directly, and the resolver enforces no access control.
 
 **Remediation.** Disable introspection in production (and the GraphiQL/playground mode). Above all, do not rely on obscurity: every sensitive resolver must enforce **explicit authorization** (admin role required for `internalDiagnostics`), and secrets such as a `deployToken` should never be exposed through the application API. Separate the administration surface from the public one (distinct endpoint or scope), apply a query allowlist (persisted queries) where possible, and treat the schema as sensitive data.
+
+
+![Mapped: exploit run](/assets/img/posts/hacktheweb/hacktheweb-mapped-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

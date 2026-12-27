@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![The Archives of Togoville: overview](/assets/img/posts/nctf/nctf-togoville-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### The Archives of Togoville write-up
 
 The prompt: "The Digital Archives of Togoville accept deposits, but only genuine images may be uploaded. King Mlapa III's seal is kept apart." Despite its "easy" rating, this chains several advanced ideas. The plan: upload a **fake image** that is actually a **booby-trapped Phar**, then force the server to open it with the **`phar://`** wrapper, which **deserializes** our object and **writes a webshell**; with the webshell we run **`/readflag`** (setuid root) to read the protected flag.
@@ -130,6 +133,9 @@ The central flaw is **PHP object deserialization through the `phar://` wrapper**
 - **Validate uploads for real.** `getimagesize` is insufficient against polyglots: re-encode images server-side, store files outside the web root, and forbid execution in the upload folder.
 - **Forbid execution in `/uploads/`** (web-server config), so a dropped `sh.php` never runs.
 - **Remove or lock down the setuid binary.** A setuid-root helper is a CTF artifact; apply least privilege so the web process can never read secrets.
+
+
+![The Archives of Togoville: exploit run](/assets/img/posts/nctf/nctf-togoville-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -19,6 +19,9 @@ tags: [ctf, cssctf, forensics, carving, png, zip]
 
 ---
 
+![Echoes of the Relay: overview](/assets/img/posts/cssctf/cssctf-echoes-of-the-relay-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Answer
 
 **Flag: CSSCTF{d3l3t3d_d03snt_m34n_g0n3}**
@@ -252,6 +255,9 @@ On the defensive side, the lesson is that sensitive data must never be simply ap
 2. **Carving**: find the end of the PNG (IEND) and the ZIP signature that follows.
 3. **Extraction**: recover the password from the note, open the archive.
 4. **Reading**: read the transmission and extract the flag.
+
+
+![Echoes of the Relay: exploit run](/assets/img/posts/cssctf/cssctf-echoes-of-the-relay-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![curfew : aperçu](/assets/img/posts/nctf/nctf-curfew-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de curfew
 
 Le service informatique d'un établissement affirme avoir « coupé » la session d'un élève pendant un examen, pourtant l'élève se reconnecte avec des privilèges toujours plus élevés. Objectif : se faire passer pour l'admin alors qu'on est un simple élève, puis lire le fichier du flag. Trois failles s'enchaînent : la signature du JWT n'est pas vérifiée, le `jti` est injecté en SQL brut, et un outil d'export de logs admin souffre d'un path traversal.
@@ -93,6 +96,9 @@ Un mauvais modèle de confiance, à trois erreurs. (a) Le JWT est décodé sans 
 - **Paramétrer le SQL :** `cursor.execute("... WHERE jti = ? AND revoked = 0", (jti,))`, et valider que `jti` est un UUID d'abord.
 - **Corriger le traversal :** allow-list de noms de logs connus, ou `os.path.basename` de l'entrée puis vérifier que le `realpath` résolu reste dans le dossier des logs ; bloquer `..`, chemins absolus, séparateurs.
 - **Défense en profondeur :** garder le rôle dans une session serveur signée/chiffrée, appliquer le moindre privilège (l'utilisateur web ne peut pas lire `/flag.txt`), et ne pas exposer le code source.
+
+
+![curfew : exécution](/assets/img/posts/nctf/nctf-curfew-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

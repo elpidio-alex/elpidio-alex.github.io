@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![The Archives of Togoville : aperçu](/assets/img/posts/nctf/nctf-togoville-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up des archives de Togoville
 
 L'énoncé : « La Direction des Archives Numériques de Togoville accepte des dépôts, mais seules de véritables images peuvent être déposées. Le sceau du roi Mlapa III est conservé à part. » Malgré son classement « easy », il enchaîne plusieurs notions avancées. Le plan : déposer une **fausse image** qui est en réalité un **Phar piégé**, puis forcer le serveur à l'ouvrir avec le wrapper **`phar://`**, ce qui **désérialise** notre objet et **écrit un webshell** ; avec le webshell on lance **`/readflag`** (setuid root) pour lire le flag protégé.
@@ -130,6 +133,9 @@ La faille centrale est une **désérialisation d'objet PHP via le wrapper `phar:
 - **Valider réellement les uploads.** `getimagesize` est insuffisant face aux polyglottes : re-encoder les images côté serveur, stocker les fichiers hors de la racine web, et interdire l'exécution dans le dossier d'upload.
 - **Interdire l'exécution dans `/uploads/`** (config du serveur web), pour qu'un `sh.php` déposé ne s'exécute jamais.
 - **Supprimer ou verrouiller le binaire setuid.** Un helper setuid root est un artefact de CTF ; appliquer le moindre privilège pour que le process web ne puisse jamais lire les secrets.
+
+
+![The Archives of Togoville : exécution](/assets/img/posts/nctf/nctf-togoville-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

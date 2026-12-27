@@ -20,6 +20,9 @@ tags: [ctf, cssctf, crypto, multivariate, oil-and-vinegar, linear-algebra]
 
 ---
 
+![Severed Symmetry: overview](/assets/img/posts/cssctf/cssctf-severed-symmetry-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Answer
 
 **Flag: CSSCTF{P35T0_5CH3M3_4TT4CK2026}**
@@ -765,6 +768,9 @@ To fix the weakness, you must break the oil/vinegar separation that makes the sy
 3. **Algebra**: cancel the degree-4 terms, recover the oil directions through the Hessians.
 4. **Search**: enumerate the 17^4 vinegar values, solve the oil values with a linear system modulo 17.
 5. **Reconstruction**: reassemble the bytes of the three blocks up to the flag.
+
+
+![Severed Symmetry: exploit run](/assets/img/posts/cssctf/cssctf-severed-symmetry-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

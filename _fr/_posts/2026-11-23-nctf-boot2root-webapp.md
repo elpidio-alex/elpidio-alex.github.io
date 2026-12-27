@@ -18,6 +18,9 @@ tags: [ctf, nctf, pwn]
 
 ---
 
+![boot2root-webapp : aperçu](/assets/img/posts/nctf/nctf-boot2root-webapp-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de boot2root-webapp
 
 « SnapNote » : pénétrer dans l'application, escalader jusqu'à root, lire `/root/flag`. La chaîne prévue est **SSTI puis SUID puis capability**. Les étapes 1 et 2 ont été validées ; l'étape 3 a été bloquée car la capability `cap_setuid` finale était absente sur les instances déployées (probable souci d'infra).
@@ -112,6 +115,9 @@ Trois failles de privilèges/configuration enchaînées. (1) Une **SSTI Jinja2**
 - **SUID `notebackup` :** ne pas construire de commande shell par concaténation ; utiliser `execve` avec un tableau d'arguments, appeler `tar` par chemin absolu, réinitialiser PATH et environnement, valider strictement les arguments, et abandonner les privilèges tôt. Idéalement supprimer le bit setuid.
 - **Capability :** ne jamais accorder `cap_setuid` à un interpréteur généraliste (Python) ; c'est équivalent à donner root. Si une élévation est nécessaire, utiliser un petit binaire dédié et audité, appliquer le moindre privilège et `NoNewPrivs`.
 - **Infra :** si la capability doit exister, s'assurer que le stockage du conteneur préserve `security.capability` (éviter la perte via overlayfs), sinon le challenge est insoluble, ce qui est exactement ce qui a bloqué celui-ci.
+
+
+![boot2root-webapp : exécution](/assets/img/posts/nctf/nctf-boot2root-webapp-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

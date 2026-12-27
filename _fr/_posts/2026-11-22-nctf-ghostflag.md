@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![ghostflag : aperçu](/assets/img/posts/nctf/nctf-ghostflag-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de ghostflag
 
 Un site « d'agence » qui fuit ses propres secrets via des commentaires HTML bavards, puis cache le flag dans un dossier public. Le challenge consiste à distinguer le vrai du faux et à comprendre que la sécurité par l'obscurité n'est pas de la sécurité.
@@ -111,6 +114,9 @@ Une très mauvaise habitude courante : mettre des données sensibles à des endr
 - **Sortir les fichiers secrets de la racine web.** Un fichier comme `flag.json` ne devrait jamais être servable.
 - **Protéger les fichiers par une authentification réelle** (contrôle côté serveur, pas une regex `GHOST-\d{4}`) et des permissions correctes (`deny all` sur `/secret_files/` au niveau nginx, pas seulement un `Disallow` dans `robots.txt` qui ne fait qu'indiquer le dossier).
 - **Renvoyer de vrais 404** pour les ressources inexistantes ; supprimer les leurres ; ne jamais stocker d'identifiants, même « périmés », dans des fichiers accessibles.
+
+
+![ghostflag : exécution](/assets/img/posts/nctf/nctf-ghostflag-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

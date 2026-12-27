@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![Agbodrafo: overview](/assets/img/posts/nctf/nctf-agbodrafo-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Agbodrafo write-up
 
 A "medical" portal. The goal: reach the admin panel and read the flag. The solution is a **chain** of two flaws: you become admin through SQLi, then you run code through an unsafe deserialization.
@@ -63,6 +66,9 @@ The thread is the **exploitation chain**: a "medium" flaw (becoming admin) unloc
 #### How to defend against it
 
 For the SQLi: **parameterized queries** (`cur.execute("... WHERE username = ?", (u,))`), never string concatenation. For the RCE: **never deserialize client-supplied data with `pickle`**. Use an inert data format (JSON); if a complex object is required, sign the data (HMAC) or use a safe format. Finally, least privilege: the web process should not be able to read `/flags/flag.txt`.
+
+
+![Agbodrafo: exploit run](/assets/img/posts/nctf/nctf-agbodrafo-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

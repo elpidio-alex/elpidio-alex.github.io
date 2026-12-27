@@ -17,6 +17,9 @@ tags: [ctf, nctf, cloud]
 
 ---
 
+![identity-prefix : aperçu](/assets/img/posts/nctf/nctf-identity-prefix-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de identity-prefix
 
 Un petit service « cloud » stocke des objets par préfixe (`public/...` lisibles par tous, `private/...` non). Le flag est dans `private/`. On grimpe en privilèges pour le lire. Le même exploit marche pour toute la famille `*-prefix` (artifacts, backup, billing, cdn, gateway, identity).
@@ -81,6 +84,9 @@ Trois erreurs cloud classiques. (a) Un **secret de déploiement stocké dans un 
 - **Durcir `/assume` :** un secret de déploiement ne doit pas suffire à obtenir un rôle depuis l'extérieur. Exiger une authentification forte, restreindre par IP/origine, lier le jeton à un contexte, le faire expirer vite, et le rendre révocable.
 - **Autorisations cohérentes et moindre privilège :** si `list` sur `private/` est interdit, `get` sur `private/*` doit l'être aussi (sauf besoin explicite). Le rôle `backup-restore` ne devrait pas pouvoir lire le flag ; appliquer des politiques qui limitent précisément quelles clés chaque rôle peut lire.
 - **Ne pas compter sur des noms « secrets » :** la sécurité ne doit jamais reposer sur le fait de ne pas deviner `private/flag`.
+
+
+![identity-prefix : exécution](/assets/img/posts/nctf/nctf-identity-prefix-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

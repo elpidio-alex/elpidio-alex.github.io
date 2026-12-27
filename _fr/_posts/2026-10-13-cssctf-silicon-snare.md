@@ -19,6 +19,9 @@ tags: [ctf, cssctf, reverse, hardware, logic-gates, sat]
 
 ---
 
+![Silicon Snare : aperçu](/assets/img/posts/cssctf/cssctf-silicon-snare-01-brief.svg){: .shadow .rounded-10 }
+
+
 ## Vue d'ensemble
 
 Le fichier est un schéma SVG représentant un circuit logique : 32 entrées binaires `I00` à `I31`, disposées autour d'un cercle central appelé override, alimentent un réseau de portes logiques. L'objectif est de trouver la combinaison d'entrées qui met le signal de l'override à `1`.
@@ -193,6 +196,9 @@ Ce challenge n'expose pas une vulnérabilité logicielle classique : la leçon e
 3. **Modélisation** : traduire chaque porte en contrainte booléenne.
 4. **Résolution** : imposer override = 1 et I00 = 0, lancer le solveur SAT.
 5. **Vérification** : recalculer le circuit, lire les 32 bits (ASCII `PASS`) et former le flag.
+
+
+![Silicon Snare : exécution](/assets/img/posts/cssctf/cssctf-silicon-snare-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

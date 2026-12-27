@@ -20,6 +20,9 @@ tags: [ctf, hacktheweb, web, ssti, twig, rce]
 
 ---
 
+![BakeTake: overview](/assets/img/posts/hacktheweb/hacktheweb-baketake-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Server-Side Template Injection (Twig) to code execution
 
 **Overview.** BakeTake is a cake shop: you design a cake, type a message, and the site shows a "Your cake will say..." preview. Briefing: *"Take a close look at how it builds that preview."* The message is inserted into a **template engine**.
@@ -59,6 +62,9 @@ t '{{["cat /flag* /flag.txt 2>&1"]|map("system")|join}}'
 **The logic behind the flaw.** The fundamental mistake is to **build** a template from user input instead of **rendering** a fixed template to which the input is passed as data. By writing something like `twig.render("Your cake will say: " + userMessage)`, the developer turns user-controlled content into *code* executed by the engine. A server-side template engine is a near-complete interpreter: once you can inject expressions, you can reach command-execution primitives through the exposed filters and objects, so SSTI almost always degenerates into RCE.
 
 **Remediation.** Never concatenate user input into the source of a template. The template "Your cake will say: {{ message }}" must be **fixed**, and `message` passed as a **variable** of the render context (auto-escaping enabled). If user formatting is genuinely required, use a **sandboxed** Twig environment (`SandboxExtension`) with a strict allowlist of tags/filters/functions, and never `system`, `map`, `filter`, and so on. As defense in depth: run the service as an unprivileged user, in a container with no access to the flag file, and validate and length-limit the input.
+
+
+![BakeTake: exploit run](/assets/img/posts/hacktheweb/hacktheweb-baketake-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

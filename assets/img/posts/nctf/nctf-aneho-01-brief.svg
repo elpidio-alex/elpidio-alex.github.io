@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="132" viewBox="0 0 1000 132" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
+<rect x="0.5" y="0.5" width="999" height="131" rx="12" fill="#ffffff" stroke="#cfd7e0"/>
+<path d="M0.5 40 V12.5 Q0.5 0.5 12.5 0.5 H987.5 Q999.5 0.5 999.5 12.5 V40 Z" fill="#e4e9f0" stroke="#cfd7e0"/>
+<line x1="0.5" y1="40" x2="999.5" y2="40" stroke="#cfd7e0"/>
+<circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
+<circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
+<circle cx="62" cy="20.0" r="6" fill="#28c840"/>
+<text x="500.0" y="20.0" fill="#3a4150" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">NCTF 2026 - Aneho</text>
+<text y="77" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#6a737d">Category</tspan>
+<tspan fill="#1b1f23">   Web (hard)</tspan>
+</text>
+<text y="101" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#6a737d">Flag</tspan>
+<tspan fill="#1a7f37" font-weight="600">       NCTF{6e12fca6f6d7c4fbb7f3464d}</tspan>
+</text>
+</svg>

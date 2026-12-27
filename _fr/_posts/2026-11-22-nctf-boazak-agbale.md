@@ -18,6 +18,9 @@ math: true
 
 ---
 
+![boazak-agbale : aperçu](/assets/img/posts/nctf/nctf-boazak-agbale-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de boazak-agbale
 
 Un serveur accepte un message signé comme `user=guest` avec une signature `MD5(secret + message)`. On lui fait accepter `user=admin` sans connaître le secret, via une attaque par extension de longueur. La valeur du flag est propre à chaque joueur.
@@ -73,6 +76,9 @@ La faille est un MAC maison de la forme `MD5(secret + message)`, vulnérable à 
 - **Comparer les signatures en temps constant** (`hmac.compare_digest`) pour éviter les attaques par timing.
 - **Canonicaliser et valider les données signées :** parser proprement les paramètres et refuser les clés en double (deux `user=`), pour qu'un `&user=admin` ajouté ne puisse pas écraser la valeur légitime.
 - **Abandonner MD5** pour tout usage de sécurité ; préférer SHA-256/SHA-3 via HMAC.
+
+
+![boazak-agbale : exécution](/assets/img/posts/nctf/nctf-boazak-agbale-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

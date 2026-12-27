@@ -18,6 +18,9 @@ tags: [ctf, nctf, forensics]
 
 ---
 
+![Good Luck : aperçu](/assets/img/posts/nctf/nctf-good-luck-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Write-up de Good Luck
 
 Une photo de clavier rétro-éclairé fuit l'alphabet du mot de passe d'une analyste. Cet alphabet brute-force la passphrase qui protège un fichier caché dans l'image (steghide), lequel contient un zip protégé par mot de passe contenant le flag. La question piège (« le mot de passe a été tapé vite, était-il court ? ») suggère que non.
@@ -72,6 +75,9 @@ Pas une faille applicative mais un exercice d'OSINT visuel plus mot de passe. Un
 - Utiliser des passphrases longues et aléatoires (générées, pas tapées vite), qui rendent le brute-force irréaliste même avec l'alphabet connu.
 - La sécurité de steghide ne doit pas reposer sur une passphrase faible ; préférer un vrai chiffrement avec une clé forte.
 - Verrouiller la session : un vrai verrouillage d'écran aurait empêché d'exploiter un poste resté allumé.
+
+
+![Good Luck : exécution](/assets/img/posts/nctf/nctf-good-luck-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

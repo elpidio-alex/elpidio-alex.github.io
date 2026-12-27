@@ -18,6 +18,9 @@ tags: [ctf, nctf, crypto]
 
 ---
 
+![Shallow Fords: overview](/assets/img/posts/nctf/nctf-shallow-fords-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### Shallow Fords write-up
 
 The theme is a river and a griot whose secret "travels in the deep current" and "cannot be crossed". Behind the story is **Diffie-Hellman**. We get `pubkey.txt` (the numbers `p`, `g`, `A`, `g_q`) and `river.enc` (AES-encrypted data), plus a TLS oracle. The goal: recover the private secret `x`, derive the AES key, and decrypt `river.enc`. The designer chose insecure parameters, so the secret falls in milliseconds.
@@ -100,6 +103,9 @@ The challenge is a homemade Diffie-Hellman. The designer chose a `p` with `p - 1
 - **Generator:** use a generator of the prime-order subgroup, not of the whole smooth-order group.
 - **Better:** do not roll your own DH. Use standard parameters (RFC 3526/7919) or elliptic-curve crypto (X25519) through vetted libraries.
 - **Key derivation:** use a real KDF (HKDF) with a salt, not a bare `SHA-256(secret)`, and prefer an authenticated mode (AES-GCM) over CBC.
+
+
+![Shallow Fords: exploit run](/assets/img/posts/nctf/nctf-shallow-fords-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

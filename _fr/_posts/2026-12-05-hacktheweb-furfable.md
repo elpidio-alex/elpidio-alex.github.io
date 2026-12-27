@@ -19,6 +19,9 @@ tags: [ctf, hacktheweb, web, idor, broken-access-control]
 
 ---
 
+![FurFable : aperçu](/assets/img/posts/hacktheweb/hacktheweb-furfable-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### IDOR sur les comptes-rendus de consultation
 
 **Présentation.** FurFable est une plateforme de télémédecine vétérinaire : on prend une consult
@@ -67,6 +70,9 @@ pour qu'il s'applique à toutes les routes consommant un id de visite. Des ident
 devinables (UUID, ou tokens signés à durée de vie limitée pour les liens partageables) réduisent
 l'énumération, mais la vérification d'autorisation côté serveur reste la vraie correction : c'est
 elle, et pas l'opacité de l'id, qui empêche l'accès croisé.
+
+
+![FurFable : exécution](/assets/img/posts/hacktheweb/hacktheweb-furfable-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

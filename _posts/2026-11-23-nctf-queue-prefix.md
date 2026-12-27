@@ -17,6 +17,9 @@ tags: [ctf, nctf, cloud]
 
 ---
 
+![queue-prefix: overview](/assets/img/posts/nctf/nctf-queue-prefix-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### queue-prefix write-up
 
 The prompt reads: "Public prefix -> leaked credential -> role escalation. The flag for this instance is on the service filesystem." The service imitates an S3-style object store (a key-value store where each object has a path-like key, namespaced by prefix: `public/`, `private/`). The flag sits under `private/`, which an anonymous visitor cannot list, and the whole challenge is a two-flaw chain: a deployment secret left in the public prefix, then a role-minting route that trusts that secret.
@@ -118,6 +121,9 @@ The service models an S3-style object store where `public/` is world-readable an
 - **Classify and scan buckets.** Deny-by-default: everything is private unless explicitly marked public, and scan public content for sensitive patterns (`secret`, `password`, `token`, private keys).
 - **Harden `/assume`.** A deployment secret must not mint admin tokens on demand. Granting a role should require strong authentication of the caller, be limited to specific identities (allow-list), and be logged and audited. Ideally the deployment secret is never exposed to a client and `/assume` is internal-only.
 - **Least privilege.** The default (anonymous) role should read only what it strictly needs, and tokens should be short-lived (they already were, 900 s) and bound to a verified identity, so a stolen secret alone is not enough.
+
+
+![queue-prefix: exploit run](/assets/img/posts/nctf/nctf-queue-prefix-02-run.svg){: .shadow .rounded-10 }
 
 ---
 

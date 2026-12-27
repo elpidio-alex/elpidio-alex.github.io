@@ -17,6 +17,9 @@ tags: [ctf, nctf, web]
 
 ---
 
+![bridged-deser: overview](/assets/img/posts/nctf/nctf-bridged-deser-01-brief.svg){: .shadow .rounded-10 }
+
+
 ### bridged-deser write-up
 
 A public `/fetch` endpoint acts as a **bridge** to an internal RPC that refuses direct access, and that RPC has an **unsafe deserializer**. The chain: use `/fetch` to reach `/internal/rpc`, then trigger class instantiation via a magic `__class__` key at the body root.
@@ -77,6 +80,9 @@ Two flaws chain. (1) **SSRF / trust bridge:** the public `/fetch` relays to an i
 - **Deserialization:** never instantiate a class from user input. Drop any `__class__`/`py/object` mechanism; map JSON to objects with a strict schema (pydantic, marshmallow, validated dataclasses). An allow-list is not enough if an allowed class has a dangerous side effect, so audit each class's construction.
 - **Bridge / SSRF:** the relay must not reach sensitive internal endpoints. Strict allow-list of paths/hosts, reject anything like `/internal/*`, and do not base an endpoint's authorization on request provenance. Authenticate `/internal/rpc` with a real secret (token, mTLS) checked on every call.
 - The internal RPC should never expose a `FlagDumper`-style class: secrets must not be reachable through plain object instantiation.
+
+
+![bridged-deser: exploit run](/assets/img/posts/nctf/nctf-bridged-deser-02-run.svg){: .shadow .rounded-10 }
 
 ---
 
