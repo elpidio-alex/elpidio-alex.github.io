@@ -4,6 +4,7 @@ on:
     branches:
       - main
       - master
+      - deploy
     paths-ignore:
       - .gitignore
       - README.md
@@ -49,6 +50,24 @@ jobs:
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: "production"
+
+      # Project-page deploy (no custom domain): the site is served under the
+      # "/<repo>" path, but Markdown links such as /assets/... and /fr/... are
+      # root-absolute and would 404. Prefix every root-absolute href/src/srcset
+      # and CSS url() with the base path so the project page works and html-proofer
+      # passes. Skipped automatically when base_path is empty (custom domain).
+      - name: Prefix root-absolute links for project-page hosting
+        run: |
+          base='${{ steps.pages.outputs.base_path }}'
+          if [ -n "$base" ]; then
+            echo "Rewriting root-absolute links with base path: $base"
+            find "_site${base}" -name '*.html' -print0 | xargs -0 sed -i \
+              -e "s#\(href\|src\)=\"/\([^/]\)#\1=\"${base}/\2#g" \
+              -e "s#srcset=\"/\([^/]\)#srcset=\"${base}/\1#g" \
+              -e "s#url(/\([^/]\)#url(${base}/\1#g"
+          else
+            echo "base_path is empty (custom domain): nothing to rewrite."
+          fi
 
       - name: Test site
         run: |
