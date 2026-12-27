@@ -1,27 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="204" viewBox="0 0 1000 204" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
-<rect x="0.5" y="0.5" width="999" height="203" rx="12" fill="#1e212b" stroke="#121520"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="276" viewBox="0 0 1000 276" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
+<rect x="0.5" y="0.5" width="999" height="275" rx="12" fill="#1e212b" stroke="#121520"/>
 <path d="M0.5 40 V12.5 Q0.5 0.5 12.5 0.5 H987.5 Q999.5 0.5 999.5 12.5 V40 Z" fill="#2a2e3a" stroke="#121520"/>
 <line x1="0.5" y1="40" x2="999.5" y2="40" stroke="#121520"/>
 <circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
 <circle cx="62" cy="20.0" r="6" fill="#28c840"/>
-<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - boazak-pagne solve  (ECB cut-and-paste)</text>
+<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">boazak--pagne - ECB cut-and-paste</text>
 <text y="77" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">curl -s ".../encrypt?email=test@mail.com"</tspan>
+<tspan fill="#d7dbe3">curl -s "https://6zp3lk3hwzl6ul4d.t.ctf.tg/encrypt?email=test@mail.com"</tspan>
 </text>
 <text y="101" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#7a8291"># {"profile":"email=test@mail.com&amp;role=user","cookie":"6d2f...a91c"}</tspan>
 </text>
 <text y="125" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#7a8291"># align the blocks so a forged "admin" block lands right after role=</tspan>
+<tspan x="24" fill="#c7ccd6"></tspan>
 </text>
 <text y="149" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">python3 solve.py</tspan>
+<tspan x="24" fill="#c7ccd6">c1 = encrypt("AAAA")</tspan>
 </text>
 <text y="173" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6ee7a8">[+] FLAG: </tspan>
+<tspan x="24" fill="#c7ccd6">c2 = encrypt("A"*10 + "admin" + "\x0b"*11)</tspan>
+</text>
+<text y="197" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">forged = c1[0:B] + c2[B:2*B]</tspan>
+</text>
+<text y="221" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">print(requests.get(f"{U}/admin", params={"data": forged.hex()}).text)</tspan>
+</text>
+<text y="245" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#7a8291"># {"flag":"</tspan>
 <tspan fill="#7cf0b0" font-weight="600">NCTF{f44e5cef8b736c43aec19979}</tspan>
+<tspan fill="#7a8291">"}</tspan>
 </text>
 </svg>

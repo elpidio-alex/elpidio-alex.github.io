@@ -1,34 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="252" viewBox="0 0 1000 252" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
-<rect x="0.5" y="0.5" width="999" height="251" rx="12" fill="#1e212b" stroke="#121520"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
+<rect x="0.5" y="0.5" width="999" height="323" rx="12" fill="#1e212b" stroke="#121520"/>
 <path d="M0.5 40 V12.5 Q0.5 0.5 12.5 0.5 H987.5 Q999.5 0.5 999.5 12.5 V40 Z" fill="#2a2e3a" stroke="#121520"/>
 <line x1="0.5" y1="40" x2="999.5" y2="40" stroke="#121520"/>
 <circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
 <circle cx="62" cy="20.0" r="6" fill="#28c840"/>
-<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - flappy-board solve</text>
+<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - Flappy Board</text>
 <text y="77" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
 <tspan fill="#d7dbe3">file flappy_board</tspan>
 </text>
 <text y="101" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">flappy_board: ELF 64-bit LSB pie executable, x86-64, stripped</tspan>
+<tspan x="24" fill="#6cc0ff">$</tspan>
+<tspan fill="#d7dbe3">strings -a flappy_board | grep -E 'api/|seed|flap|score|round|flag'</tspan>
 </text>
 <text y="125" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">strings -a flappy_board | grep -E 'api/|seed|flap'</tspan>
+<tspan fill="#d7dbe3">readelf -h flappy_board</tspan>
 </text>
 <text y="149" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">/api/attempt   /api/complete   seed   flaps</tspan>
+<tspan x="24" fill="#c7ccd6"></tspan>
 </text>
 <text y="173" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">python solve.py        # reverse pipes, simulate the run, build the replay</tspan>
+<tspan fill="#d7dbe3">python .\solver_cooldown.py 676432929 10 20</tspan>
 </text>
 <text y="197" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6ee7a8">[+] round cleared -&gt; POST /api/complete</tspan>
+<tspan x="24" fill="#c7ccd6">"verification": [true, 10, 1197, "ok"]</tspan>
 </text>
 <text y="221" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6ee7a8">[+] FLAG: </tspan>
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="245" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">flag=CSSCTF%7Bbirdddd%7D</tspan>
+</text>
+<text y="269" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="293" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">Flag: </tspan>
 <tspan fill="#7cf0b0" font-weight="600">CSSCTF{birdddd}</tspan>
 </text>
 </svg>

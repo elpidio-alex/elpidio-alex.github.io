@@ -5,31 +5,31 @@
 <circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
 <circle cx="62" cy="20.0" r="6" fill="#28c840"/>
-<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - echoes-of-the-relay solve</text>
+<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Echoes of the Relay - hidden archive</text>
 <text y="77" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">archive password = severance2101</tspan>
+</text>
+<text y="101" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="125" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">transmission/manifest.txt</tspan>
+</text>
+<text y="149" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">transmission/core_recovery.txt</tspan>
+</text>
+<text y="173" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="197" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
 <tspan fill="#d7dbe3">python solve_echoes.py</tspan>
 </text>
-<text y="101" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">Image read: 33554432 bytes</tspan>
-</text>
-<text y="125" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">PNG: start 2284362, end 2284362 (IEND)</tspan>
-</text>
-<text y="149" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">Password found in operator note: severance2101</tspan>
-</text>
-<text y="173" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">Carved ZIP: start 2284362, end 2284922</tspan>
-</text>
-<text y="197" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">  transmission/manifest.txt</tspan>
-</text>
 <text y="221" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">  transmission/core_recovery.txt</tspan>
+<tspan x="24" fill="#c7ccd6"></tspan>
 </text>
 <text y="245" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6ee7a8">[+] FLAG: </tspan>
+<tspan x="24" fill="#c7ccd6">Flag: </tspan>
 <tspan fill="#7cf0b0" font-weight="600">CSSCTF{d3l3t3d_d03snt_m34n_g0n3}</tspan>
 </text>
 </svg>

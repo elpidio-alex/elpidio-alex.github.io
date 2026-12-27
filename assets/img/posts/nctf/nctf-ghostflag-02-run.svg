@@ -1,20 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="156" viewBox="0 0 1000 156" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
-<rect x="0.5" y="0.5" width="999" height="155" rx="12" fill="#1e212b" stroke="#121520"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="324" viewBox="0 0 1000 324" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
+<rect x="0.5" y="0.5" width="999" height="323" rx="12" fill="#1e212b" stroke="#121520"/>
 <path d="M0.5 40 V12.5 Q0.5 0.5 12.5 0.5 H987.5 Q999.5 0.5 999.5 12.5 V40 Z" fill="#2a2e3a" stroke="#121520"/>
 <line x1="0.5" y1="40" x2="999.5" y2="40" stroke="#121520"/>
 <circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
 <circle cx="62" cy="20.0" r="6" fill="#28c840"/>
-<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - ghostflag solve</text>
+<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">ghostflag - flag.json</text>
 <text y="77" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">curl -s -X POST https://ie2icpopepl35ust.t.ctf.tg/api/agent/check \</tspan>
+<tspan x="24" fill="#c7ccd6">base=https://ie2icpopepl35ust.t.ctf.tg</tspan>
 </text>
 <text y="101" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#c7ccd6">  -H 'Content-Type: application/json' -d '{"agent_id":"GHOST-0001"}'</tspan>
+<tspan x="24" fill="#c7ccd6">dir=/secret_files/fnd_password</tspan>
 </text>
 <text y="125" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#7a8291"># {"message":"Access granted. </tspan>
-<tspan fill="#7cf0b0" font-weight="600">NCTF{FAK3_F14G_TR0P_F4CILE_OUBIEN?}</tspan>
-<tspan fill="#7a8291">.","status":"authenticated"}</tspan>
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="149" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">=== flag.json (134) ===</tspan>
+</text>
+<text y="173" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">{</tspan>
+</text>
+<text y="197" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">    "mission": "ECHO-7",</tspan>
+</text>
+<text y="221" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">    "flag": "</tspan>
+<tspan fill="#7cf0b0" font-weight="600">NCTF{cf96ef418e8fc7356f5c3ccf}</tspan>
+<tspan fill="#c7ccd6">",</tspan>
+</text>
+<text y="245" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">    "agent": "ECHO-7-ALPHA",</tspan>
+</text>
+<text y="269" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">    "clearance": "TOP_SECRET"</tspan>
+</text>
+<text y="293" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">}</tspan>
 </text>
 </svg>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="204" viewBox="0 0 1000 204" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
-<rect x="0.5" y="0.5" width="999" height="203" rx="12" fill="#1e212b" stroke="#121520"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
+<rect x="0.5" y="0.5" width="999" height="299" rx="12" fill="#1e212b" stroke="#121520"/>
 <path d="M0.5 40 V12.5 Q0.5 0.5 12.5 0.5 H987.5 Q999.5 0.5 999.5 12.5 V40 Z" fill="#2a2e3a" stroke="#121520"/>
 <line x1="0.5" y1="40" x2="999.5" y2="40" stroke="#121520"/>
 <circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
 <circle cx="62" cy="20.0" r="6" fill="#28c840"/>
-<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - yeye solve  (hash length extension)</text>
+<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - Yeye (hash length extension)</text>
 <text y="77" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
 <tspan fill="#d7dbe3">curl -s https://&lt;instance&gt;/challenge</tspan>
@@ -14,15 +14,29 @@
 <tspan x="24" fill="#7a8291"># {"mac":"b477...26bd","msg":"amount=1000&amp;user=guest"}</tspan>
 </text>
 <text y="125" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">python3 length_extend.py     # SHA-256 length extension, forge a new MAC</tspan>
+<tspan x="24" fill="#c7ccd6"></tspan>
 </text>
 <text y="149" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">curl -s "https://&lt;instance&gt;/pay?msg=$HEX&amp;mac=&lt;forged&gt;"   # {"paid":true}</tspan>
+<tspan fill="#d7dbe3">HEX=$(python3 -c "print('amount=1000&amp;user=guest'.encode().hex())")</tspan>
 </text>
 <text y="173" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6ee7a8">[+] FLAG: </tspan>
+<tspan x="24" fill="#6cc0ff">$</tspan>
+<tspan fill="#d7dbe3">curl -s "https://&lt;instance&gt;/pay?msg=$HEX&amp;mac=b477...26bd"   # -&gt; {"paid":true}</tspan>
+</text>
+<text y="197" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="221" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">{"flag":"</tspan>
+<tspan fill="#7cf0b0" font-weight="600">NCTF{...}</tspan>
+<tspan fill="#c7ccd6">","paid":true}</tspan>
+</text>
+<text y="245" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6"></tspan>
+</text>
+<text y="269" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#c7ccd6">Flag: </tspan>
 <tspan fill="#7cf0b0" font-weight="600">NCTF{ac91ff4cb6101614e97ec7c8}</tspan>
 </text>
 </svg>

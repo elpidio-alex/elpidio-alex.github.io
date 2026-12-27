@@ -20,6 +20,6 @@
 </text>
 <text y="149" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6a737d">Flag</tspan>
-<tspan fill="#1a7f37" font-weight="600">         FLAG{...}</tspan>
+<tspan fill="#1a7f37" font-weight="600">         not kept (printed in-game)</tspan>
 </text>
 </svg>
