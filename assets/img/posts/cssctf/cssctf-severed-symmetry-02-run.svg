@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="156" viewBox="0 0 1000 156" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
-<rect x="0.5" y="0.5" width="999" height="155" rx="12" fill="#1e212b" stroke="#121520"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="228" viewBox="0 0 1000 228" font-family="ui-monospace, 'SF Mono', 'Cascadia Code', 'Cascadia Mono', Consolas, 'Courier New', monospace">
+<rect x="0.5" y="0.5" width="999" height="227" rx="12" fill="#1e212b" stroke="#121520"/>
 <path d="M0.5 40 V12.5 Q0.5 0.5 12.5 0.5 H987.5 Q999.5 0.5 999.5 12.5 V40 Z" fill="#2a2e3a" stroke="#121520"/>
 <line x1="0.5" y1="40" x2="999.5" y2="40" stroke="#121520"/>
 <circle cx="22" cy="20.0" r="6" fill="#ff5f57"/>
 <circle cx="42" cy="20.0" r="6" fill="#febc2e"/>
 <circle cx="62" cy="20.0" r="6" fill="#28c840"/>
-<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - Severed Symmetry solve</text>
+<text x="500.0" y="20.0" fill="#e7eaf0" font-size="14" text-anchor="middle" dominant-baseline="central" font-weight="500">Terminal - severed-symmetry solve  (Oil and Vinegar)</text>
 <text y="77" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#6cc0ff">$</tspan>
-<tspan fill="#d7dbe3">python solve.py</tspan>
+<tspan x="24" fill="#7a8291"># a 17^32 brute force is infeasible</tspan>
 </text>
 <text y="101" font-size="15" xml:space="preserve">
-<tspan x="24" fill="#8ab4f8">[*] exploiting Severed Symmetry ...</tspan>
+<tspan x="24" fill="#7a8291"># fixing the 4 vinegar variables makes the equations linear in 12 oil variables</tspan>
 </text>
 <text y="125" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#7a8291"># the search space collapses to 17^4 = 83,521</tspan>
+</text>
+<text y="149" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#6cc0ff">$</tspan>
+<tspan fill="#d7dbe3">python solve.py        # recover the oil/vinegar structure, solve mod 17</tspan>
+</text>
+<text y="173" font-size="15" xml:space="preserve">
+<tspan x="24" fill="#6ee7a8">[+] recovered 3 message blocks</tspan>
+</text>
+<text y="197" font-size="15" xml:space="preserve">
 <tspan x="24" fill="#6ee7a8">[+] FLAG: </tspan>
 <tspan fill="#7cf0b0" font-weight="600">CSSCTF{P35T0_5CH3M3_4TT4CK2026}</tspan>
 </text>
