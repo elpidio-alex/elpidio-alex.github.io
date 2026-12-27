@@ -38,36 +38,24 @@ Au centre, il y avait un CTF Jeopardy, c'est-à-dire un tableau de challenges in
 
 Chibrax2000, c'était Fendi, Dooom et moi, 5KY11D01, le capitaine de l'équipe. Nous étions tous étudiants en cybersécurité. Fendi et moi étions en première année, et Dooom était le seul d'entre nous en deuxième année.
 
-<div class="row row-cols-1 row-cols-sm-3 g-3 mb-4">
-  <div class="col">
-    <div class="card h-100">
-      <img src="/assets/img/posts/ipnet-cyber-battle-2026/player-fendi.jpg" class="card-img-top" width="500" height="500" alt="Portrait de Fendi">
-      <div class="card-body text-center">
-        <h5 class="card-title mt-0 mb-1">Fendi</h5>
-        <p class="card-text small mb-1">Kodjogan Josias KOUDADZE</p>
-        <p class="card-text text-muted small mb-0">Étudiant en 1re année<br>Lockpicking</p>
-      </div>
-    </div>
+<div style="display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;margin:1rem 0 1.5rem;">
+  <div style="flex:1 1 180px;max-width:240px;text-align:center;">
+    <img src="/assets/img/posts/ipnet-cyber-battle-2026/player-fendi.jpg" alt="Portrait de Fendi" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+    <div style="font-weight:600;margin:.55rem 0 .15rem;">Fendi</div>
+    <div style="font-size:.9rem;">Kodjogan Josias KOUDADZE</div>
+    <div style="font-size:.82rem;opacity:.7;margin-top:.1rem;">Étudiant en 1re année<br>Lockpicking</div>
   </div>
-  <div class="col">
-    <div class="card h-100">
-      <img src="/assets/img/posts/ipnet-cyber-battle-2026/player-5ky11d01.jpg" class="card-img-top" width="500" height="500" alt="Portrait de 5KY11D01">
-      <div class="card-body text-center">
-        <h5 class="card-title mt-0 mb-1">5KY11D01</h5>
-        <p class="card-text small mb-1">Elpidio Alexis AMOUSSOU (moi)</p>
-        <p class="card-text text-muted small mb-0">Capitaine, étudiant en 1re année<br>Virtuoso Arena : Stéganographie</p>
-      </div>
-    </div>
+  <div style="flex:1 1 180px;max-width:240px;text-align:center;">
+    <img src="/assets/img/posts/ipnet-cyber-battle-2026/player-5ky11d01.jpg" alt="Portrait de 5KY11D01" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+    <div style="font-weight:600;margin:.55rem 0 .15rem;">5KY11D01</div>
+    <div style="font-size:.9rem;">Elpidio Alexis AMOUSSOU (moi)</div>
+    <div style="font-size:.82rem;opacity:.7;margin-top:.1rem;">Capitaine, étudiant en 1re année<br>Virtuoso Arena : Stéganographie</div>
   </div>
-  <div class="col">
-    <div class="card h-100">
-      <img src="/assets/img/posts/ipnet-cyber-battle-2026/player-dooom.jpg" class="card-img-top" width="500" height="500" alt="Portrait de Dooom">
-      <div class="card-body text-center">
-        <h5 class="card-title mt-0 mb-1">Dooom</h5>
-        <p class="card-text small mb-1">Tchamiye Lidao TCHENDIE</p>
-        <p class="card-text text-muted small mb-0">Étudiant en 2e année<br>Virtuoso Arena : Web</p>
-      </div>
-    </div>
+  <div style="flex:1 1 180px;max-width:240px;text-align:center;">
+    <img src="/assets/img/posts/ipnet-cyber-battle-2026/player-dooom.jpg" alt="Portrait de Dooom" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+    <div style="font-weight:600;margin:.55rem 0 .15rem;">Dooom</div>
+    <div style="font-size:.9rem;">Tchamiye Lidao TCHENDIE</div>
+    <div style="font-size:.82rem;opacity:.7;margin-top:.1rem;">Étudiant en 2e année<br>Virtuoso Arena : Web</div>
   </div>
 </div>
 
