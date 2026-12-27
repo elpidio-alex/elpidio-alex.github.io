@@ -3,14 +3,13 @@
 Internal progress and handoff notes for this blog. Not published (listed in `_config.yml` `exclude`).
 Keep it in English, like the other internal docs. Update it whenever the site's state changes.
 
-Last updated: 2026-12-26.
+Last updated: 2026-12-27.
 
 ## What this is
 
 Personal cybersecurity blog of AMOUSSOU Elpidio Alexis (handle `5KY11D01`), built with Jekyll + the
-jekyll-theme-chirpy gem. Bilingual: English at the root, French under `/fr/`. Repository is private and
-stays private. Hosting and deployment are on hold until the content is finished; do not raise them until
-the user does.
+jekyll-theme-chirpy gem. Bilingual: English at the root, French under `/fr/`. Repository is public
+(made public by the user for GitHub Pages). See "Hosting and branches" for the deployment state.
 
 The rules that govern all work are in `rule.md` and `CLAUDE.md` (read both first):
 - All conversation with the user is in French; repo files outside the French site are in English.
@@ -129,6 +128,20 @@ screenshots (Chimera Vault, The False Timeline) were left unchanged.
 - **Author / footer:** `social.name` in `_config.yml` is "AMOUSSOU Elpidio Alexis" (footer owner and
   default post author).
 
+## Hosting and branches
+
+- **`deploy`** : temporary preview on GitHub Pages without a custom domain, at
+  `https://elpidio-alex.github.io/www.elpidio.site/`. It differs from `main` only by its hosting setup: no
+  `CNAME`, `url` set to `https://elpidio-alex.github.io`, `.claude/` in `.gitignore`, and a workflow that also
+  runs on `deploy` and prefixes root-absolute links with the base path after the build.
+- **`main`** : kept ready for the custom domain (`CNAME` and `url` for `www.elpidio.site`). Its workflow fails at
+  html-proofer until the domain is declared in Settings > Pages, because links lack the base path.
+- **Content changes** go to `main` first, then are cherry-picked onto `deploy`. Never merge `deploy` into `main`.
+- **Once the domain is paid** (planned by 2026-12-31): declare `www.elpidio.site` in Settings > Pages, and add a
+  DNS CNAME record from `www` to `elpidio-alex.github.io`.
+- **Known limit of the preview:** the service worker (`/sw.min.js`) returns 404, because its path is set in
+  JavaScript and is not rewritten. Pages still display normally.
+
 ## Pending work (waiting on content from the user)
 
 The following are not done yet. The site currently shows sample or placeholder content for some of them.
@@ -145,5 +158,5 @@ The following are not done yet. The site currently shows sample or placeholder c
 
 ## Git
 
-Branch `main`, pushed to `origin/main` (`https://github.com/elpidio-alex/www.elpidio.site.git`).
+Default branch `main` (plus `deploy`, see above), pushed to `origin/main` (`https://github.com/elpidio-alex/www.elpidio.site.git`).
 `.claude/` is local only and intentionally never committed. `.claude/launch.json` is local only too.
