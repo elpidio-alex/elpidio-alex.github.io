@@ -1,0 +1,50 @@
+---
+layout: page
+# The Archives of posts. Write-ups are grouped: one line per event, which opens the event's folder.
+---
+
+{% include lang.html %}
+
+{% assign df_strftime_m = site.data.locales[lang].df.archives.strftime | default: '/ %m' %}
+{% assign df_dayjs_m = site.data.locales[lang].df.archives.dayjs | default: '/ MM' %}
+
+{% assign events = '' | split: '' %}
+{% assign last_year = nil %}
+
+<div id="archives" class="pl-xl-3">
+  {% for post in site.posts %}
+    {% assign event = nil %}
+    {% if post.categories[0] == 'Writeups' and post.categories[1] %}
+      {% assign event = post.categories[1] %}
+      {% if events contains event %}{% continue %}{% endif %}
+      {% assign events = events | push: event %}
+    {% endif %}
+
+    {% assign cur_year = post.date | date: '%Y' %}
+
+    {% if cur_year != last_year %}
+      {% if last_year %}</ul>{% endif %}
+
+      <time class="year lead d-block">{{ cur_year }}</time>
+      {{ '<ul class="list-unstyled">' }}
+
+      {% assign last_year = cur_year %}
+    {% endif %}
+
+    <li>
+      {% assign ts = post.date | date: '%s' %}
+      <span class="date day" data-ts="{{ ts }}" data-df="DD">{{ post.date | date: '%d' }}</span>
+      <span class="date month small text-muted ms-1" data-ts="{{ ts }}" data-df="{{ df_dayjs_m }}">
+        {{ post.date | date: df_strftime_m }}
+      </span>
+      {% if event %}
+        {% capture event_url %}/categories/{{ event | slugify | url_encode }}/{% endcapture %}
+        <a href="{{ event_url | relative_url }}"><i class="far fa-folder fa-fw me-1"></i>Write-ups{% if lang contains 'fr' %}&nbsp;{% endif %}: {{ event }}</a>
+        <span class="text-muted small">({{ site.categories[event] | size }})</span>
+      {% else %}
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% endif %}
+    </li>
+  {% endfor %}
+  {% if last_year %}</ul>{% endif %}
+</div>

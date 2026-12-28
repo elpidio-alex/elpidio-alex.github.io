@@ -118,7 +118,8 @@ output that appear in the write-ups; never add invented output lines to them.
   write-ups (`_layouts/category.html`, second category of each write-up).
 - **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
   `hidden: true`, so the home shows only the main posts. They still appear on
-  the Writeups page, in Archives, and under their categories.
+  the Writeups page and under their categories. Archives shows one line per event, which opens its folder
+  (`_layouts/archives.html`, user's request of 2026-12-28).
 - **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: Hack The Holidays (tag `hacktheholidays`, badge `HTH`), HackTheWeb
   (tag `hacktheweb`), NCTF 2026 (tag `nctf`, badge `NCTF`), IPNET Cyberclub (tag `ipnet-cyberclub`), CSSCTF
   (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
