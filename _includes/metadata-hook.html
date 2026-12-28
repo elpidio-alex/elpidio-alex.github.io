@@ -33,4 +33,11 @@
     color: var(--main-bg);
     font-weight: 600;
   }
+
+  /* Wide tables marked with {: .wrap-table } wrap their text instead of scrolling */
+  .content table.wrap-table th,
+  .content table.wrap-table td {
+    white-space: normal !important;
+    min-width: 8rem;
+  }
 </style>

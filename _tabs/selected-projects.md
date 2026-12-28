@@ -5,40 +5,27 @@ icon: fas fa-server
 order: 5
 ---
 
-A curated selection of security tools, development projects, and research experiments.
+A selection of projects I have built, told with their successes, their mistakes and their limits.
 
 ---
 
-### Security & Pentesting Tools
+### Web Security & Cryptography
 
-#### **ReconAutomator**
-> High-speed subdomain enumeration and attack surface mapping tool.
+#### **[SecureNav](/posts/securenav/)**
+> A Chrome extension and a Python middleware that encrypt a web application's calls to its API, on top of HTTPS.
 
-* **Tech Stack:** `Python` `Bash` `Docker`
-* **Features:**
-  * Automated DNS probing, certificate transparency searches, and port scans.
-  * Markdown and JSON reporting for bug bounty triage.
-* **Repository:** [github.com/elpidio-alex/recon-automator](https://github.com/elpidio-alex) *(Sample link)*
+[![SecureNav architecture](/assets/img/posts/securenav/architecture-en.svg){: .shadow .rounded-10 }](/posts/securenav/)
 
----
-
-### Web & Application Security
-
-#### **Vulnerable Lab & CTF Challenge Builder**
-> Containerized vulnerable environments designed for student training and security workshops.
-
-* **Tech Stack:** `Flask` `Node.js` `SQLite` `Docker-Compose`
-* **Focus Areas:**
-  * Authentication bypass, SQLi, SSRF, and command injection labs.
-  * Modular design with automatic flag generation.
-
----
-
-### Automation & Infrastructure
-
-#### **Homelab & Active Directory Range**
-> An automated virtual lab environment simulating enterprise network topologies for red/blue teaming.
-
-* **Tech Stack:** `Proxmox` `Vagrant` `Ansible` `Terraform`
+* **Tech Stack:** `Python` `Flask` `JavaScript` `Chrome Manifest V3` `AES-256-GCM` `RSA-OAEP`
 * **Highlights:**
-  * Domain controllers, vulnerable endpoints, and centralized SIEM logging.
+  * A proxy that decrypts HTTPS sees neither the content, nor the URL, nor the API cookies.
+  * One key per direction and per call, replay protection, no fallback to clear text.
+  * 101 tests on the server side and 28 in a real browser.
+* **Context:** first-year group project, IPNet Institute of Technology
+* **Article:** [the full story of the project](/posts/securenav/)
+* **Documents (in French):** [architecture (PDF)](/assets/docs/securenav/architecture-securenav-2.1.pdf), [deployment manual (PDF)](/assets/docs/securenav/manuel-deploiement-securenav-2.1.pdf)
+* **Repository:** [github.com/elpidio-alex/SecureNav](https://github.com/elpidio-alex/SecureNav)
+
+---
+
+More projects will be added here as their articles are published.

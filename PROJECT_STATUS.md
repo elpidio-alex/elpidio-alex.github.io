@@ -152,7 +152,9 @@ output that appear in the write-ups; never add invented output lines to them.
 
 The following are not done yet. The site currently shows sample or placeholder content for some of them.
 
-- **Selected Projects** : current entries are sample content, to be replaced by the user's real projects.
+- **Selected Projects** : the sample entries are gone. SecureNav is the first real one (article `2026-07-31-securenav.md`,
+  dated from the end of the project at the user's request, `last_modified_at` 2026-12-28; figures in
+  `assets/img/posts/securenav/`, PDF downloads in `assets/docs/securenav/`). LockFile is planned next.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).
