@@ -129,6 +129,9 @@ output that appear in the write-ups; never add invented output lines to them.
   names as the theme's, which they override).
 - **IPNET write-ups:** the four published ones are final. Kamina Radio (crypto) is dropped: the user has no
   solution for it and the competition platform is closed.
+- **Offline cache:** disabled (`pwa.cache.enabled` left empty in `_config.yml`; the theme reads `false` as on).
+  It served old copies of the home and category pages after an update. `assets/js/dist/sw.min.js` overrides the
+  theme's service worker to clean up browsers that still hold those copies.
 - **Author / footer:** `social.name` in `_config.yml` is "AMOUSSOU Elpidio Alexis" (footer owner and
   default post author).
 
@@ -143,8 +146,6 @@ output that appear in the write-ups; never add invented output lines to them.
 - **Content changes** go to `main` first, then are cherry-picked onto `deploy`. Never merge `deploy` into `main`.
 - **Once the domain is paid** (planned by 2026-12-31): declare `www.elpidio.site` in Settings > Pages, and add a
   DNS CNAME record from `www` to `elpidio-alex.github.io`.
-- **Known limit of the preview:** the service worker (`/sw.min.js`) returns 404, because its path is set in
-  JavaScript and is not rewritten. Pages still display normally.
 
 ## Pending work (waiting on content from the user)
 
