@@ -65,6 +65,11 @@ training:
       title: Les bases du matériel informatique
 
 participation:
+  - title: Hack The Holidays CTF 2026
+    issuer: Peshawar Pentesters
+    date: 2026-12-26
+    image: hack-the-holidays-ctf-2026
+
   - title: HackTheWeb CTF 2026
     issuer: Peshawar Pentesters
     date: 2026-12-05

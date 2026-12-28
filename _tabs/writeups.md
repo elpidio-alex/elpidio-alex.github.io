@@ -12,7 +12,7 @@ Detailed write-ups, walk-throughs, and technical breakdowns of Capture The Flag 
 ### CTF Competitions & Events
 
 #### **Hack The Holidays CTF 2026**
-> Event: **Hack The Holidays CTF 2026** &nbsp;|&nbsp; Organizer: **Peshawar Pentesters** &nbsp;|&nbsp; Platform: **WebVerse Labs** &nbsp;|&nbsp; Focus: **Web Application, API & Server-Side Security**
+> Event: [Hack The Holidays CTF 2026](/posts/hack-the-holidays-2026/) &nbsp;|&nbsp; Organizer: **Peshawar Pentesters** &nbsp;|&nbsp; Platform: **WebVerse Labs** &nbsp;|&nbsp; Focus: **Web Application, API & Server-Side Security**
 
 The holiday follow-up to HackTheWeb, same organizer and platform. These are the fourteen web challenges I solved, from SQL injection and IDOR to SSTI, XXE and insecure deserialization.
 

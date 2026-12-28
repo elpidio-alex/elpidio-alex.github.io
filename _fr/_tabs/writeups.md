@@ -12,7 +12,7 @@ Writeups détaillés, solutions pas à pas et analyses techniques de challenges 
 ### Compétitions et événements CTF
 
 #### **Hack The Holidays CTF 2026**
-> Événement : **Hack The Holidays CTF 2026** &nbsp;|&nbsp; Organisateur : **Peshawar Pentesters** &nbsp;|&nbsp; Plateforme : **WebVerse Labs** &nbsp;|&nbsp; Domaines : **Sécurité web, API et côté serveur**
+> Événement : [Hack The Holidays CTF 2026](/fr/posts/hack-the-holidays-2026/) &nbsp;|&nbsp; Organisateur : **Peshawar Pentesters** &nbsp;|&nbsp; Plateforme : **WebVerse Labs** &nbsp;|&nbsp; Domaines : **Sécurité web, API et côté serveur**
 
 La suite de fin d'année de HackTheWeb, même organisateur et même plateforme. Voici les quatorze challenges web que j'ai résolus, de l'injection SQL et l'IDOR jusqu'au SSTI, au XXE et à la désérialisation non sécurisée.
 

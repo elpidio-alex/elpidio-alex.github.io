@@ -3,7 +3,7 @@
 Internal progress and handoff notes for this blog. Not published (listed in `_config.yml` `exclude`).
 Keep it in English, like the other internal docs. Update it whenever the site's state changes.
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-28.
 
 ## What this is
 
@@ -76,8 +76,11 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   RCE), topout (Medium, IDOR plus Cloudflare email decode), mealrun (Medium, NoSQL injection), relationwho
   (Easy, PHP type juggling), doublefigure (Easy, broken access control), menace-comics (Easy, SQLi numeric
   oracle), tockerry (Easy, SSI injection). Each post embeds its full `exploit.py` in a code block wrapped in Liquid raw tags; Scribe's also contains literal Handlebars braces, hence the raw
-  tags. No Achievements table entry and no event article yet (waiting on the certificate); the Writeups-tab
-  section header is plain text, not yet linked to an event post.
+  tags. The Writeups-tab section header links to the event article below.
+- `2026-12-26-hack-the-holidays-2026` : Hack The Holidays event article (solo, 47th of 1071, 3125 points, 14 solves).
+  Categories `[Achievements, CTF Competitions]`, on the home feed. Its tag is `hack-the-holidays`, not
+  `hacktheholidays`, so it is not listed among the write-ups. Cover image reuses the certificate
+  `assets/img/certifications/hack-the-holidays-ctf-2026.jpg`; listed in the Achievements table and gallery.
 
 - **NCTF 2026** : 31 write-ups from the NCTF 2026 (Togo National CTF), all `2026-11-2*-nctf-*`, categories
   `[Writeups, NCTF 2026]`, tag `nctf`, `hidden: true`, author handle `5KY11D01`. Both solved and unsolved
@@ -151,9 +154,6 @@ The following are not done yet. The site currently shows sample or placeholder c
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).
-- **Hack The Holidays CTF 2026** : the 14 bilingual challenge write-ups are published (`2026-12-26-hack-the-holidays-*`,
-  handle `0xR3v3ng3r`, flags kept, with per-challenge figures). Still pending: the event article (waiting on the
-  certificate), and linking the Writeups-tab section header to that article once it exists.
 - **Profiles** : Hack The Box, TryHackMe and Root-Me profile links are "coming soon" placeholders in
   `writeups.md`.
 

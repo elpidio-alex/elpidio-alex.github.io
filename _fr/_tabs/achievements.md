@@ -16,6 +16,7 @@ Les étapes marquantes de mon parcours en cybersécurité : compétitions, CTF, 
 | **[IPNET CYBER BATTLE 2026](/fr/posts/ipnet-cyber-battle-2026/)** | CTF en équipe : Chibrax2000 | 1re place | 2026 |
 | **[CSSCTF 2026](/fr/posts/cssctf-2026/)** | CTF en équipe : Chibrax2000 | 82e sur 799 équipes | 2026 |
 | **[HackTheWeb CTF 2026](/fr/posts/hacktheweb-2026/)** | CTF en solo : 0xR3v3ng3r | 15+ sur 30 challenges résolus | 2026 |
+| **[Hack The Holidays CTF 2026](/fr/posts/hack-the-holidays-2026/)** | CTF en solo : 0xR3v3ng3r | 47e sur 1071 participants | 2026 |
 
 > Les writeups et les principaux enseignements de chaque compétition sont publiés dans la section [Writeups](/fr/writeups/).
 {: .prompt-tip }
