@@ -226,12 +226,3 @@ The 24-hour university CTF my team Chibrax2000 won. These are the challenge writ
 > Write-up posts will appear here once published.
 {: .prompt-info }
 {% endif %}
-
----
-
-### Platforms & Archives
-
-* **CSSCTF:** [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)
-* **Hack The Box:** Profile coming soon
-* **TryHackMe:** Profile coming soon
-* **Root-Me:** Profile coming soon

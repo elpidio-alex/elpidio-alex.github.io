@@ -226,12 +226,3 @@ Le CTF universitaire de 24 heures que mon équipe Chibrax2000 a remporté. Voici
 > Les writeups apparaîtront ici dès leur publication.
 {: .prompt-info }
 {% endif %}
-
----
-
-### Plateformes et archives
-
-* **CSSCTF :** [ctf.cybersecurity.sydney](https://ctf.cybersecurity.sydney/)
-* **Hack The Box :** profil bientôt disponible
-* **TryHackMe :** profil bientôt disponible
-* **Root-Me :** profil bientôt disponible

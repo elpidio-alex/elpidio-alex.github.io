@@ -33,10 +33,10 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
 - `2026-08-23-ipnet-cyber-battle-2026` : main event article, "From Outsiders to Champions".
   Categories `[Achievements, Academic, CTF Competitions]`. Shown on the home feed. Links to the four
   write-ups below.
-- `2026-08-24-ipnet-cyber-battle-ekpe-connect` (Web), `-trust-the-process` (Misc), `-suivi-colis` (Pwn),
+- `2026-08-29-ipnet-cyber-battle-ekpe-connect` (Web), `-trust-the-process` (Misc), `-suivi-colis` (Pwn),
   `-le-defi-des-evala` (Reverse) : the four IPNET CYBER BATTLE 2026 challenge write-ups.
   Categories `[Writeups, IPNET CYBER BATTLE 2026]`, tag `ipnet-cyber-battle`, `hidden: true`.
-- Nine CSSCTF 2026 write-ups, all `2026-10-13-cssctf-*`, categories `[Writeups, CSSCTF 2026]`, tag
+- Nine CSSCTF 2026 write-ups, all `2026-10-22-cssctf-*`, categories `[Writeups, CSSCTF 2026]`, tag
   `cssctf`, `hidden: true`: `the-false-timeline` (Forensics), `chimera-vault` (Cryptography),
   `echoes-of-the-relay` (Forensics), `ghost-frequency` (Forensics), `severed-symmetry` (Cryptography),
   `silicon-snare` (Reverse), `maintenance-log` (Pwn), `flappy-board` (Reverse), `prince-walk` (Reverse).
@@ -46,7 +46,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
 - `2026-10-13-cssctf-2026` : CSSCTF event article (training for Togo's national CTF, 82nd of 799 on
   CTFtime). Categories `[Achievements, CTF Competitions]`, on the home feed. Its tag is `css-ctf`, not
   `cssctf`, so that it is not listed among the write-ups.
-- Six HackTheWeb CTF 2026 write-ups, all `2026-12-05-hacktheweb-*`, categories `[Writeups, HackTheWeb CTF 2026]`,
+- Six HackTheWeb CTF 2026 write-ups, all `2026-12-10-hacktheweb-*`, categories `[Writeups, HackTheWeb CTF 2026]`,
   tag `hacktheweb`, `hidden: true`: `helper` (IDOR), `boxed` (SQLi), `mapped` (GraphQL), `baketake` (SSTI),
   `gurgamer` (command injection), `furfable` (IDOR). Web-only CTF by Peshawar Pentesters on the WebVerse Labs
   platform; author handle for this event is `0xR3v3ng3r` (the user's choice), flags kept. The user solved 15+
@@ -64,7 +64,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   in a dedicated section of the Writeups tab (badge `CLUB`) and declared in both category data files. There is
   no event article and no Achievements table entry, since it is club training, not a competition.
 
-- **Hack The Holidays CTF 2026** : 14 write-ups, all `2026-12-26-hack-the-holidays-*`, categories
+- **Hack The Holidays CTF 2026** : 14 write-ups, all `2026-12-28-hack-the-holidays-*`, categories
   `[Writeups, Hack The Holidays CTF 2026]`, tag `hacktheholidays`, `hidden: true`, author handle `0xR3v3ng3r`
   (same handle and platform as HackTheWeb), flags kept. The holiday follow-up to HackTheWeb, same organizer
   (Peshawar Pentesters) on WebVerse Labs; all challenges are web. Generated from the user's own polished French
@@ -82,7 +82,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   `hacktheholidays`, so it is not listed among the write-ups. Cover image reuses the certificate
   `assets/img/certifications/hack-the-holidays-ctf-2026.jpg`; listed in the Achievements table and gallery.
 
-- **NCTF 2026** : 31 write-ups from the NCTF 2026 (Togo National CTF), all `2026-11-2*-nctf-*`, categories
+- **NCTF 2026** : 31 write-ups from the NCTF 2026 (Togo National CTF), all `2026-11-30-nctf-*`, categories
   `[Writeups, NCTF 2026]`, tag `nctf`, `hidden: true`, author handle `5KY11D01`. Both solved and unsolved
   challenges, by the user's choice. Flags kept where captured; unsolved ones carry a `Status` row (English)
   / `Statut` (French) and a `*Challenge by ...*` footer instead of `*... solved by ...*`. Domains tagged per
@@ -159,8 +159,11 @@ The following are not done yet. The site currently shows sample or placeholder c
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).
-- **Profiles** : Hack The Box, TryHackMe and Root-Me profile links are "coming soon" placeholders in
-  `writeups.md`.
+- **Profiles** : the "Platforms & Archives" section of `writeups.md` (Hack The Box, TryHackMe, Root-Me profiles)
+  was removed at the user's request (2026-12-28). Do not add it back.
+- **Write-up dates** : chosen by the user on 2026-12-28, one date per event (Cyber Battle 29 August, CSSCTF
+  22 October, NCTF 30 November, HackTheWeb 10 December, Hack The Holidays 28 December). The event articles keep
+  their own dates.
 
 ## Git
 
