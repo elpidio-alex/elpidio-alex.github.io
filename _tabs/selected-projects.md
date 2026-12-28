@@ -28,4 +28,22 @@ A selection of projects I have built, told with their successes, their mistakes 
 
 ---
 
+#### **[LockFile](/posts/lockfile/)**
+> Windows software that automatically encrypts the documents of a small company's employees: outside the company, they are unreadable.
+
+[![LockFile architecture](/assets/img/posts/lockfile/architecture-en.svg){: .shadow .rounded-10 }](/posts/lockfile/)
+
+* **Tech Stack:** `C#` `.NET 8` `WinForms` `Active Directory` `AES-256-GCM` `RSA-3072-OAEP` `Mutual TLS`
+* **Highlights:**
+  * Every new document is encrypted without any action from the employee, then opens with a double-click.
+  * Sharing with chosen colleagues, account revocation, recovery of lost keys.
+  * The server never receives the documents.
+  * 204 passing tests, including 45 attack tests.
+* **Context:** personal project, born from a first-year project at IPNet Institute of Technology
+* **Article:** [the full story of the project, with the presentation video](/posts/lockfile/)
+* **Documents (in French):** [architecture (PDF)](/assets/docs/lockfile/architecture-lockfile.pdf), [deployment manual (PDF)](/assets/docs/lockfile/manuel-deploiement-lockfile.pdf)
+* **Repository:** [github.com/elpidio-alex/LockFile](https://github.com/elpidio-alex/LockFile)
+
+---
+
 More projects will be added here as their articles are published.

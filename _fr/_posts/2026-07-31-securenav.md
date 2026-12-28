@@ -249,7 +249,7 @@ La vraie question n'est donc pas « peut-on cacher une requête ? », mais «
 
 SecureNav n'a finalement pas été présenté à la JPOPE. Nous y cherchions un projet pour lequel une entreprise accepterait de payer. Or, au Togo, nous ne voyions aucune PME acheter SecureNav, pour une raison simple : la plupart ne sauraient pas à quoi il sert.
 
-C'est une leçon qu'aucun cours de cryptographie ne donne. On peut résoudre un vrai problème et rester invisible, parce que ceux qui l'ont ne savent pas qu'ils l'ont. De cette réflexion est né un autre projet, LockFile, que je raconterai dans un prochain article.
+C'est une leçon qu'aucun cours de cryptographie ne donne. On peut résoudre un vrai problème et rester invisible, parce que ceux qui l'ont ne savent pas qu'ils l'ont. De cette réflexion est né un autre projet, [LockFile, que je raconte dans l'article suivant](/fr/posts/lockfile/).
 
 SecureNav, lui, s'arrête ici. C'était un projet scolaire, et il est terminé.
 

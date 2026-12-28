@@ -249,7 +249,7 @@ So the real question is not "can a request be hidden?", but "**hidden from whom?
 
 In the end, SecureNav was not presented at the JPOPE. We wanted to bring a project a company would agree to pay for. Yet in Togo, we could not see any small business buying SecureNav, for a simple reason: most would not know what it is for.
 
-No cryptography course teaches that lesson. You can solve a real problem and stay invisible, because the people who have it do not know they have it. That thinking led to another project, LockFile, which I will cover in a future article.
+No cryptography course teaches that lesson. You can solve a real problem and stay invisible, because the people who have it do not know they have it. That thinking led to another project, [LockFile, which I cover in the next article](/posts/lockfile/).
 
 As for SecureNav, it stops here. It was a school project, and it is finished.
 

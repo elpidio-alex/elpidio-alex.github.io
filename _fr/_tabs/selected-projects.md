@@ -28,4 +28,22 @@ Une sélection de projets que j'ai construits, racontés avec leurs réussites, 
 
 ---
 
+#### **[LockFile](/fr/posts/lockfile/)**
+> Un logiciel Windows qui chiffre automatiquement les documents des employés d'une PME : hors de l'entreprise, ils sont illisibles.
+
+[![Architecture de LockFile](/assets/img/posts/lockfile/architecture-fr.svg){: .shadow .rounded-10 }](/fr/posts/lockfile/)
+
+* **Technologies :** `C#` `.NET 8` `WinForms` `Active Directory` `AES-256-GCM` `RSA-3072-OAEP` `TLS mutuel`
+* **Points forts :**
+  * Chaque nouveau document est chiffré sans action de l'employé, puis s'ouvre par double-clic.
+  * Partage avec des collègues choisis, révocation d'un compte, récupération des clés perdues.
+  * Le serveur ne reçoit jamais les documents.
+  * 204 tests réussis, dont 45 tests d'attaque.
+* **Cadre :** projet personnel, né d'un projet de première année à IPNet Institute of Technology
+* **Article :** [l'histoire complète du projet, avec la vidéo de présentation](/fr/posts/lockfile/)
+* **Documents :** [architecture (PDF)](/assets/docs/lockfile/architecture-lockfile.pdf), [manuel de déploiement (PDF)](/assets/docs/lockfile/manuel-deploiement-lockfile.pdf)
+* **Dépôt :** [github.com/elpidio-alex/LockFile](https://github.com/elpidio-alex/LockFile)
+
+---
+
 D'autres projets seront ajoutés ici au fil des articles.
