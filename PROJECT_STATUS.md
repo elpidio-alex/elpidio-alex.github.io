@@ -129,9 +129,10 @@ output that appear in the write-ups; never add invented output lines to them.
   names as the theme's, which they override).
 - **IPNET write-ups:** the four published ones are final. Kamina Radio (crypto) is dropped: the user has no
   solution for it and the competition platform is closed.
-- **Offline cache:** disabled (`pwa.cache.enabled` left empty in `_config.yml`; the theme reads `false` as on).
-  It served old copies of the home and category pages after an update. `assets/js/dist/sw.min.js` overrides the
-  theme's service worker to clean up browsers that still hold those copies.
+- **Offline reading:** `assets/js/dist/sw.min.js` overrides the theme's service worker, which served old copies of
+  the home and category pages after an update. Ours asks the network first and uses the saved copy only without a
+  connection. Main pages are saved on the first visit, articles once they have been opened. On `deploy`, the
+  workflow adds the base path to the script's address.
 - **Author / footer:** `social.name` in `_config.yml` is "AMOUSSOU Elpidio Alexis" (footer owner and
   default post author).
 
