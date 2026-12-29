@@ -75,6 +75,11 @@ participation:
     date: 2026-12-05
     image: hacktheweb-ctf-2026
 
+  - title: ESIG Tech Arena 2026
+    issuer: ESIG TechSphere
+    date: 2026-09-26
+    image: esig-tech-arena-2026
+
   # The certificate carries no date: this is the last day of the event.
   - title: "CSSCTF 2026: Return of Nexus"
     issuer: Cybersecurity Society Sydney
