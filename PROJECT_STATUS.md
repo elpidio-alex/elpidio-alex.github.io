@@ -3,7 +3,7 @@
 Internal progress and handoff notes for this blog. Not published (listed in `_config.yml` `exclude`).
 Keep it in English, like the other internal docs. Update it whenever the site's state changes.
 
-Last updated: 2026-12-28.
+Last updated: 2026-12-29.
 
 ## What this is
 
@@ -158,7 +158,9 @@ The following are not done yet. The site currently shows sample or placeholder c
   `assets/img/posts/securenav/`, PDF downloads in `assets/docs/securenav/`). LockFile is the second one
   (article `2026-08-15-lockfile.md`, dated 15 August 2026 at the user's request; figures in `assets/img/posts/lockfile/`,
   corrected PDFs in `assets/docs/lockfile/`, 720p video in `assets/video/lockfile/`). Never publish the original LockFile
-  deployment manual: its screenshots hold passwords. The `v1-` images are masked, flattened copies.
+  deployment manual: its screenshots hold passwords. The `v1-` images are masked, flattened copies. TogoAI is the third one
+  (article `2026-09-29-togoai.md`, dated 29 September 2026 at the user's request; figures in `assets/img/posts/togoai/`).
+  Its server and web repositories are private: keep keys, the backend address and more code out of the article.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).

@@ -46,4 +46,25 @@ Une sélection de projets que j'ai construits, racontés avec leurs réussites, 
 
 ---
 
+### Intelligence artificielle
+
+#### **[TogoAI](/fr/posts/togoai/)**
+> Un assistant qui répond aux questions sur le Togo à partir de la presse locale, en citant ses sources. En ligne et gratuit.
+
+[![Architecture de TogoAI](/assets/img/posts/togoai/architecture-fr.svg){: .shadow .rounded-10 }](/fr/posts/togoai/)
+
+* **Technologies :** `Python` `FastAPI` `RAG` `Pinecone` `Gemini` `Next.js` `Supabase` `Flutter`
+* **Points forts :**
+  * Sept médias togolais consultés toutes les heures, une source cliquable derrière chaque réponse.
+  * Deux modes : base de connaissances et actualité en direct.
+  * Premier mot affiché en 2 à 3 secondes, avec bascule automatique entre modèles et clés.
+  * Interface en français, en anglais et en éwé, sur le web et sur Android.
+* **Cadre :** projet personnel, développé avec HOVI Eli Yanick
+* **Article :** [l'histoire et la construction du projet](/fr/posts/togoai/)
+* **Site vitrine :** [www.togoai.site](https://www.togoai.site/fr)
+* **Application :** [app.togoai.site](https://app.togoai.site)
+* **Dépôt de l'application mobile :** [github.com/elpidio-alex/TogoAI-Mobile](https://github.com/elpidio-alex/TogoAI-Mobile)
+
+---
+
 D'autres projets seront ajoutés ici au fil des articles.

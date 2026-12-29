@@ -46,4 +46,25 @@ A selection of projects I have built, told with their successes, their mistakes 
 
 ---
 
+### Artificial Intelligence
+
+#### **[TogoAI](/posts/togoai/)**
+> An assistant that answers questions about Togo from the local press, citing its sources. Online and free.
+
+[![TogoAI architecture](/assets/img/posts/togoai/architecture-en.svg){: .shadow .rounded-10 }](/posts/togoai/)
+
+* **Tech Stack:** `Python` `FastAPI` `RAG` `Pinecone` `Gemini` `Next.js` `Supabase` `Flutter`
+* **Highlights:**
+  * Seven Togolese media outlets read every hour, a clickable source behind every answer.
+  * Two modes: knowledge base and live news.
+  * First word displayed in 2 to 3 seconds, with automatic switching between models and keys.
+  * Interface in French, English and Ewe, on the web and on Android.
+* **Context:** personal project, developed with HOVI Eli Yanick
+* **Article:** [the story and the making of the project](/posts/togoai/)
+* **Showcase site:** [www.togoai.site](https://www.togoai.site/en)
+* **Application:** [app.togoai.site](https://app.togoai.site)
+* **Mobile app repository:** [github.com/elpidio-alex/TogoAI-Mobile](https://github.com/elpidio-alex/TogoAI-Mobile)
+
+---
+
 More projects will be added here as their articles are published.
