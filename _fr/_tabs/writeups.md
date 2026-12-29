@@ -142,6 +142,32 @@ Un CTF international organisé par la Cyber Security Society de l'université de
 
 ---
 
+#### **ESIG Tech Arena CTF 2026**
+> Événement : **ESIG Tech Arena CTF 2026** &nbsp;|&nbsp; Équipe : **Chibrax2000** &nbsp;|&nbsp; Domaines : **Web, Pwn, cryptographie, reverse**
+
+Un CTF joué avec mon équipe Chibrax2000. Cette section rassemble les write-ups de nous trois : **5KY11D01**, **Dooom** et **Fendi**. Chacun crédite le coéquipier qui a résolu le challenge.
+
+{% assign esig_posts = site.posts | where_exp: "item", "item.tags contains 'esig-tech-arena'" %}
+
+{% if esig_posts.size > 0 %}
+<div class="list-group mb-4">
+  {% for post in esig_posts %}
+  <a href="{{ post.url | relative_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+    <div>
+      <span class="badge bg-info text-dark me-2">ESIG</span>
+      <strong>{{ post.title }}</strong>
+    </div>
+    <span class="text-muted small">{{ post.date | date: "%d/%m/%Y" }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+> **Les writeups ESIG Tech Arena arrivent !**
+{: .prompt-tip }
+{% endif %}
+
+---
+
 #### **IPNET CYBER BATTLE 2026**
 > Événement : [IPNET CYBER BATTLE 2026](/fr/posts/ipnet-cyber-battle-2026/) &nbsp;|&nbsp; Organisateur : **IPNET CYBER CLUB** &nbsp;|&nbsp; Domaines : **Web, Pwn, Reverse, Misc**
 

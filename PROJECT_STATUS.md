@@ -94,6 +94,11 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   placeholders the user can adjust. NCTF is a real national competition; no Achievements table entry was added
   (the user has not asked for one).
 
+- **ESIG Tech Arena CTF 2026** : section and category ready since 2026-12-29, **no write-up published yet**. Posts need tag
+  `esig-tech-arena`, category `[Writeups, ESIG Tech Arena CTF 2026]` and `hidden: true`. By the user's choice it covers the
+  whole team Chibrax2000, each author credited: 5KY11D01 (8), Dooom (4), Fendi (2). Source: the user's Notion export on the
+  Desktop. Mask the VaultDesk `client_secret` and tokens, in text and screenshots, before publishing.
+
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
 `ipnet-cyberclub/<challenge>/`, `nctf/`, `hacktheweb/`, `hack-the-holidays-2026/<slug>/`). The Hack The
 Holidays CTF 2026 write-ups have per-challenge figures in `assets/img/posts/hack-the-holidays-2026/<slug>/`.
@@ -122,7 +127,7 @@ output that appear in the write-ups; never add invented output lines to them.
   (`_layouts/archives.html`, user's request of 2026-12-28).
 - **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: Hack The Holidays (tag `hacktheholidays`, badge `HTH`), HackTheWeb
   (tag `hacktheweb`), NCTF 2026 (tag `nctf`, badge `NCTF`), IPNET Cyberclub (tag `ipnet-cyberclub`), CSSCTF
-  (tag `cssctf`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
+  (tag `cssctf`), ESIG Tech Arena (tag `esig-tech-arena`, badge `ESIG`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
 - **Certifications:** no posts, by the user's choice. They are a gallery on the Achievements pages, built by
   `_includes/certifications.html` from `_data/certifications.yml`, with images in
   `assets/img/certifications/`. To add one, drop the image there and add an entry to the data file.
