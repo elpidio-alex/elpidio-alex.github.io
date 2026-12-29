@@ -80,6 +80,13 @@ Une base de données, une interface, une gestion des erreurs : c'est exactement 
 
 Un seul suffisait. J'ai pris toute la liste : deux outils d'audit réseau, un outil de surveillance, un analyseur de captures et un simulateur de réseau fibre.
 
+Puis je l'ai annoncé publiquement, avec cette affiche :
+
+![Affiche du 15-Day Python Challenge : cinq projets de cybersécurité et de réseau, un tous les trois jours, de l'audit réseau à la simulation de fibre optique urbaine, tous open source sur GitHub](/assets/img/posts/python-sprint/announcement.webp){: w="1448" h="1086" .shadow .rounded-10 }
+_L'affiche qui annonçait le sprint : cinq projets, un tous les trois jours_
+
+Ça, c'était le plan. Voici ce qui s'est vraiment passé :
+
 ![Chronologie : CyberPyAudit le 8 juillet, NetSentinel le 11, CyberForge le 14, CyberNetAudit le 16, puis FiberSim le 25 juillet et sa version finale le 1er août](/assets/img/posts/python-sprint/sprint-fr.svg){: .shadow .rounded-10 }
 _Les dates sont celles de la première version publiée de chaque projet_
 

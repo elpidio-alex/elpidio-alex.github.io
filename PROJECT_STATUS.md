@@ -183,7 +183,7 @@ The following are not done yet. The site currently shows sample or placeholder c
   (article `2026-09-29-togoai.md`, dated 29 September 2026 at the user's request; figures in `assets/img/posts/togoai/`).
   Its server and web repositories are private: keep keys, the backend address and more code out of the article.
   The **Python sprint** is the fourth one: one article for five projects, at the user's request (`2026-08-01-python-sprint.md`,
-  dated from FiberSim's final version; figures in `assets/img/posts/python-sprint/`), and one single group on the Selected
+  dated from FiberSim's final version; figures and the original announcement poster in `assets/img/posts/python-sprint/`), and one single group on the Selected
   Projects page. Covers CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit and FiberSim (CSC 242, first year, supervisor
   M. SHABAN only, 18/20). Screenshots were taken on 2026-12-29 from the real applications with demonstration data.
   ME2 BIO-SCHOOL is the fifth one (article `2026-11-30-me2-bio-school.md`, date confirmed by the user; figures in

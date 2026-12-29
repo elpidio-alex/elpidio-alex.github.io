@@ -80,6 +80,13 @@ A database, an interface, error handling: exactly what the second course was abo
 
 One was enough. I took the whole list: two network auditing tools, a monitoring tool, a capture analyzer and a fibre network simulator.
 
+Then I announced it publicly, with this poster:
+
+![Poster of the 15-Day Python Challenge: five cybersecurity and networking projects, one every three days, from network auditing to urban fibre optic simulation, all open source on GitHub](/assets/img/posts/python-sprint/announcement.webp){: w="1448" h="1086" .shadow .rounded-10 }
+_The poster that announced the sprint: five projects, one every three days_
+
+That was the plan. This is what really happened:
+
 ![Timeline: CyberPyAudit on 8 July, NetSentinel on the 11th, CyberForge on the 14th, CyberNetAudit on the 16th, then FiberSim on 25 July and its final version on 1 August](/assets/img/posts/python-sprint/sprint-en.svg){: .shadow .rounded-10 }
 _The dates are those of the first published version of each project_
 
