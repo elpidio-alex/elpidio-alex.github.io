@@ -71,6 +71,8 @@ _Chibrax2000, from left to right: Fendi, me and Dooom_
 
 Before the competition, we saw ourselves as outsiders, and it is easy to see why. Two of us were in first year, and I had only a few months of practice. Across the room were master's students, graduates and people who had been doing this for years.
 
+We were also coming off a defeat. Seven weeks earlier, at [TCC Hack & Defend](/posts/tcc-hack-defend-2026/), we had led the final from the start before losing it all with thirty minutes to go. It was after that third place that I became captain.
+
 So our goal was simple: show up and learn as much as possible. Winning was not part of the plan.
 
 ## The Morning Workshop

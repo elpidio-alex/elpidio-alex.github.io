@@ -94,6 +94,13 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   placeholders the user can adjust. NCTF is a real national competition; no Achievements table entry was added
   (the user has not asked for one).
 
+- **TCC Hack & Defend 2026** : event recap only, `2026-07-04-tcc-hack-defend-2026.md` (EN + FR), published 2026-12-29 and dated
+  from the final. No write-ups, by the user's choice (nothing was kept to write them). Chibrax2000 with four players (Dooom as
+  captain, Fendi, Clinton, 5KY11D01) finished 3rd behind Cyber_Rangers and LOLZ. Clinton is not Reset. 5KY11D01 became captain
+  after this event. The final lasted 4 hours, at UniPod. The certificate says "Chibrax200": the team is Chibrax2000. Images in
+  `assets/img/posts/tcc-hack-defend-2026/`; the badge QR code is blurred, and challenge screenshots that show server addresses are
+  not published. The certificate is in the Achievements gallery, and the Cyber Battle recap links back to this article.
+
 - **ESIG Tech Arena CTF 2026** : **14 write-ups published 2026-12-29** (dated 2026-10-02), bilingual, tag `esig-tech-arena`,
   category `[Writeups, ESIG Tech Arena CTF 2026]`, `hidden: true`, with 81 screenshots in
   `assets/img/posts/esig-tech-arena-2026/<slug>/`. By the user's choice the section covers the whole team Chibrax2000, each

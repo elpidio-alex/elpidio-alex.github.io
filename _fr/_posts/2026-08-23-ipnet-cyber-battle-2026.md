@@ -71,6 +71,8 @@ _Chibrax2000, de gauche à droite : Fendi, moi et Dooom_
 
 Avant la compétition, on se considérait comme des outsiders, et c'est facile à comprendre. Deux d'entre nous étaient en première année, et je n'avais que quelques mois de pratique. En face, il y avait des étudiants en master, des diplômés et des gens qui faisaient ça depuis des années.
 
+On sortait aussi d'une défaite. Sept semaines plus tôt, au [TCC Hack & Defend](/fr/posts/tcc-hack-defend-2026/), on avait mené la finale depuis le début avant de tout perdre à trente minutes de la fin. C'est après cette troisième place que je suis devenu capitaine.
+
 Notre objectif était donc simple : venir et apprendre le plus possible. Gagner n'était pas prévu.
 
 ## Le workshop du matin

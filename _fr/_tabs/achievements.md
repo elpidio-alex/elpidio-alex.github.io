@@ -13,6 +13,7 @@ Les étapes marquantes de mon parcours en cybersécurité : compétitions, CTF, 
 
 | Événement / Compétition | Catégorie / Rôle | Classement / Résultat | Date |
 |:------------------------|:-----------------|:----------------------|:-----|
+| **[TCC Hack & Defend 2026](/fr/posts/tcc-hack-defend-2026/)** | CTF en équipe : Chibrax2000 | 3e place | 2026 |
 | **[IPNET CYBER BATTLE 2026](/fr/posts/ipnet-cyber-battle-2026/)** | CTF en équipe : Chibrax2000 | 1re place | 2026 |
 | **[ESIG TECH ARENA 2026](/fr/posts/esig-tech-arena-2026/)** | CTF en équipe : Chibrax2000 | 3e place | 2026 |
 | **[CSSCTF 2026](/fr/posts/cssctf-2026/)** | CTF en équipe : Chibrax2000 | 82e sur 799 équipes | 2026 |

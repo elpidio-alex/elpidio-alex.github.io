@@ -13,6 +13,7 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 | Event / Competition | Category / Role | Placement / Result | Date |
 |:--------------------|:----------------|:-------------------|:-----|
+| **[TCC Hack & Defend 2026](/posts/tcc-hack-defend-2026/)** | Team CTF : Chibrax2000 | 3rd Place | 2026 |
 | **[IPNET CYBER BATTLE 2026](/posts/ipnet-cyber-battle-2026/)** | Team CTF : Chibrax2000 | 1st Place | 2026 |
 | **[ESIG TECH ARENA 2026](/posts/esig-tech-arena-2026/)** | Team CTF : Chibrax2000 | 3rd Place | 2026 |
 | **[CSSCTF 2026](/posts/cssctf-2026/)** | Team CTF : Chibrax2000 | 82nd out of 799 teams | 2026 |
