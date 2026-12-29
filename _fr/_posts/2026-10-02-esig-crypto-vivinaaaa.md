@@ -87,7 +87,7 @@ C'est exactement le schéma vulnérable à la **Franklin-Reiter related message 
 
 ## Petits réflexes avant de coder
 
-Sur TOUT challenge RSA, avant de se prendre la tête, on va sur [FactorDB](http://factordb.com/) et on colle le `N`, des fois quelqu'un a déjà factorisé ce nombre avant nous (ça arrive plus souvent qu'on croit sur des CTF mal générés parfois le prof réutilise le même `N` entre plusieurs éditions). Ici ça n'a rien donné, normal, `p` et `q` sont générés random à chaque run du script.
+Sur TOUT challenge RSA, avant de se prendre la tête, on va sur [FactorDB](https://factordb.com/) et on colle le `N`, des fois quelqu'un a déjà factorisé ce nombre avant nous (ça arrive plus souvent qu'on croit sur des CTF mal générés parfois le prof réutilise le même `N` entre plusieurs éditions). Ici ça n'a rien donné, normal, `p` et `q` sont générés random à chaque run du script.
 
 Là où beaucoup penseraient à balancer ça sur CyberChef ou dCode... ça marche pas . CyberChef c'est de la bombe pour du XOR/Base64/hash mais y'a pas de brique "RSA related message attack" dedans, et dCode c'est nul dès que le `N` dépasse 20-30 chiffres (ici on est sur ~308 chiffres, largement au-delà de ce qu'un site web peut factoriser en direct). Faut coder ça soi-même.
 
@@ -170,7 +170,7 @@ f2 = [coef_x0, coef_x1, coef_x2, coef_x3]  # (a*x+b)^3 - c2
 
 Ensuite l'Euclide, avec l'inverse modulaire du coefficient dominant à chaque division :
 
-On va donc utiliser nano pour créer un fichier [solve.py](http://solve.py) dans lequel on va mettre ce script full claude 
+On va donc utiliser nano pour créer un fichier `solve.py` dans lequel on va mettre ce script full claude 
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849

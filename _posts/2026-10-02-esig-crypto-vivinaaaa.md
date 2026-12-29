@@ -87,7 +87,7 @@ This is exactly the scheme that is vulnerable to the **Franklin-Reiter related m
 
 ## A few reflexes before coding
 
-On ANY RSA challenge, before racking our brains, we go to [FactorDB](http://factordb.com/) and paste `N`, in case someone has already factored that number before us (it happens more often than you would think on poorly generated CTFs, sometimes the teacher reuses the same `N` across several editions). Here it gave nothing, which is normal, `p` and `q` are generated at random on each run of the script.
+On ANY RSA challenge, before racking our brains, we go to [FactorDB](https://factordb.com/) and paste `N`, in case someone has already factored that number before us (it happens more often than you would think on poorly generated CTFs, sometimes the teacher reuses the same `N` across several editions). Here it gave nothing, which is normal, `p` and `q` are generated at random on each run of the script.
 
 Where many would think of throwing this at CyberChef or dCode... it does not work. CyberChef is a bomb for XOR/Base64/hash but it has no "RSA related message attack" brick inside, and dCode is useless as soon as `N` goes beyond 20-30 digits (here we are at around 308 digits, far beyond what a website can factor live). You have to code it yourself.
 

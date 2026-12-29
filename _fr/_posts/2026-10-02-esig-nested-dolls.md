@@ -331,7 +331,7 @@ On reproduit en Python exactement la boucle LCG vue dans le désassemblage (lign
 - Seed initial = `TracerPid XOR 0xdeadc0de`. Comme on n'a pas de débogueur attaché, `TracerPid = 0`, donc seed = `0xdeadc0de`.
 - Pour chaque octet : `seed = seed * 0x41c64e6d + 0x3039` (mod 2³²), puis on XOR l'octet avec `(seed >> 16) & 0xFF`.
 
-Pour ce faire, on va exécuter 2 scripts python, **`[extract.py](http://extract.py)`** et **`[decrypt.py](http://decrypt.py)`** donné par claude:
+Pour ce faire, on va exécuter 2 scripts python, **`extract.py`** et **`decrypt.py`** donné par claude:
 
 ### Script 1 : extraction du blob chiffré (556 octets)
 
