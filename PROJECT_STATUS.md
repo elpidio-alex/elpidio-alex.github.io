@@ -100,6 +100,11 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   author credited on the "Solved By" line: 5KY11D01 (8), Dooom (4: pwn-bof, web-idor, web-jwt, web-sqli), Fendi (2: Transfers
   Desk, VaultDesk). The VaultDesk `client_secret` and refresh-token JWTs are redacted in the text. Decorative emojis, long
   dashes and the "Yonde" sign-offs from the source were cleaned out per the project rules.
+  The **event recap article** `2026-09-26-esig-tech-arena-2026.md` (EN + FR) is published too: category
+  `[Achievements, Academic, CTF Competitions]`, not hidden (it shows on the home feed, like the IPNET Cyber Battle recap).
+  Chibrax2000 (four players this time, with Reset as the fourth) finished 3rd in the final behind Smile 0_0 (ex n0_m3Rcy) and
+  Cyber_Rangers. Event images are in `assets/img/posts/esig-tech-arena-2026/event/`. The WhatsApp group export was used only
+  for facts; no private messages or phone numbers were quoted.
 
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
 `ipnet-cyberclub/<challenge>/`, `nctf/`, `hacktheweb/`, `hack-the-holidays-2026/<slug>/`). The Hack The
