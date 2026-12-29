@@ -2,7 +2,7 @@
 title: "ESIG TECH ARENA 2026: Third Place, and a Lot of Firsts"
 description: "A few weeks after winning IPNET CYBER BATTLE, Chibrax2000 came back to defend a reputation. We finished third, and did two things for the very first time under pressure."
 date: 2026-09-26 20:00:00 +0000
-categories: [Achievements, Academic, CTF Competitions]
+categories: [Achievements, CTF Competitions]
 tags: [esig-tech-arena, esig, chibrax2000, teamwork, togo, ctf]
 image:
   path: /assets/img/posts/esig-tech-arena-2026/event/finalists-board.webp
