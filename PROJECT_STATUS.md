@@ -179,6 +179,10 @@ The following are not done yet. The site currently shows sample or placeholder c
   dated from FiberSim's final version; figures in `assets/img/posts/python-sprint/`), and one single group on the Selected
   Projects page. Covers CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit and FiberSim (CSC 242, first year, supervisor
   M. SHABAN only, 18/20). Screenshots were taken on 2026-12-29 from the real applications with demonstration data.
+  ME2 BIO-SCHOOL is the fifth one (article `2026-11-30-me2-bio-school.md`, date confirmed by the user; figures in
+  `assets/img/posts/me2-bio-school/`), published with the client's agreement. The platform earns money and its repository is
+  private: the article stays deliberately general. Never add internal architecture, access checks, past flaws, payment-check
+  details, capacity, prices charged by the user, phone numbers or private messages.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).

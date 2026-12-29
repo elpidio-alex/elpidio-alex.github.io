@@ -67,6 +67,25 @@ A selection of projects I have built, told with their successes, their mistakes 
 
 ---
 
+### Web Applications
+
+#### **[ME² BIO-SCHOOL](/posts/me2-bio-school/)**
+> A platform for live biology lessons, built for my former teacher: a simple link, paid access, and a design made for weak connections.
+
+[![ME² BIO-SCHOOL overview](/assets/img/posts/me2-bio-school/architecture-en.svg){: .shadow .rounded-10 }](/posts/me2-bio-school/)
+
+* **Tech Stack:** `React` `TypeScript` `Supabase` `LiveKit` `PWA`
+* **Highlights:**
+  * Video lessons from the teacher's phone, with written questions and an audio-only mode.
+  * Payment by Mixx by Yas or Moov Money, access that closes by itself on the end date.
+  * Access checked by the server, one phone at a time per account.
+  * Online 13 days after the request.
+* **Context:** built for Moniteur Emerite Eli, a biology teacher in Togo
+* **Article:** [the story of the project and how it is built](/posts/me2-bio-school/)
+* **Website:** [me-bio-school.pages.dev](https://me-bio-school.pages.dev) (in French)
+
+---
+
 ### Python Sprint: Five Desktop Applications
 
 #### **[CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit and FiberSim](/posts/python-sprint/)**

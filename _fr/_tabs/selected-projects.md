@@ -67,6 +67,25 @@ Une sélection de projets que j'ai construits, racontés avec leurs réussites, 
 
 ---
 
+### Applications web
+
+#### **[ME² BIO-SCHOOL](/fr/posts/me2-bio-school/)**
+> Une plateforme de cours de SVT en direct, créée pour mon ancien professeur : un simple lien, un accès payant, et un fonctionnement pensé pour les petites connexions.
+
+[![Vue d'ensemble de ME² BIO-SCHOOL](/assets/img/posts/me2-bio-school/architecture-fr.svg){: .shadow .rounded-10 }](/fr/posts/me2-bio-school/)
+
+* **Technologies :** `React` `TypeScript` `Supabase` `LiveKit` `PWA`
+* **Points forts :**
+  * Cours en vidéo depuis le téléphone du professeur, avec questions écrites et mode audio seul.
+  * Paiement par Mixx by Yas ou Moov Money, accès qui se ferme seul à la date de fin.
+  * Accès contrôlé par le serveur, un seul téléphone à la fois par compte.
+  * En ligne 13 jours après la demande.
+* **Cadre :** projet réalisé pour le Moniteur Emerite Eli, professeur de SVT au Togo
+* **Article :** [l'histoire et la construction du projet](/fr/posts/me2-bio-school/)
+* **Site :** [me-bio-school.pages.dev](https://me-bio-school.pages.dev)
+
+---
+
 ### Sprint Python : cinq applications de bureau
 
 #### **[CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit et FiberSim](/fr/posts/python-sprint/)**
