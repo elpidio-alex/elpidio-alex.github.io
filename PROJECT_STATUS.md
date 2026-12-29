@@ -175,6 +175,10 @@ The following are not done yet. The site currently shows sample or placeholder c
   deployment manual: its screenshots hold passwords. The `v1-` images are masked, flattened copies. TogoAI is the third one
   (article `2026-09-29-togoai.md`, dated 29 September 2026 at the user's request; figures in `assets/img/posts/togoai/`).
   Its server and web repositories are private: keep keys, the backend address and more code out of the article.
+  The **Python sprint** is the fourth one: one article for five projects, at the user's request (`2026-08-01-python-sprint.md`,
+  dated from FiberSim's final version; figures in `assets/img/posts/python-sprint/`), and one single group on the Selected
+  Projects page. Covers CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit and FiberSim (CSC 242, first year, supervisor
+  M. SHABAN only, 18/20). Screenshots were taken on 2026-12-29 from the real applications with demonstration data.
 - **Community / Achievements** : real community entries still to come.
 - **Other CTFs** : more events and write-ups expected over time (each new event needs its own section in
   `writeups.md` and its French counterpart, filtered by an event tag).

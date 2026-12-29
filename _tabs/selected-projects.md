@@ -67,4 +67,31 @@ A selection of projects I have built, told with their successes, their mistakes 
 
 ---
 
+### Python Sprint: Five Desktop Applications
+
+#### **[CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit and FiberSim](/posts/python-sprint/)**
+> The professor asked for one project out of five. I built all five: four network security tools and a fibre / 5G network simulator.
+
+[![Common architecture of the five applications of the Python sprint](/assets/img/posts/python-sprint/architecture-en.svg){: .shadow .rounded-10 }](/posts/python-sprint/)
+
+* **Tech Stack:** `Python` `Tkinter` `Nmap` `Scapy` `MySQL` `SQLite` `Pandas` `ReportLab`
+
+| Project | What it does | Repository |
+|:---|:---|:---|
+| **CyberPyAudit** | Finds the machines on a network, their system and their vulnerabilities, then generates a PDF report | [GitHub](https://github.com/elpidio-alex/CyberPyAudit) |
+| **NetSentinel** | Captures live traffic, detects scans, brute force and data leaks, and blocks suspicious addresses | [GitHub](https://github.com/elpidio-alex/NetSentinel) |
+| **CyberForge** | Analyzes a Wireshark export with five detection rules and ranks alerts by severity | [GitHub](https://github.com/elpidio-alex/CyberForge) |
+| **CyberNetAudit** | Builds on CyberPyAudit with port selection, detailed progress and a JSON export | [GitHub](https://github.com/elpidio-alex/CyberNetAudit) |
+| **FiberSim** | Works out the equipment and the quote for a fibre / 5G network from the area and the population | [GitHub](https://github.com/elpidio-alex/FiberSim) |
+{: .wrap-table }
+
+* **Highlights:**
+  * A shared architecture: separate interface, engine and database, with slow work in its own thread.
+  * A full code audit in December 2026, with the bugs fixed and told in the article.
+  * 51 automated tests across the five projects.
+* **Context:** CSC 242 course (Python II), first year, IPNet Institute of Technology. Graded 18/20.
+* **Article:** [the story of the sprint and the five projects](/posts/python-sprint/)
+
+---
+
 More projects will be added here as their articles are published.

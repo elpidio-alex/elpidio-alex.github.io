@@ -67,4 +67,31 @@ Une sélection de projets que j'ai construits, racontés avec leurs réussites, 
 
 ---
 
+### Sprint Python : cinq applications de bureau
+
+#### **[CyberPyAudit, NetSentinel, CyberForge, CyberNetAudit et FiberSim](/fr/posts/python-sprint/)**
+> Le professeur demandait un projet parmi cinq. J'ai construit les cinq : quatre outils de sécurité réseau et un simulateur de réseau fibre / 5G.
+
+[![Architecture commune des cinq applications du sprint Python](/assets/img/posts/python-sprint/architecture-fr.svg){: .shadow .rounded-10 }](/fr/posts/python-sprint/)
+
+* **Technologies :** `Python` `Tkinter` `Nmap` `Scapy` `MySQL` `SQLite` `Pandas` `ReportLab`
+
+| Projet | Ce qu'il fait | Dépôt |
+|:---|:---|:---|
+| **CyberPyAudit** | Trouve les machines d'un réseau, leur système et leurs vulnérabilités, puis génère un rapport PDF | [GitHub](https://github.com/elpidio-alex/CyberPyAudit) |
+| **NetSentinel** | Capture le trafic en direct, détecte scans, force brute et fuites de données, et bloque les adresses suspectes | [GitHub](https://github.com/elpidio-alex/NetSentinel) |
+| **CyberForge** | Analyse un export Wireshark avec cinq règles de détection et classe les alertes par gravité | [GitHub](https://github.com/elpidio-alex/CyberForge) |
+| **CyberNetAudit** | Reprend CyberPyAudit avec le choix des ports, un suivi détaillé et un export JSON | [GitHub](https://github.com/elpidio-alex/CyberNetAudit) |
+| **FiberSim** | Calcule le matériel et le devis d'un réseau fibre / 5G à partir de la surface et de la population | [GitHub](https://github.com/elpidio-alex/FiberSim) |
+{: .wrap-table }
+
+* **Points forts :**
+  * Une architecture commune : interface, moteur et base de données séparés, travail long dans un thread à part.
+  * Un audit complet du code en décembre 2026, bugs corrigés et racontés dans l'article.
+  * 51 tests automatisés sur les cinq projets.
+* **Cadre :** cours CSC 242 (Python II), première année, IPNet Institute of Technology. Noté 18/20.
+* **Article :** [l'histoire du sprint et des cinq projets](/fr/posts/python-sprint/)
+
+---
+
 D'autres projets seront ajoutés ici au fil des articles.
