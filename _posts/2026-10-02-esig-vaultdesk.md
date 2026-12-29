@@ -1,74 +1,74 @@
 ---
-title: "ESIG Tech Arena CTF 2026 : VaultDesk"
-date: 2026-09-17 12:00:00 +0000
+title: "ESIG Tech Arena CTF 2026: VaultDesk"
+date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true
 tags: [ctf, esig-tech-arena, web]
 ---
 
-## Résumé du challenge
+## Challenge Summary
 
-| Attribut | Détails |
+| Attribute | Details |
 |:---|:---|
-| **Événement** | ESIG Tech Arena CTF 2026 |
-| **Catégorie** | Web |
-| **Équipe** | Chibrax2000 |
-| **Cible** | `https://vaultdesk.ctf.esig.tg/` |
+| **Event** | ESIG Tech Arena CTF 2026 |
+| **Category** | Web |
+| **Team** | Chibrax2000 |
+| **Target** | `https://vaultdesk.ctf.esig.tg/` |
 | **Flag** | `EthACTF{kid_bound_hmac_meets_uid_trust_split}` |
-| **Résolu par** | **Fendi** |
+| **Solved By** | **Fendi** |
 
 ---
 
-## 1. Contexte et Objectif
+## 1. Context and objective
 
-VaultDesk repose sur une architecture en microservices séparant trois composants majeurs :
+VaultDesk is built on a microservice architecture separating three major components:
 
 - Auth Service
 - API Gateway
 - Reporting Engine
 
-L'objectif est d'accéder au briefing exécutif sur l'endpoint restreint `/api/reporting/briefings/internal` à partir d'un compte utilisateur standard (`role: user`).
+The objective is to reach the executive briefing on the restricted endpoint `/api/reporting/briefings/internal` starting from a standard user account (`role: user`).
 
-## 2. Analyse de la vulnérabilité (root cause)
+## 2. Vulnerability analysis (root cause)
 
-La faille vient d'une rupture de confiance inter-services (JWT Trust Confusion) :
+The flaw comes from a broken trust between services (JWT Trust Confusion):
 
-- L'API Gateway et l'Auth Service utilisent la claim `sub` pour identifier l'utilisateur authentifié.
-- Le Reporting Engine s'appuie sur la claim `uid` pour résoudre l'identité et accorder les autorisations (`role: manager`, `clearance: l2`), sans vérifier si `uid` correspond réellement au sujet authentifié dans `sub`.
+- The API Gateway and the Auth Service use the `sub` claim to identify the authenticated user.
+- The Reporting Engine relies on the `uid` claim to resolve the identity and grant authorizations (`role: manager`, `clearance: l2`), without checking whether `uid` actually matches the authenticated subject in `sub`.
 
-En exploitant le mécanisme de Token Exchange avec une signature HMAC (`HS256`) liée à la clé du client API (`kid`), un utilisateur peut forger des tokens pour usurper un compte de service privilégié.
+By exploiting the Token Exchange mechanism with an HMAC signature (`HS256`) tied to the API client key (`kid`), a user can forge tokens to impersonate a privileged service account.
 
-## 3. Déroulement étape par étape
+## 3. Step-by-step walkthrough
 
-### Étape 1 - Authentification et inspection du JWT
+### Step 1 - Authentication and JWT inspection
 
-1. Création d'un compte sur la plateforme [https://vaultdesk.ctf.esig.tg/](https://vaultdesk.ctf.esig.tg/) puis connexion.
-2. Récupération du token `accessToken` dans DevTools > Application > Local Storage.
+1. Create an account on the platform [https://vaultdesk.ctf.esig.tg/](https://vaultdesk.ctf.esig.tg/) then log in.
+2. Retrieve the `accessToken` in DevTools > Application > Local Storage.
 
-Analyse du payload du token utilisateur initial :
+Analysis of the initial user token payload:
 
-- `sub`: Identifiant de l'utilisateur
+- `sub`: user identifier
 - `role`: user
 - `scope`: reports.basic
 - `aud`: vaultdesk-api
-- Algorithme : RS256
+- Algorithm: RS256
 
-![Capture d'écran 2026-09-17 133839.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/7e918dbf-541e-4399-b7b4-2f864352c2b0.png)
+![The decoded user token](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/7e918dbf-541e-4399-b7b4-2f864352c2b0.png)
 {: .shadow .rounded-10 }
 
-![Capture d'écran 2026-09-17 134047.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_134047.png)
+![The token in local storage](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_134047.png)
 {: .shadow .rounded-10 }
 
-*Capture 1 : Token utilisateur de base extrait du Local Storage (RS256, role: user, aud: vaultdesk-api).*
+*Screenshot 1: base user token extracted from Local Storage (RS256, role: user, aud: vaultdesk-api).*
 
-### Étape 2 - Identification de l'endpoint cible
+### Step 2 - Identifying the target endpoint
 
-La page Reports indique le chemin d'accès au briefing restreint :
+The Reports page gives the access path to the restricted briefing:
 
-- Endpoint : `GET /api/reporting/briefings/internal`
-- Requis : `scope = reports.internal`, `audience = vaultdesk-reporting`
+- Endpoint: `GET /api/reporting/briefings/internal`
+- Required: `scope = reports.internal`, `audience = vaultdesk-reporting`
 
-Le token utilisateur de base est rejeté par le service en raison d'une audience et d'un scope insuffisants.
+The base user token is rejected by the service because of an insufficient audience and scope.
 
 JSON
 
@@ -81,48 +81,48 @@ HTTP/1.1 403 Forbidden
 }
 ```
 
-![Capture d'écran 2026-09-17 134304.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_134304.png)
+![The Reporting Engine rejecting the base token](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_134304.png)
 {: .shadow .rounded-10 }
 
-*la capture 2 montre le rejet de la requête par le Reporting Engine, dû aux claims aud et scope non valides.*
+*Screenshot 2 shows the request being rejected by the Reporting Engine because of invalid aud and scope claims.*
 
-### Étape 3 - Étude de la documentation Developer
+### Step 3 - Studying the developer documentation
 
-La page Developer (Handbook) détaille le fonctionnement de l'API d'authentification :
+The Developer page (Handbook) details how the authentication API works:
 
 - `POST /api/auth/refresh`
 - `POST /api/auth/token`
-- Grant type : `urn:ietf:params:oauth:grant-type:token-exchange`
-- Claims requises pour le reporting : `uid`, `clearance: l2`, `aud: vaultdesk-reporting`
+- Grant type: `urn:ietf:params:oauth:grant-type:token-exchange`
+- Claims required for reporting: `uid`, `clearance: l2`, `aud: vaultdesk-reporting`
 
-![Capture d'écran 2026-09-17 134458.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_134458.png)
+![The developer handbook, part 1](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_134458.png)
 {: .shadow .rounded-10 }
 
-![image.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_32.png)
+![The developer handbook, part 2](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_32.png)
 {: .shadow .rounded-10 }
 
-*Capture 3 : documente la page Developer, explicitant les endpoints de rafraîchissement et les claims de clearance.*
+*Screenshot 3 documents the Developer page, spelling out the refresh endpoints and the clearance claims.*
 
-### Étape 4 - Enregistrement d'un client machine
+### Step 4 - Registering a machine client
 
-Dans l'onglet Developer, création d'un client API :
+In the Developer tab, create an API client:
 
-1. Generer le client et conserver le `client_id` et le `client_secret`.
-2. Le `client_secret` n'est affiché qu'une seule fois.
-3. Le `client_id` servira de référence `kid` dans l'en-tête JWT (`kid: CLIENT_ID`).
+1. Generate the client and keep the `client_id` and the `client_secret`.
+2. The `client_secret` is shown only once.
+3. The `client_id` will serve as the `kid` reference in the JWT header (`kid: CLIENT_ID`).
 
-![image.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_33.png)
+![The registered machine client](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_33.png)
 {: .shadow .rounded-10 }
 
-*Capture 4 : confirme la création du client machine avec son client_id et son secret.*
+*Screenshot 4 confirms the creation of the machine client with its client_id and secret.*
 
-### Étape 5 - Fabrication du Refresh Token (HS256)
+### Step 5 - Forging the refresh token (HS256)
 
-Pour garantir la précision de la signature HMAC-SHA256 et automatiser la génération des timestamps (`iat` et `exp`), nous utilisons un script Python dédié au lieu d'une interface graphique Web.
+To guarantee the accuracy of the HMAC-SHA256 signature and to automate the generation of the timestamps (`iat` and `exp`), we use a dedicated Python script instead of a web GUI.
 
-Le script prend le `client_id` (servant de `kid` dans l'en-tête), le `client_secret` comme clé de signature, et définit les scopes nécessaires (`token.exchange`, `reports.internal`, `directory.read`).
+The script takes the `client_id` (serving as `kid` in the header), the `client_secret` as the signing key, and sets the required scopes (`token.exchange`, `reports.internal`, `directory.read`).
 
-Crée un fichier `forge.py` :
+Create a `forge.py` file:
 
 Python
 
@@ -154,7 +154,7 @@ print("Refresh Token Forge :")
 print(token)
 ```
 
-Exécute le script dans ton terminal :
+Run the script in your terminal:
 
 Bash
 
@@ -162,16 +162,16 @@ Bash
 python3 forge.py
 ```
 
-![Capture d'écran 2026-09-17 135912.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_135912.png)
+![Local generation of the HS256 refresh token](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_135912.png)
 {: .shadow .rounded-10 }
 
-*Capture 5 montre la génération locale du Refresh Token signé en HS256 avec la clé secrète du client.*
+*Screenshot 5 shows the local generation of the Refresh Token signed in HS256 with the client secret key.*
 
-Et aussi si vous voulez utiliser 
+And if you would rather use a GUI:
 
-1. Va sur [jwt.io](https://jwt.io/).
-2. Change l'algorithme en **HS256**.
-3. Dans **HEADER**, colle :
+1. Go to [jwt.io](https://jwt.io/).
+2. Change the algorithm to **HS256**.
+3. In **HEADER**, paste:
 
 JSON
 
@@ -183,7 +183,7 @@ JSON
 }
 ```
 
-1. Dans **PAYLOAD**, colle :
+1. In **PAYLOAD**, paste:
 
 JSON
 
@@ -199,14 +199,14 @@ JSON
 }
 ```
 
-![image.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_34.png)
+![Editing the token in jwt.io](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_34.png)
 {: .shadow .rounded-10 }
 
-Dans **VERIFY SIGNATURE**, coche *secret base64 encoded* (si besoin) et colle ton secret
+In **VERIFY SIGNATURE**, tick *secret base64 encoded* (if needed) and paste your secret.
 
-### Étape 6 - Exécution du Refresh et Token Exchange
+### Step 6 - Running the refresh and token exchange
 
-1. Envoi du Refresh Token forgé à l'endpoint de rafraîchissement via une requête POST :
+1. Send the forged Refresh Token to the refresh endpoint through a POST request:
 
 Bash
 
@@ -216,7 +216,7 @@ curl -X POST https://vaultdesk.ctf.esig.tg/api/auth/refresh \
   -d '{"refresh_token": "<FORGED_REFRESH_TOKEN>"}'
 ```
 
-1. Échange du token obtenu contre un token cible :
+1. Exchange the obtained token for a target token:
 
 Bash
 
@@ -229,14 +229,14 @@ curl -X POST https://vaultdesk.ctf.esig.tg/api/auth/token \
   -d "audience=vaultdesk-reporting"
 ```
 
-Pour exploiter la vulnérabilité de confusion de confiance JWT (`JWT Trust Confusion`) sur l'application VaultDesk, j'ai automatisé la génération du refresh token forgé en injectant le `client_id` dans l'en-tête `kid` et en l'associant au `sub` technique réel de notre utilisateur (`e7375513-309e-496c-89a4-a77d9d314188`).
+To exploit the JWT Trust Confusion vulnerability on the VaultDesk application, I automated the generation of the forged refresh token by injecting the `client_id` into the `kid` header and tying it to the real technical `sub` of our user (`e7375513-309e-496c-89a4-a77d9d314188`).
 
-Le script Python ci-dessous réalise les deux actions critiques :
+The Python script below carries out the two critical actions:
 
-1. Il forge et envoie le Refresh Token à l'endpoint `/api/auth/refresh` pour obtenir un `access_token` valide.
-2. Il réutilise cet `access_token` pour effectuer un échange de jeton (`Token Exchange`) vers l'audience de reporting (`vaultdesk-reporting`).
+1. It forges and sends the Refresh Token to the `/api/auth/refresh` endpoint to obtain a valid `access_token`.
+2. It reuses that `access_token` to perform a Token Exchange toward the reporting audience (`vaultdesk-reporting`).
 
-#### Script d'automatisation complet (`forge.py`) :
+#### Full automation script (`forge.py`):
 
 Python
 
@@ -297,16 +297,16 @@ if r1.status_code == 200:
     print("Body:", r2.text)
 ```
 
-#### Résultat de l'exécution (`Capture 6`)
+#### Execution result (`Screenshot 6`)
 
-![image.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_35.png)
+![The token exchange response](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_35.png)
 {: .shadow .rounded-10 }
 
-*la réponse JSON confirmant la génération de l'access_token lors de la phase de token exchange.*
+*The JSON response confirming the generation of the access_token during the token exchange phase.*
 
-### Étape 7 - Interrogation de l'annuaire
+### Step 7 - Querying the directory
 
-L'utilisation de l'endpoint `/api/directory` avec le scope `directory.read` permet d'identifier un compte privilégié :
+Using the `/api/directory` endpoint with the `directory.read` scope lets us identify a privileged account:
 
 Bash
 
@@ -355,20 +355,19 @@ echo -e "\n--- RÉSULTAT DES RAPPORTS INTERNES (FLAG) ---"
 echo "$REPORTS_RESPONSE" | jq .
 ```
 
-- Rends le script exécutable :Bash
-    
+- Make the script executable:
+
     ```bash
     chmod +x exploit.sh
     ```
-    
-- Lance-le :Bash
-    
+
+- Run it:
+
     ```powershell
     ./exploit.sh
     ```
-    
 
-Réponse obtenue :
+Response obtained:
 
 JSON
 
@@ -396,29 +395,29 @@ JSON
 }
 ```
 
-![Capture d'écran 2026-09-17 150924.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_150924.png)
+![The directory enumeration, part 1](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_150924.png)
 {: .shadow .rounded-10 }
 
-![image.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_36.png)
+![The directory enumeration, part 2](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/image_36.png)
 {: .shadow .rounded-10 }
 
-*Énumération de l'annuaire révélant l'identifiant et le rôle manager de svc-reporter.*
+*Directory enumeration revealing the identifier and the manager role of svc-reporter.*
 
-### Étape 8 - Exploitation de la confusion UID / SUB
+### Step 8 - Exploiting the UID / SUB confusion
 
-Un nouveau Refresh Token est forgé en combinant :
+A new Refresh Token is forged by combining:
 
-- `sub`: Identifiant de notre utilisateur (valide pour l'API Gateway)
-- `uid`: `7c9e6679-7425-40de-944b-e07fc1f90ae7` (compte `svc-reporter` lu par le Reporting Engine)
+- `sub`: our user's identifier (valid for the API Gateway)
+- `uid`: `7c9e6679-7425-40de-944b-e07fc1f90ae7` (the `svc-reporter` account read by the Reporting Engine)
 - `clearance`: `l2`
 
-on crée un fichier python 
+We create a Python file:
 
 ```powershell
 nano exploit_final.py
 ```
 
-Ensuite le code python  avec le compte `svc-reporter`, rafraîchissement, et récupération du rapport/flag :
+Then the Python code with the `svc-reporter` account, refresh, and retrieval of the report/flag:
 
 Python
 
@@ -505,7 +504,7 @@ print(r_final.text)
 
 ```
 
-Enregistre ce code dans un fichier `exploit_final.py` et lance-le dans ton terminal :
+Save this code in an `exploit_final.py` file and run it in your terminal:
 
 Bash
 
@@ -513,29 +512,29 @@ Bash
 python3 exploit_final.py
 ```
 
-![Capture d'écran 2026-09-17 155156.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_155156.png)
+![The final exploit output, part 1](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/Capture_dcran_2026-09-17_155156.png)
 {: .shadow .rounded-10 }
 
-![Capture d'écran 2026-09-17 155156.png](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/bd90ab87-b2e3-4a1d-95bc-6865056149f2.png)
+![The final exploit output, part 2](/assets/img/posts/esig-tech-arena-2026/esig-vaultdesk/bd90ab87-b2e3-4a1d-95bc-6865056149f2.png)
 {: .shadow .rounded-10 }
 
-#### *Récupération réussie du briefing exécutif et affichage du flag final.*
+#### *Successful retrieval of the executive briefing and display of the final flag.*
 
 `EthACTF{kid_bound_hmac_meets_uid_trust_split}`
 
-## 4. Recommandations de remédiation
+## 4. Remediation recommendations
 
-1. **Identité unique :** utiliser exclusivement le claim standard `sub` dans l'ensemble des microservices pour résoudre l'identité de l'utilisateur.
-2. **Vérification de concordance :** si un claim spécifique comme `uid` est requis, s'assurer qu'il correspond exactement à la valeur de `sub`.
-3. **Immuabilité des rôles :** interdire au client d'injecter des privilèges ou des clearances dans les requêtes de rafraîchissement et d'échange de jetons.
-4. **Validation stricte inter-services :** appliquer une vérification des paramètres `iss`, `aud`, `typ`, `exp`, `scope`, `kid` et de la signature sur chaque composant de l'architecture.
+1. **Single identity:** use the standard `sub` claim exclusively across all microservices to resolve the user's identity.
+2. **Consistency check:** if a specific claim like `uid` is required, make sure it matches the value of `sub` exactly.
+3. **Role immutability:** forbid the client from injecting privileges or clearances into refresh and token-exchange requests.
+4. **Strict cross-service validation:** enforce a check of the `iss`, `aud`, `typ`, `exp`, `scope`, `kid` parameters and of the signature on every component of the architecture.
 
-# Congratulation !
+## Conclusion
 
-**Challenge résolu avec succès par JSIAS▓**
+**Challenge successfully solved by Fendi.**
 
-**Merci de m'avoir lu ! (Спасибо за чтение !)**
+Thanks for reading!
 
 ---
 
-*Challenge résolu par **Fendi***
+*Challenge solved by **Fendi***

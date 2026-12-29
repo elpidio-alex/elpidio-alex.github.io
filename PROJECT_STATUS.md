@@ -94,7 +94,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   placeholders the user can adjust. NCTF is a real national competition; no Achievements table entry was added
   (the user has not asked for one).
 
-- **ESIG Tech Arena CTF 2026** : **14 write-ups published 2026-12-29** (dated 2026-09-17), bilingual, tag `esig-tech-arena`,
+- **ESIG Tech Arena CTF 2026** : **14 write-ups published 2026-12-29** (dated 2026-10-02), bilingual, tag `esig-tech-arena`,
   category `[Writeups, ESIG Tech Arena CTF 2026]`, `hidden: true`, with 81 screenshots in
   `assets/img/posts/esig-tech-arena-2026/<slug>/`. By the user's choice the section covers the whole team Chibrax2000, each
   author credited on the "Solved By" line: 5KY11D01 (8), Dooom (4: pwn-bof, web-idor, web-jwt, web-sqli), Fendi (2: Transfers

@@ -1,56 +1,56 @@
 ---
-title: "ESIG Tech Arena CTF 2026: Crypto vivinaaaa (Franklin-Reiter)"
-date: 2026-09-17 12:00:00 +0000
+title: "ESIG Tech Arena CTF 2026 : Crypto vivinaaaa (Franklin-Reiter)"
+date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true
 tags: [ctf, esig-tech-arena, crypto]
 ---
 
-## Challenge Summary
+## Résumé du challenge
 
-| Attribute | Details |
+| Attribut | Détails |
 |:---|:---|
-| **Event** | ESIG Tech Arena CTF 2026 |
-| **Category** | Cryptography |
-| **Team** | Chibrax2000 |
+| **Événement** | ESIG Tech Arena CTF 2026 |
+| **Catégorie** | Cryptographie |
+| **Équipe** | Chibrax2000 |
 | **Flag** | `EthACTF{fr4nkl1n_r31t3r_turns_l1n34r_p4dd1ng_1nt0_a_free_lunch}` |
-| **Solved By** | **5KY11D01** |
+| **Résolu par** | **5KY11D01** |
 
 ---
 
-This challenge gives us a `chall.py` file (the script that generated the challenge) and an `output.txt` (the values we have to exploit). We start by reading both with `cat`:
+Ce challenge nous donne un fichier `chall.py` (le script qui a généré le chall) et un `output.txt` (les valeurs qu'on doit exploiter). On commence par lire les deux avec `cat` :
 
 ```bash
 cat chall.py
 cat output.txt
 ```
 
-Here is the output:
+Voilà la sortie ,:
 
-![The chall.py source](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_55.png)
+![image.png](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_55.png)
 {: .shadow .rounded-10 }
 
-![The output.txt values](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_56.png)
+![image.png](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_56.png)
 {: .shadow .rounded-10 }
 
-Before diving into the code, a quick reminder of what RSA is, otherwise the rest will look like magic.
+Avant de foncer dans le code, petit rappel sur c'est quoi RSA, parce que sinon la suite va paraître magique.
 
-### What RSA is, roughly
+### C'est quoi RSA, en gros
 
-RSA is an asymmetric encryption system: you have a **public** key (`N`, `e`) that everyone can see, and a **private** key (`d`) that only the recipient knows. `N` is the product of two large secret primes `p` and `q` (`N = p * q`).
+RSA c'est un système de chiffrement asymétrique : t'as une clé **publique** (`N`, `e`) que tout le monde peut voir, et une clé **privée** (`d`) que seul le destinataire connaît. `N` c'est le produit de deux grands nombres premiers secrets `p` et `q` (`N = p * q`).
 
-- **Encrypting** a message `m`: `c = m^e mod N` (anyone can do it, `e` and `N` are public).
-- **Decrypting**: `m = c^d mod N`, but to compute `d` you need to know `p` and `q`; so in theory, if you only know `N` (without factoring it), you are supposed to be stuck.
+- **Chiffrer** un message `m` : `c = m^e mod N` (tout le monde peut le faire, `e` et `N` sont publics).
+- **Déchiffrer** : `m = c^d mod N`, mais pour calculer `d` il faut connaître `p` et `q` ; donc en théorie, si tu ne connais que `N` (sans le factoriser), t'es censé être bloqué.
 
-Here `e = 3`. That is a **very small** public exponent, a classic red flag in crypto CTFs; when you see `e=3` (or `e=5`), your radar should light up, there is usually a trap on it.
+Ici `e = 3`. C'est un exposant public **très petit**, ce qui est un classique red flag en CTF crypto ; quand tu vois `e=3` (ou `e=5`), ton radar doit s'allumer, ya généralement un piège dessus.
 
-### What `mod N` means
+### C'est quoi `mod N`
 
-`mod N` just means "the remainder of the division by N". A trivial example: `17 mod 5 = 2` (because `17 = 3*5 + 2`). In crypto we almost always work "modulo something" so the numbers stay bounded (otherwise `m^e` with `m` and `e` large would literally blow up in size toward infinity).
+`mod N` ça veut juste dire "le reste de la division par N". Exemple bête : `17 mod 5 = 2` (parce que `17 = 3*5 + 2`). En crypto, on travaille presque tout le temps "modulo quelque chose" pour que les nombres restent bornés (sinon `m^e` avec `m` et `e` grands, ça exploserait en taille littéralement à l'infini).
 
-## The `chall.py` file
+## Le fichier `chall.py`
 
-The `chall.py` script is downright kind to us, it drops the name of the flaw right in the docstring:
+Le script `chall.py` est carrément gentil avec nous, il balance direct le nom de la faille dans le docstring  :
 
 ```python
 """
@@ -64,7 +64,7 @@ Ceci est un challenge pédagogique. Ne réutilisez jamais un tel schéma.
 """
 ```
 
-And behind it, the logic:
+Et derrière, la logique :
 
 ```python
 p = gen_prime(512)
@@ -81,61 +81,61 @@ c1 = pow(m1, 3, N)
 c2 = pow(m2, 3, N)
 ```
 
-Translation: the flag (`m1`, converted into a big number via `bytes_to_long`) is encrypted normally into `c1`. Then a SECOND message `m2` is built, which is a linear variant of `m1` (`m2 = 2*m1 + b`), and it is ALSO encrypted with the same public key, giving `c2`. And the parameters `a` and `b` are given in clear in `output.txt`.
+Traduction : le flag (`m1`, converti en grand nombre via `bytes_to_long`) est chiffré normalement en `c1`. Puis on fabrique un DEUXIÈME message `m2`, qui est une variante linéaire de `m1` (`m2 = 2*m1 + b`), et on le chiffre AUSSI avec la même clé publique, ce qui donne `c2`. Et les paramètres `a` et `b` sont donnés en clair dans `output.txt`.
 
-This is exactly the scheme that is vulnerable to the **Franklin-Reiter related message attack (I did not know it, a big thank you to Claude)**.
+C'est exactement le schéma vulnérable à la **Franklin-Reiter related message attack(je ne le connaissais pas, un grand merci à claude)**
 
-## A few reflexes before coding
+## Petits réflexes avant de coder
 
-On ANY RSA challenge, before racking our brains, we go to [FactorDB](http://factordb.com/) and paste `N`, in case someone has already factored that number before us (it happens more often than you would think on poorly generated CTFs, sometimes the teacher reuses the same `N` across several editions). Here it gave nothing, which is normal, `p` and `q` are generated at random on each run of the script.
+Sur TOUT challenge RSA, avant de se prendre la tête, on va sur [FactorDB](http://factordb.com/) et on colle le `N`, des fois quelqu'un a déjà factorisé ce nombre avant nous (ça arrive plus souvent qu'on croit sur des CTF mal générés parfois le prof réutilise le même `N` entre plusieurs éditions). Ici ça n'a rien donné, normal, `p` et `q` sont générés random à chaque run du script.
 
-Where many would think of throwing this at CyberChef or dCode... it does not work. CyberChef is a bomb for XOR/Base64/hash but it has no "RSA related message attack" brick inside, and dCode is useless as soon as `N` goes beyond 20-30 digits (here we are at around 308 digits, far beyond what a website can factor live). You have to code it yourself.
+Là où beaucoup penseraient à balancer ça sur CyberChef ou dCode... ça marche pas . CyberChef c'est de la bombe pour du XOR/Base64/hash mais y'a pas de brique "RSA related message attack" dedans, et dCode c'est nul dès que le `N` dépasse 20-30 chiffres (ici on est sur ~308 chiffres, largement au-delà de ce qu'un site web peut factoriser en direct). Faut coder ça soi-même.
 
-## The theory: Franklin-Reiter
+## La théorie : Franklin-Reiter
 
-### What a polynomial is, again
+### Un polynôme, c'est quoi déjà
 
-A polynomial is an expression like `a*x^2 + b*x + c`. Here we will manipulate polynomials **in `x`**, where `x` represents the unknown we are looking for (the flag `m1`). We just represent them as lists of coefficients: `[c, b, a]` for `a*x^2 + b*x + c` (the degree-0 coefficient first).
+Un polynôme c'est une expression du genre `a·x² + b·x + c`. Ici on va manipuler des polynômes **en `x`**, où `x` représente l'inconnue qu'on cherche (le flag `m1`). On les représente juste comme des listes de coefficients : `[c, b, a]` pour `a·x² + b·x + c` (coefficient du degré 0 en premier).
 
-### Why it works
+### Pourquoi ça marche
 
-We have two polynomials that BOTH have `m1` (the flag) as a root (that is, if you replace `x` with `m1` in them, they drop to zero):
+On a deux polynômes qui ont TOUS LES DEUX `m1` (le flag) comme racine (c'est-à-dire que si on remplace `x` par `m1` dedans, ça tombe à zéro) :
 
 ```
 f1(x) = x³ - c1
 f2(x) = (a·x + b)³ - c2
 ```
 
-Why is `m1` a root of `f1`? Because `f1(m1) = m1^3 - c1`, and we know that `c1 = m1^3 mod N` by construction, so `f1(m1) = 0 mod N`.
+Pourquoi `m1` est racine de `f1` ? Parce que `f1(m1) = m1³ - c1`, et on sait que `c1 = m1³ mod N` par construction donc `f1(m1) = 0 mod N`.
 
-Why is `m1` a root of `f2`? Same logic: `f2(m1) = (a*m1+b)^3 - c2 = m2^3 - c2 = 0 mod N`, since `m2 = a*m1+b` and `c2 = m2^3 mod N`.
+Pourquoi `m1` est racine de `f2` ? Même logique : `f2(m1) = (a·m1+b)³ - c2 = m2³ - c2 = 0 mod N`, puisque `m2 = a·m1+b` et `c2 = m2³ mod N`.
 
-So `m1` is a **common** root of the two polynomials.
+Donc `m1` est une racine **commune** aux deux polynômes.
 
-### What the GCD is
+### Le PGCD, c'est quoi
 
-The GCD (Greatest Common Divisor) of two polynomials is the same principle as the GCD of two numbers you have known since school (like GCD(12, 18) = 6), except that instead of dividing whole numbers, we divide polynomials by each other.
+Le PGCD (Plus Grand Commun Diviseur) de deux polynômes, c'est le même principe que le PGCD de deux nombres que tu connais depuis le collège (genre PGCD(12, 18) = 6), sauf qu'au lieu de diviser des nombres entiers, on divise des polynômes entre eux.
 
-**Key property**: the GCD of two polynomials contains ALL of their common roots. If `f1` and `f2` have only **one** common root (here `m1`), then their GCD is necessarily of the form `(x - m1)`, a very simple degree-1 polynomial.
+**Propriété clé** : le PGCD de deux polynômes contient TOUTES leurs racines communes. Si `f1` et `f2` n'ont qu'**une seule** racine commune (ici `m1`), alors leur PGCD est forcément de la forme `(x - m1)` un polynôme tout simple de degré 1.
 
-This is the theorem that Franklin and Reiter proved in 1996: **we do not even need to factor `N`**, we just compute this GCD, and the root (the flag) falls out on its own.
+C'est le théorème que Franklin & Reiter ont démontré en 1996 : **on n'a même pas besoin de factoriser `N`**, juste de calculer ce PGCD, et la racine (le flag) tombe toute seule.
 
-### How a polynomial GCD is computed
+### Comment on calcule un PGCD de polynômes
 
-Exactly like the Euclidean algorithm you know for whole numbers:
+Exactement comme l'algorithme d'Euclide que tu connais pour les nombres entiers :
 
-- GCD(a, b): you divide `a` by `b`, keep the remainder `r`, then start again with GCD(b, r), until you hit a zero remainder. The last non-zero remainder is the GCD.
+- PGCD(a, b) : tu divises `a` par `b`, tu gardes le reste `r`, puis tu recommences avec PGCD(b, r), jusqu'à tomber sur un reste nul. Le dernier reste non-nul, c'est le PGCD.
 
-For polynomials it is the same: we do a **polynomial Euclidean division** (the famous "long division" we learned in maths), take the remainder, and start again.
+Pour les polynômes, c'est pareil : on fait une **division euclidienne polynomiale** (le fameux "poser la division" qu'on apprenait en maths), on prend le reste, et on recommence.
 
-The only difference here: since we work **modulo N**, each division needs a **modular inverse** instead of a classic division. A modular inverse of `x` (written `x^-1 mod N`) is the number such that `x * x^-1 = 1 (mod N)`, the equivalent of "dividing by x", but in modular arithmetic where normal division does not exist. In Python it is computed simply with `pow(x, -1, N)`.
+La seule différence ici : comme on travaille **modulo N**, chaque division a besoin d'un **inverse modulaire** au lieu d'une division classique. Un inverse modulaire de `x` (noté `x⁻¹ mod N`), c'est le nombre tel que `x * x⁻¹ ≡ 1 (mod N)` c'est l'équivalent de "diviser par x", mais dans l'arithmétique modulaire où la division normale n'existe pas. En Python ça se calcule simplement avec `pow(x, -1, N)`.
 
-## Alright... I know that so far we have been 90% about maths, but ahh, it has to be done to understand the challenge...
-And besides, it is crypto, so it is maths. Anyway, I like maths, so off we go.
+## Bon, ... je sais que jusqu'ici on parle à 90% de Maths mais Ahhhhh, il le faut bien pour comprendre le challenge, ...
+Et puis quoi encore, c'est de la crypto; donc des Maths, De toute façon, moi j'aime les maths; donc, on y va 
 
-## Implementation
+## Implémentation
 
-I asked Claude to code the polynomial GCD by hand, because sympy crashes right away as soon as the modulus `N` is not prime (it absolutely wants a finite field `GF(N)` and complains that `N` is not prime, which is logical, it is a product `p*q`, so not prime by definition).
+J'ai demandé à Claude de coder le PGCD polynomial à la main, parce que sympy plante direct dès que le module `N` n'est pas premier (il veut absolument un corps fini `GF(N)` et gueule que `N` n'est pas premier logique, c'est un produit `p*q`, donc pas premier par définition).
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849
@@ -146,19 +146,19 @@ c1 = 548425151177360752158878410957575102612385086077805990253647154642990704438
 c2 = 8560692999789879742098434615245884827858997329086124440326921169463652572064924636092425902296384867141902672965098518148859989189384736380074552748415704966405039618815552774206739609645246444277366599397176442873762925065342302363184789649183299217051611428288261355758363641305245510581189655143256255898
 ```
 
-We build the two polynomials. `f1` is direct:
+On construit les deux polynômes. `f1` c'est direct :
 
 ```python
 f1 = [(-c1) % N, 0, 0, 1]  # représente x^3 - c1
 ```
 
-For `f2 = (a*x+b)^3 - c2`, we first have to expand the cube algebraically (the classic identity: `(u+v)^3 = u^3 + 3u^2v + 3uv^2 + v^3`):
+Pour `f2 = (a·x+b)³ - c2`, il faut d'abord développer le cube algébriquement (identité remarquable classique : `(u+v)³ = u³ + 3u²v + 3uv² + v³`) :
 
 ```
 (a·x+b)³ = a³·x³ + 3a²b·x² + 3ab²·x + b³
 ```
 
-Which gives, in code:
+Ce qui donne en code :
 
 ```python
 coef_x3 = pow(a, 3, N)
@@ -168,9 +168,9 @@ coef_x0 = (pow(b, 3, N) - c2) % N
 f2 = [coef_x0, coef_x1, coef_x2, coef_x3]  # (a*x+b)^3 - c2
 ```
 
-Then Euclid, with the modular inverse of the leading coefficient at each division:
+Ensuite l'Euclide, avec l'inverse modulaire du coefficient dominant à chaque division :
 
-We use nano to create a `solve.py` file in which we put this full Claude script:
+On va donc utiliser nano pour créer un fichier [solve.py](http://solve.py) dans lequel on va mettre ce script full claude 
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849
@@ -234,45 +234,45 @@ print("Degré du PGCD :", degree(g))
 print("Coefficients  :", g)
 ```
 
-Then we run it:
+Puis on le lance 
 
 ```bash
 python3 solve.py
 ```
 
-Here is the output:
+Voici la sortie : 
 
-![The polynomial GCD output](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_57.png)
+![image.png](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_57.png)
 {: .shadow .rounded-10 }
 
-Here it is again in clear:
+Le revoici en clair :
 
 ```
 Degré du PGCD : 1
 Coefficients  : [20013051533542551934676548213498731148312810849485750533847870352531057192394002929573446908227836628322733352042623593321368479084919101835708126792049754386270967643924899099677833652884836323974618945459436372831535319291566459445236647058265162914402025020358717698220173256699409494187011393041291035375, 1615285010238047919584107928282461948958964284417139708637936249785580317588727160363389423603248795660312395960434786936047693293679754268832751643931479205012986495350195487813456591150888699068780723483980387848608819215721379831311528939717504306478742173692539743777849342034398610593243201359641686]
 ```
 
-The GCD is indeed of degree 1, exactly as the theory predicted. We have `g(x) = c1_coef * x + c0`. Since `m1` is THE root of `g`: `g(m1) = 0`, so `c1_coef * m1 + c0 = 0`, so `m1 = -c0 / c1_coef mod N`, once again "dividing" here means "multiplying by the modular inverse":
+Le PGCD est bien de degré 1, exactement comme prévu par la théorie . On a `g(x) = c1_coef * x + c0`. Comme `m1` est LA racine de `g` : `g(m1) = 0`, donc `c1_coef * m1 + c0 = 0`, donc `m1 = -c0 / c1_coef mod N` encore une fois, "diviser" ici veut dire "multiplier par l'inverse modulaire" :
 
 ```python
 c0, c1_coef = g[0], g[1]
 m1 = (-c0 * pow(c1_coef, -1, N)) % N
 ```
 
-All that is left is to convert the integer back into bytes and then into text (the inverse of `bytes_to_long` in `chall.py`, an integer is never anything but a sequence of bytes seen as a big number):
+Reste plus qu'à reconvertir l'entier en bytes puis en texte (l'inverse de `bytes_to_long` dans `chall.py` un entier n'est jamais qu'une suite d'octets vue comme un gros nombre) :
 
 ```python
 flag_bytes = m1.to_bytes((m1.bit_length() + 7) // 8, 'big')
 print(flag_bytes.decode())
 ```
 
-And we check that it indeed matches `c1`, to be sure we did not mess up (if `m1` is correct, re-encrypting it must give exactly `c1` back):
+Et on check que ça matche bien `c1` pour être sûr qu'on s'est pas planté (si `m1` est correct, le rechiffrer doit redonner exactement `c1`) :
 
 ```python
 assert pow(m1, 3, N) == c1
 ```
 
-In short, to solve the challenge, we use this final script:
+Pour faire court, pour solve le challenge, on utilise ce script final :
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849
@@ -345,17 +345,18 @@ assert pow(m1, 3, N) == c1
 print("Vérification OK")
 ```
 
-Here is the output:
+Voici la sortie :
 
-![The final solve output with the flag](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_58.png)
+![image.png](/assets/img/posts/esig-tech-arena-2026/esig-crypto-vivinaaaa/image_58.png)
 {: .shadow .rounded-10 }
 
-And bingo, the flag appears:
+Et Bingo, Le flag ce fait voir :
 
 ### **`EthACTF{fr4nkl1n_r31t3r_turns_l1n34r_p4dd1ng_1nt0_a_free_lunch}`**
 
-> *Yonde itadaki arigatogozaimasu: thank you for reading.*
+> **Yonde itadaki arigatōgozaimasu.** 
+>
 
 ---
 
-*Challenge solved by **5KY11D01***
+*Challenge résolu par **5KY11D01***

@@ -1,6 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: Web warm-up"
-date: 2026-09-17 12:00:00 +0000
+date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true
 tags: [ctf, esig-tech-arena, web]
