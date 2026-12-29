@@ -142,7 +142,8 @@ output that appear in the write-ups; never add invented output lines to them.
 - **`deploy`** : temporary preview on GitHub Pages without a custom domain, at
   `https://elpidio-alex.github.io/www.elpidio.site/`. It differs from `main` only by its hosting setup: no
   `CNAME`, `url` set to `https://elpidio-alex.github.io`, `.claude/` in `.gitignore`, and a workflow that also
-  runs on `deploy` and prefixes root-absolute links with the base path after the build.
+  runs on `deploy` and prefixes root-absolute links with the base path after the build (pages, search index, search
+  results and web app manifest; the last three since 2026-12-29). That step exists only on `deploy`.
 - **`main`** : kept ready for the custom domain (`CNAME` and `url` for `www.elpidio.site`). Its workflow fails at
   html-proofer until the domain is declared in Settings > Pages, because links lack the base path.
 - **Content changes** go to `main` first, then are cherry-picked onto `deploy`. Never merge `deploy` into `main`.
