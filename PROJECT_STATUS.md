@@ -94,10 +94,12 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   placeholders the user can adjust. NCTF is a real national competition; no Achievements table entry was added
   (the user has not asked for one).
 
-- **ESIG Tech Arena CTF 2026** : section and category ready since 2026-12-29, **no write-up published yet**. Posts need tag
-  `esig-tech-arena`, category `[Writeups, ESIG Tech Arena CTF 2026]` and `hidden: true`. By the user's choice it covers the
-  whole team Chibrax2000, each author credited: 5KY11D01 (8), Dooom (4), Fendi (2). Source: the user's Notion export on the
-  Desktop. Mask the VaultDesk `client_secret` and tokens, in text and screenshots, before publishing.
+- **ESIG Tech Arena CTF 2026** : **14 write-ups published 2026-12-29** (dated 2026-09-17), bilingual, tag `esig-tech-arena`,
+  category `[Writeups, ESIG Tech Arena CTF 2026]`, `hidden: true`, with 81 screenshots in
+  `assets/img/posts/esig-tech-arena-2026/<slug>/`. By the user's choice the section covers the whole team Chibrax2000, each
+  author credited on the "Solved By" line: 5KY11D01 (8), Dooom (4: pwn-bof, web-idor, web-jwt, web-sqli), Fendi (2: Transfers
+  Desk, VaultDesk). The VaultDesk `client_secret` and refresh-token JWTs are redacted in the text. Decorative emojis, long
+  dashes and the "Yonde" sign-offs from the source were cleaned out per the project rules.
 
 Write-up images live in `assets/img/posts/<event>/` (`ipnet-cyber-battle-2026/`, `cssctf/`,
 `ipnet-cyberclub/<challenge>/`, `nctf/`, `hacktheweb/`, `hack-the-holidays-2026/<slug>/`). The Hack The
