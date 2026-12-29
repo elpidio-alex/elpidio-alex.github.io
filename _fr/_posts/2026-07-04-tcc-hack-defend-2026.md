@@ -82,10 +82,10 @@ La finale se tenait à UniPod, à Lomé. Un badge « Finaliste » autour du cou,
 
 J'étais stressé. En ligne, personne ne te voit bloquer. Ici, tout le monde est dans la même pièce, on sent les autres équipes avancer, et le temps ne passe pas de la même façon.
 
-<div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0 .5rem;">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/work-fendi.jpg" alt="Fendi, casque sur les oreilles, derrière son ordinateur" loading="lazy" style="flex:1 1 150px;max-width:240px;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/work-dooom.jpg" alt="Dooom concentré sur son écran" loading="lazy" style="flex:1 1 150px;max-width:240px;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/work-5ky11d01-clinton.jpg" alt="Moi au premier plan, la main sur la joue, avec Clinton derrière" loading="lazy" style="flex:1 1 150px;max-width:240px;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:1rem 0 .5rem;">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/work-fendi.jpg" alt="Fendi, casque sur les oreilles, derrière son ordinateur" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/work-dooom.jpg" alt="Dooom concentré sur son écran" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/work-5ky11d01-clinton.jpg" alt="Moi au premier plan, la main sur la joue, avec Clinton derrière" loading="lazy" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
 </div>
 <p style="text-align:center;font-size:.8rem;opacity:.75;">Fendi, Dooom, puis moi au premier plan avec Clinton derrière. Seul Fendi a repéré l'appareil photo.</p>
 
@@ -145,11 +145,11 @@ C'est aussi simple et aussi brutal que ça. À **trente minutes de la fin**, apr
 
 Après les résultats, chacun est passé récupérer son certificat de participation.
 
-<div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0 .5rem;">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-5ky11d01.jpg" alt="Je reçois mon certificat de participation" loading="lazy" style="flex:1 1 120px;max-width:220px;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-clinton.jpg" alt="Clinton reçoit son certificat de participation" loading="lazy" style="flex:1 1 120px;max-width:220px;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-dooom.jpg" alt="Dooom reçoit son certificat de participation" loading="lazy" style="flex:1 1 120px;max-width:220px;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
-  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-fendi.jpg" alt="Fendi reçoit son certificat de participation" loading="lazy" style="flex:1 1 120px;max-width:220px;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;margin:1rem 0 .5rem;">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-5ky11d01.jpg" alt="Je reçois mon certificat de participation" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-clinton.jpg" alt="Clinton reçoit son certificat de participation" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-dooom.jpg" alt="Dooom reçoit son certificat de participation" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
+  <img src="/assets/img/posts/tcc-hack-defend-2026/certificate-fendi.jpg" alt="Fendi reçoit son certificat de participation" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);">
 </div>
 <p style="text-align:center;font-size:.8rem;opacity:.75;">Dans l'ordre : moi, Clinton, Dooom et Fendi</p>
 
