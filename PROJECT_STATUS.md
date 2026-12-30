@@ -101,6 +101,12 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   `assets/img/posts/tcc-hack-defend-2026/`; the badge QR code is blurred, and challenge screenshots that show server addresses are
   not published. The certificate is in the Achievements gallery, and the Cyber Battle recap links back to this article.
 
+- **IAEC Olympiads 2026** : academic article `2026-09-12-iaec-olympiades-2026.md` (EN + FR), dated from the event, category
+  `[Achievements, Academic]` / `[Réalisations, Académique]`. 1st in dictation, 2nd in physics, 3rd in mathematics, 225,000 CFA
+  francs. Not a CTF: it has its own "Academic Contests" table on the Achievements pages, plus one entry in the certificate gallery.
+  Images in `assets/img/posts/iaec-olympiades-2026/`; the other winners' names and the organizer's phone number are blurred or
+  cropped out. The WhatsApp group export was used only for facts: never publish it.
+
 - **ESIG Tech Arena CTF 2026** : **14 write-ups published 2026-12-29** (dated 2026-10-02), bilingual, tag `esig-tech-arena`,
   category `[Writeups, ESIG Tech Arena CTF 2026]`, `hidden: true`, with 81 screenshots in
   `assets/img/posts/esig-tech-arena-2026/<slug>/`. By the user's choice the section covers the whole team Chibrax2000, each
@@ -109,7 +115,7 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   dashes and the "Yonde" sign-offs from the source were cleaned out per the project rules.
   The **event recap article** `2026-09-26-esig-tech-arena-2026.md` (EN + FR) is published too: EN category
   `[Achievements, CTF Competitions]`, FR `[Réalisations, Compétitions CTF]` (no Academic/Académique, like the CSSCTF recap;
-  only the IPNET recap sits under Academic). Not hidden (it shows on the home feed, like the IPNET Cyber Battle recap).
+  only the IPNET recap and the IAEC Olympiads sit under Academic). Not hidden (it shows on the home feed, like the IPNET Cyber Battle recap).
   Chibrax2000 (four players this time, with Reset as the fourth) finished 3rd in the final behind Smile 0_0 (ex n0_m3Rcy) and
   Cyber_Rangers. Event images are in `assets/img/posts/esig-tech-arena-2026/event/`. The WhatsApp group export was used only
   for facts; no private messages or phone numbers were quoted.

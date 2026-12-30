@@ -5,7 +5,7 @@ icon: fas fa-trophy
 order: 4
 ---
 
-Les étapes marquantes de mon parcours en cybersécurité : compétitions, CTF, hackathons et certifications professionnelles.
+Les étapes marquantes de mon parcours : compétitions de cybersécurité, CTF, hackathons, concours académiques et certifications professionnelles.
 
 ---
 
@@ -22,6 +22,16 @@ Les étapes marquantes de mon parcours en cybersécurité : compétitions, CTF, 
 
 > Les writeups et les principaux enseignements de chaque compétition sont publiés dans la section [Writeups](/fr/writeups/).
 {: .prompt-tip }
+
+---
+
+### Concours académiques
+
+| Événement | Épreuve | Classement | Date |
+|:----------|:--------|:-----------|:-----|
+| **[Olympiades de l'IAEC 2026](/fr/posts/iaec-olympiades-2026/)** | Dictée | 1re place | 2026 |
+| **[Olympiades de l'IAEC 2026](/fr/posts/iaec-olympiades-2026/)** | Physique | 2e place | 2026 |
+| **[Olympiades de l'IAEC 2026](/fr/posts/iaec-olympiades-2026/)** | Mathématiques | 3e place | 2026 |
 
 ---
 

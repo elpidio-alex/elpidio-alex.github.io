@@ -5,7 +5,7 @@ icon: fas fa-trophy
 order: 4
 ---
 
-A timeline and collection of my milestones in cybersecurity competitions, CTFs, hackathons, and professional certifications.
+A timeline and collection of my milestones in cybersecurity competitions, CTFs, hackathons, academic contests, and professional certifications.
 
 ---
 
@@ -22,6 +22,16 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 
 > Each competition write-up and key takeaway is documented in the [Writeups](/writeups/) section.
 {: .prompt-tip }
+
+---
+
+### Academic Contests
+
+| Event | Subject | Placement | Date |
+|:------|:--------|:----------|:-----|
+| **[IAEC Olympiads 2026](/posts/iaec-olympiades-2026/)** | Dictation | 1st Place | 2026 |
+| **[IAEC Olympiads 2026](/posts/iaec-olympiades-2026/)** | Physics | 2nd Place | 2026 |
+| **[IAEC Olympiads 2026](/posts/iaec-olympiades-2026/)** | Mathematics | 3rd Place | 2026 |
 
 ---
 

@@ -88,6 +88,13 @@ participation:
     fr:
       title: "CSSCTF 2026 : Return of Nexus"
 
+  - title: "IAEC Olympiads 2026: dictation (1st), physics (2nd), mathematics (3rd)"
+    issuer: IAEC, Institut Africain d'Administration et d'Études Commerciales
+    date: 2026-09-12
+    image: iaec-olympiades-2026
+    fr:
+      title: "Olympiades de l'IAEC 2026 : dictée (1er), physique (2e), mathématiques (3e)"
+
   - title: PyCon Togo 2026
     issuer: PyCon Togo
     date: 2026-08-30
