@@ -1,0 +1,22 @@
+{%- comment -%}
+  Top of the home page: the projects of `_data/home_projects.yml`, then the title of the post list.
+{%- endcomment -%}
+{%- assign french = false -%}
+{%- if site.lang contains 'fr' -%}{%- assign french = true -%}{%- endif -%}
+<section class="home-intro content px-xl-1">
+  <h2 class="mt-3">{% if french %}Projets à la une{% else %}Selected work{% endif %}</h2>
+  <p>{% if french %}Trois projets qui montrent comment je travaille :{% else %}Three projects that show how I work:{% endif %}</p>
+  <ul>
+    {% for project in site.data.home_projects %}
+      <li>
+        <a href="{{ project.url | relative_url }}">{{ project.name }}</a>{% if french %} : {{ project.fr }}{% else %}: {{ project.en }}{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+  <p>
+    <a href="{{ '/selected-projects/' | relative_url }}">
+      {%- if french %}Tous les projets, avec leurs réussites et leurs limites{% else %}All projects, with their strengths and limits{% endif -%}
+    </a>
+  </p>
+  <h2>{% if french %}Derniers articles{% else %}Latest posts{% endif %}</h2>
+</section>

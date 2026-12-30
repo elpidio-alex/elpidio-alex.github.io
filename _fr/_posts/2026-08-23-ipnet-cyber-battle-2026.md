@@ -4,6 +4,8 @@ description: "Sept mois après avoir rejoint le club, j'ai gagné un CTF de 24 h
 date: 2026-08-23 20:00:00 +0000
 categories: [Réalisations, Académique, Compétitions CTF]
 tags: [cyber-battle, ipnet, chibrax2000, steganography, teamwork, togo]
+pin: true
+pin_order: 1
 image:
   path: /assets/img/posts/ipnet-cyber-battle-2026/cover.jpg
   alt: Chibrax2000 avec le premier prix de l'IPNET CYBER BATTLE 2026

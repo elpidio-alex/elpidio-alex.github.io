@@ -1,0 +1,17 @@
+# Projects shown at the top of the home page, by `_includes/home-projects.html`, in this order.
+# `url` is the English path of the article; the French version adds `/fr` by itself.
+
+- name: LockFile
+  url: /posts/lockfile/
+  en: "Windows software that automatically encrypts a small company's documents, so they are unreadable once they leave it. 204 tests passed, on hold for now."
+  fr: "un logiciel Windows qui chiffre automatiquement les documents d'une PME : une fois sortis de l'entreprise, ils sont illisibles. 204 tests réussis, en pause pour le moment."
+
+- name: SecureNav
+  url: /posts/securenav/
+  en: "a Chrome extension and a Python middleware that encrypt a web application's API calls, on top of HTTPS. First-year group project, with 129 tests."
+  fr: "une extension Chrome et un middleware Python qui chiffrent les appels d'une application web à son API, en plus de HTTPS. Projet de groupe de première année, avec 129 tests."
+
+- name: TogoAI
+  url: /posts/togoai/
+  en: "an assistant that answers questions about Togo from the local press, and cites its sources. Built by a team of two, online and free."
+  fr: "un assistant qui répond aux questions sur le Togo à partir de la presse locale, en citant ses sources. Construit à deux, en ligne et gratuit."
