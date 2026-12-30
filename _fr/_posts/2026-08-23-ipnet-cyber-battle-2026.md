@@ -220,6 +220,11 @@ steghide extract -sf image.jpg
 
 La seconde moitié a résisté à tout le monde. Aucun joueur du Virtuoso Arena ne l'a trouvée, moi y compris.
 
+Ce n'est pourtant pas faute d'avoir cherché. Pour trouver cette seconde moitié, je fixais tellement l'image que je ne voyais plus rien autour. La photo en témoigne :
+
+![Au centre, je fixe l'écran de mon ordinateur, une main devant la bouche et un écouteur à l'oreille](/assets/img/posts/ipnet-cyber-battle-2026/arena-steganography-3.jpg){: w="1400" h="983" .shadow .rounded-10 }
+_Moi, au centre, à la recherche de la seconde moitié du flag_
+
 L'indice n'était pas du tout dans le fichier. Les oiseaux alignés sur le site de la compétition formaient un chiffrement : chaque oiseau correspondait à un caractère. Il fallait les saisir sur dcode.fr, un site qui décode de nombreux types de chiffrements, pour lire la suite du flag.
 
 > Leçon retenue : en stéganographie, le challenge n'est pas toujours dans le fichier qu'on vous donne. Regardez aussi tout ce qu'il y a autour.

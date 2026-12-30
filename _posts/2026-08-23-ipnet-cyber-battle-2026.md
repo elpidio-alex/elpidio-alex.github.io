@@ -220,6 +220,11 @@ steghide extract -sf image.jpg
 
 The second half beat everyone. Not a single player in the Virtuoso Arena found it, and that includes me.
 
+It was not for lack of trying. Looking for that second half, I was staring at the image so hard that I no longer saw anything around it. This photo is the proof:
+
+![In the center, I stare at my laptop screen, one hand over my mouth and an earphone in my ear](/assets/img/posts/ipnet-cyber-battle-2026/arena-steganography-3.jpg){: w="1400" h="983" .shadow .rounded-10 }
+_Me, in the center, hunting for the second half of the flag_
+
 The clue was not in the file at all. The row of birds on the competition website was a cipher: each bird stood for a character. The idea was to enter them on dcode.fr, a website that decodes many kinds of ciphers, and read the rest of the flag.
 
 > Lesson learned: in steganography, the challenge is not always inside the file you are given. Look at everything around it too.
