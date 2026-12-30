@@ -4,6 +4,8 @@ description: "J'ai animé l'atelier PyKids pour des enfants à la PyCon Togo 202
 date: 2026-08-28 20:00:00 +0000
 categories: [Réalisations, Communauté]
 tags: [pykids, pycon-togo, oozons, teaching, scratch, python, community, togo]
+pin: true
+pin_order: 2
 image:
   path: /assets/img/posts/pykids-pycon-togo-2026/cover.jpg
   alt: "Je présente l'atelier PyKids devant les enfants, à la PyCon Togo 2026"

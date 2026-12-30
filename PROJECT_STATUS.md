@@ -156,8 +156,8 @@ output that appear in the write-ups; never add invented output lines to them.
   Tags, Archives, Achievements, Selected Projects, About.
 - **Write-ups by event:** the Writeups category page lists one folder per event, and each folder lists its
   write-ups (`_layouts/category.html`, second category of each write-up).
-- **Home page:** three projects on top (LockFile, SecureNav, TogoAI), then the posts. The Cyber Battle recap is pinned first, by
-  the user's choice; two more pinned posts are to be chosen by the user.
+- **Home page:** three projects on top (LockFile, SecureNav, TogoAI), then the posts. Pinned posts, by the user's choice:
+  Cyber Battle, then PyKids, then Hack The Holidays.
 - **Home feed:** posts with `hidden: true` do not appear on the home page. All write-ups carry
   `hidden: true`, so the home shows only the main posts. They still appear on
   the Writeups page and under their categories. Archives shows one line per event, which opens its folder

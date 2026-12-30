@@ -4,6 +4,8 @@ description: "I led the PyKids workshop for children at PyCon Togo 2026. I knew 
 date: 2026-08-28 20:00:00 +0000
 categories: [Achievements, Community]
 tags: [pykids, pycon-togo, oozons, teaching, scratch, python, community, togo]
+pin: true
+pin_order: 2
 image:
   path: /assets/img/posts/pykids-pycon-togo-2026/cover.jpg
   alt: "Leading the PyKids workshop in front of the children at PyCon Togo 2026"

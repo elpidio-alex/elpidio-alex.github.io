@@ -4,6 +4,8 @@ description: "Trois heures de CTF web en solo au lendemain de Noël : 1071 parti
 date: 2026-12-26 18:00:00 +0000
 categories: [Réalisations, Compétitions CTF]
 tags: [hack-the-holidays, web, owasp, peshawar-pentesters]
+pin: true
+pin_order: 3
 image:
   path: /assets/img/certifications/hack-the-holidays-ctf-2026.jpg
   alt: Certificat de participation au Hack The Holidays CTF 2026 décerné à Elpidio Alexis AMOUSSOU
