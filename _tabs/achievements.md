@@ -51,5 +51,10 @@ Select a certificate to enlarge it.
 
 ### Community & Leadership
 
+| Training Given | Audience | Role | Date |
+|:---------------|:---------|:-----|:-----|
+| **[PyKids, PyCon Togo 2026](/posts/pykids-pycon-togo-2026/)** | Children and teenagers | Lead trainer | August 2026 |
+| **[Oozons at Lycée Avédji](/posts/oozons-avedji-2026/)** | Teachers and students | Trainer | July 2026 |
+
 * **Cybersecurity Club Member / Lead** : Mentoring newcomers, organizing CTF workshops, and preparing training sessions.
 * **Open Source Contributor** : Contributing security tools, scripts, and documentation for the infosec community.

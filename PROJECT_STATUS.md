@@ -101,6 +101,12 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   `assets/img/posts/tcc-hack-defend-2026/`; the badge QR code is blurred, and challenge screenshots that show server addresses are
   not published. The certificate is in the Achievements gallery, and the Cyber Battle recap links back to this article.
 
+- **Oozons trainings** : two community articles (EN + FR), category `[Achievements, Community]` / `[Réalisations, Communauté]`:
+  `2026-08-15-oozons-avedji-2026.md` (Lycée Avédji, week one with teachers, week two with students, dated from the certificate
+  ceremony) and `2026-08-28-pykids-pycon-togo-2026.md` (PyKids workshop at PyCon Togo). Both are in the "Community & Leadership"
+  table of the Achievements pages. By the user's choice faces are shown but every participant's name is blurred; phone numbers
+  are cropped out of the posters. Images in `assets/img/posts/oozons-avedji-2026/` and `assets/img/posts/pykids-pycon-togo-2026/`.
+
 - **IAEC Olympiads 2026** : academic article `2026-09-12-iaec-olympiades-2026.md` (EN + FR), dated from the event, category
   `[Achievements, Academic]` / `[Réalisations, Académique]`. 1st in dictation, 2nd in physics, 3rd in mathematics, 225,000 CFA
   francs. Not a CTF: it has its own "Academic Contests" table on the Achievements pages, plus one entry in the certificate gallery.

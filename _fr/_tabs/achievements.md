@@ -51,5 +51,10 @@ Un clic sur un certificat permet de l'agrandir.
 
 ### Communauté et leadership
 
+| Formation donnée | Public | Rôle | Date |
+|:-----------------|:-------|:-----|:-----|
+| **[PyKids, PyCon Togo 2026](/fr/posts/pykids-pycon-togo-2026/)** | Enfants et adolescents | Formateur principal | Août 2026 |
+| **[Oozons au lycée Avédji](/fr/posts/oozons-avedji-2026/)** | Enseignants et élèves | Formateur | Juillet 2026 |
+
 * **Membre / responsable d'un club de cybersécurité** : accompagnement des débutants, organisation d'ateliers CTF et préparation de sessions de formation.
 * **Contributeur open source** : contribution à des outils de sécurité, des scripts et de la documentation pour la communauté infosec.
