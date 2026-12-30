@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: boot2root-webapp (SSTI to SUID to capability)"
+description: "From SSTI to SUID, then a missing capability: a chain two thirds complete, blocked at the end. Unsolved."
 date: 2026-11-30 13:20:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

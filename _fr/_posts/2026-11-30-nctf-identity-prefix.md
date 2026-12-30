@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : identity-prefix (escalade de rôle sur stockage d'objets)"
+description: "Grimper de rôle en rôle dans un stockage d'objets pour lire un préfixe privé."
 date: 2026-11-30 13:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

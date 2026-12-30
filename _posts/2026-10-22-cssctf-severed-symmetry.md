@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026: Severed Symmetry (Cryptography)"
+description: "An oil-and-vinegar scheme broken through its public key."
 date: 2026-10-22 12:15:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

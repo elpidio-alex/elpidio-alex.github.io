@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Topout (Web, IDOR)"
+description: "Any member's signed waiver, fetched from their base64-encoded email."
 date: 2026-12-28 20:40:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

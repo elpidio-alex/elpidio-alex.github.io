@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Sokode (injection NoSQL)"
+description: "Se connecter sans mot de passe en glissant des opérateurs MongoDB dans le formulaire."
 date: 2026-11-30 09:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

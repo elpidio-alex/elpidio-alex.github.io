@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026 : Scribe (Web, SSTI Handlebars)"
+description: "Un moteur de template annoncé sans danger, jusqu'à l'exécution de code et l'élévation de privilèges."
 date: 2026-12-28 22:00:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

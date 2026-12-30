@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Expensed (Web, HTML Injection to LFI)"
+description: "A PDF invoice that carries a file from the server."
 date: 2026-12-28 21:00:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

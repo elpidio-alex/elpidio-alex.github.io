@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: l00K_AT_m3 (Steganography)"
+description: "When rockyou is not enough: trying Kali's other wordlists to open a JPEG protected by steghide."
 date: 2026-02-24 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

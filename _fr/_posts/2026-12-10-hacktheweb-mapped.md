@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026 : Mapped (Web, GraphQL)"
+description: "L'introspection révèle une requête interne qui fuit un jeton de déploiement."
 date: 2026-12-10 16:30:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : boazak-agbale (forge par extension de longueur MD5)"
+description: "Forger une signature MD5(secret + message) valide sans le secret, par extension de longueur."
 date: 2026-11-30 12:20:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

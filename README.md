@@ -1,39 +1,61 @@
-# Chirpy Starter
+# Elpidio Alexis AMOUSSOU: Cybersecurity Blog
 
-[![Gem Version](https://img.shields.io/gem/v/jekyll-theme-chirpy)][gem]&nbsp;
-[![GitHub license](https://img.shields.io/github/license/cotes2020/chirpy-starter.svg?color=blue)][mit]
+Source code of my personal blog, where I publish CTF write-ups, security projects and event recaps, in English and in French.
 
-A minimal, ready-to-use template for creating a blog with the [**Chirpy**][chirpy] Jekyll theme. Get up and running in minutes with all critical files pre-configured.
+[![Build and Deploy](https://github.com/elpidio-alex/elpidio-alex.github.io/actions/workflows/pages-deploy.yml/badge.svg)](https://github.com/elpidio-alex/elpidio-alex.github.io/actions/workflows/pages-deploy.yml)
 
-## Why This Starter Exists
+**Read it online:** [English](https://elpidio-alex.github.io/) | [Français](https://elpidio-alex.github.io/fr/)
 
-When installing Chirpy through [RubyGems.org][gem], Jekyll can only read a subset of theme files (`_data`, `_layouts`, `_includes`, `_sass`, `assets`) and limited `_config.yml` options from the gem. As a result, users cannot enjoy the full out-of-the-box experience that Chirpy offers.
+## About me
 
-To unlock all features, the following files must be present in your Jekyll site:
+I am a cybersecurity student at IPNet Institute of Technology in Lomé, Togo, and the captain of the CTF team **Chibrax2000**. I play as **5KY11D01**. My main interests are reverse engineering, steganography, cryptography and binary exploitation.
 
-```shell
-.
-├── _config.yml
-├── _plugins
-├── _tabs
-└── index.html
+## What you will find
+
+| Section | Content |
+|:---|:---|
+| [Write-ups](https://elpidio-alex.github.io/writeups/) | Detailed solutions to CTF challenges: web, crypto, forensics, reverse, pwn and steganography |
+| [Selected projects](https://elpidio-alex.github.io/selected-projects/) | LockFile, SecureNav, TogoAI and others, told with their mistakes and limits |
+| [Achievements](https://elpidio-alex.github.io/achievements/) | Competitions, certificates, training sessions and community work |
+| [About](https://elpidio-alex.github.io/about/) | Background, skills and contact details |
+
+## How it is built
+
+- [Jekyll](https://jekyllrb.com/) with the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme
+- A custom plugin that builds the site in two languages in a single command
+- Custom layouts that group write-ups by event
+- GitHub Actions, which builds the site, checks every internal link and publishes it to GitHub Pages
+
+```text
+_posts/  _tabs/          English articles and pages
+_fr/_posts/  _fr/_tabs/  French articles and pages, same file names
+_data/                   Categories, certificates, home page projects
+_plugins/bilingual.rb    Two-language build
+_layouts/  _includes/    Theme overrides
+assets/                  Images, documents and videos
 ```
 
-This starter bundles those files from the latest **Chirpy** release along with a [CD][CD] workflow, so you can start writing immediately.
+## Run it locally
 
-## Usage
+You need Ruby 3.4 and Bundler.
 
-Check out the [theme's docs](https://github.com/cotes2020/jekyll-theme-chirpy/wiki).
+```bash
+git clone https://github.com/elpidio-alex/elpidio-alex.github.io.git
+cd elpidio-alex.github.io
+bundle install
+bundle exec jekyll serve
+```
 
-## Contributing
+The site is then available at `http://127.0.0.1:4000`.
 
-This repository is automatically updated with new releases from the theme repository. If you encounter any issues or want to contribute to its improvement, please visit the [theme repository][chirpy] to provide feedback.
+## Responsible use
+
+The write-ups cover challenges from authorized competitions and training platforms. Use these techniques only on systems you own or are explicitly allowed to test.
 
 ## License
 
-This work is published under [MIT][mit] License.
+The site code is under the [MIT License](LICENSE), inherited from the Chirpy starter. Unless stated otherwise, the articles are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photos, certificates and logos belong to their respective owners.
 
-[gem]: https://rubygems.org/gems/jekyll-theme-chirpy
-[chirpy]: https://github.com/cotes2020/jekyll-theme-chirpy/
-[CD]: https://en.wikipedia.org/wiki/Continuous_deployment
-[mit]: https://github.com/cotes2020/chirpy-starter/blob/master/LICENSE
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/elpidio-alexis-amoussou) | [GitHub](https://github.com/elpidio-alex) | [amoussouelpidioalexis@gmail.com](mailto:amoussouelpidioalexis@gmail.com)

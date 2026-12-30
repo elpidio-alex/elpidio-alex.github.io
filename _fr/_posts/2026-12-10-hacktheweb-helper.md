@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026 : Helper (Web, IDOR)"
+description: "Une ancienne API v1 qui saute le contrôle d'autorisation appliqué par la v2."
 date: 2026-12-10 16:50:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

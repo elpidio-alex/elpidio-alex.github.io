@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026 : Flappy Board (Reverse)"
+description: "Un jeu déterministe résolu hors ligne et rejoué au serveur."
 date: 2026-10-22 11:15:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : Intelligent dois-tu (Stéganographie)"
+description: "Un QR code dissimulé dans les plans de bits d'un PNG, révélé avec StegSolve."
 date: 2026-03-15 12:30:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

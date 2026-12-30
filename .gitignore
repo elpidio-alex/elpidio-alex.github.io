@@ -28,3 +28,6 @@ assets/js/dist
 
 # Local Claude Code session files
 .claude/
+
+# Internal notes, kept on this computer only
+PROJECT_STATUS.md

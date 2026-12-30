@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026: FurFable (Web, IDOR)"
+description: "Consultation summaries served by a sequential id with no owner check."
 date: 2026-12-10 16:00:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

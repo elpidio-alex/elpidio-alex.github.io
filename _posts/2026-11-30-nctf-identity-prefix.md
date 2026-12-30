@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: identity-prefix (object-store role escalation)"
+description: "Climbing from role to role in an object store to read a private prefix."
 date: 2026-11-30 13:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: queue-prefix (cloud role escalation)"
+description: "A public prefix, a leaked credential, then a role escalation in S3-like storage."
 date: 2026-11-30 12:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

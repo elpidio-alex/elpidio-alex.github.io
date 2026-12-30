@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Atike (CBC padding oracle, Vaudenay)"
+description: "Decrypting AES-CBC byte by byte, without the key, through a padding oracle (Vaudenay's attack)."
 date: 2026-11-30 11:20:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Opened (Web, Ruby open() RCE)"
+description: "An avatar import by URL turned into command execution."
 date: 2026-12-28 20:50:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

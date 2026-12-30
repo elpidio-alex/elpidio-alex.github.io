@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : Au moins ça (Stéganographie)"
+description: "Un faux PNG, une passphrase trouvée dans rockyou, puis un flag encodé en Base64."
 date: 2026-03-02 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

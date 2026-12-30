@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: bridged-deser (SSRF bridge + unsafe deserialization)"
+description: "A public endpoint acts as a bridge to an internal RPC, which deserializes without caution."
 date: 2026-11-30 11:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

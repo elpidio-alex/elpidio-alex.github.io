@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: Nutata (Steganography)"
+description: "An audio file whose flag is written in the spectrogram, visible in Audacity."
 date: 2026-03-01 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

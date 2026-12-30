@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Castiron (Web, GraphQL IDOR)"
+description: "An unpublished podcast episode, reachable by its id."
 date: 2026-12-28 21:10:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

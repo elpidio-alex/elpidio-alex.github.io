@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026 : BakeTake (Web, SSTI)"
+description: "Une injection de template Twig transformée en exécution de code à distance."
 date: 2026-12-10 16:20:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

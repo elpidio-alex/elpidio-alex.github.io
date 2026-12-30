@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Proformat (SSRF/LFI via wkhtmltopdf)"
+description: "Un générateur de factures PDF rend le HTML de l'utilisateur : lire des fichiers du serveur via wkhtmltopdf."
 date: 2026-11-30 10:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

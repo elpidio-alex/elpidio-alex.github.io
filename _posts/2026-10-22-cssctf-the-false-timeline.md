@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026: The False Timeline (Forensics)"
+description: "The logs accuse the wrong person, and the real timeline has to be rebuilt."
 date: 2026-10-22 14:15:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

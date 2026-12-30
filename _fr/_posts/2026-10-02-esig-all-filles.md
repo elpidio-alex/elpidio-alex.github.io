@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026 : All&filles"
+description: "Un vérificateur de licence en quatre étapes, résolu en inversant une équation XOR et addition."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

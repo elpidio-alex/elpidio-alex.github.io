@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Lockstep (SSRF vers Redis vers session admin)"
+description: "Une prévisualisation d'URL détournée en SSRF pour lire une session admin dans Redis."
 date: 2026-11-30 14:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

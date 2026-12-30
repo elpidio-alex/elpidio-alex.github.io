@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026 : Crypto vivinaaaa (Franklin-Reiter)"
+description: "Une attaque Franklin-Reiter sur messages liés en RSA avec e=3."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

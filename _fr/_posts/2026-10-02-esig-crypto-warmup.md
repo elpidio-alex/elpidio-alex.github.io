@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026 : Crypto warm-up"
+description: "Du Base64 imbriqué, c'est de l'encodage, pas du chiffrement."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

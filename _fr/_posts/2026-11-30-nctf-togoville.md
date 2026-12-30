@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Les archives de Togoville (désérialisation phar)"
+description: "Une fausse image qui est en réalité une archive Phar, et une désérialisation PHP au bout."
 date: 2026-11-30 10:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

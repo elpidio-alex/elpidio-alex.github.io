@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Tockerry (Web, SSI Injection)"
+description: "An .shtml page that executes directives slipped into the author name."
 date: 2026-12-28 19:50:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

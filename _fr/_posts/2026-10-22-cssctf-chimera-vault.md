@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026 : Chimera Vault (Cryptographie)"
+description: "Un signal audio, une trace de matrice et un sac à dos à inverser."
 date: 2026-10-22 13:30:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

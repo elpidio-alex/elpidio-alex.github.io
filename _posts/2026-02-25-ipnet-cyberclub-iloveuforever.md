@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: Iloveuforever (Steganography)"
+description: "No wordlist works: the steghide passphrase was sitting in the image's readable strings."
 date: 2026-02-25 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

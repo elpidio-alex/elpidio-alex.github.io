@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: DoubleFigure (Web, Broken Access Control)"
+description: "A members-only vault guarded by nothing more than a cookie set at sign-up."
 date: 2026-12-28 20:10:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

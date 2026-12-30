@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : cms-smuggle (empoisonnement de cache par rendu interne)"
+description: "Faire rendre une page interdite par le serveur lui-même, la mettre en cache, puis la relire."
 date: 2026-11-30 12:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

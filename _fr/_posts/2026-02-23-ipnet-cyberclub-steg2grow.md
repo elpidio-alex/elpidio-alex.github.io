@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : Steg2grow (Stéganographie)"
+description: "Un fichier caché dans un JPEG avec steghide, et une passphrase vide : stegseek l'extrait du premier coup."
 date: 2026-02-23 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

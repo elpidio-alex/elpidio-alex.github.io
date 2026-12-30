@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Aneho (SQLi bypass WAF + RCE pickle restreint)"
+description: "Contourner un WAF en jouant sur la casse, puis passer outre un pickle dit restreint."
 date: 2026-11-30 11:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

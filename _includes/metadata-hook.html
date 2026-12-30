@@ -54,3 +54,21 @@
   })();
 </script>
 {%- endif %}
+{%- if page.layout == 'home' or page.url == '/about/' %}
+<!-- Who the site is about, for search engines -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Elpidio Alexis AMOUSSOU",
+    "alternateName": ["AMOUSSOU Elpidio Alexis", "Elpidio AMOUSSOU", "5KY11D01"],
+    "url": {{ '/' | absolute_url | jsonify }},
+    "image": {{ '/assets/img/about-photo.jpg' | prepend: site.url | jsonify }},
+    "description": {{ site.description | strip | jsonify }},
+    "jobTitle": {{ site.tagline | jsonify }},
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "IPNet Institute of Technology" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Lomé", "addressCountry": "TG" },
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+</script>
+{%- endif %}

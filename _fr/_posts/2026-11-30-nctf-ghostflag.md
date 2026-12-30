@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : ghostflag (fuite d'information + énumération de dossier)"
+description: "Des commentaires HTML trop bavards et un dossier public : la sécurité par l'obscurité ne tient pas."
 date: 2026-11-30 11:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

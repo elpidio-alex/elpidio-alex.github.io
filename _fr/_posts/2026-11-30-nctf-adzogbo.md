@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : adzogbo (boot2root Active Directory)"
+description: "Un domaine Active Directory attaqué mot de passe faible après mot de passe faible. Non résolu : le dernier compte a résisté."
 date: 2026-11-30 13:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

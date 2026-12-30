@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : oLink (SSRF via aperçu de lien)"
+description: "Les aperçus de liens d'un mini-réseau social mènent à un service interne : une SSRF."
 date: 2026-11-30 09:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

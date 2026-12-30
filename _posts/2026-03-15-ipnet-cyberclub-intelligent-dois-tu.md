@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: Intelligent dois-tu (Steganography)"
+description: "A QR code hidden in the bit planes of a PNG, revealed with StegSolve."
 date: 2026-03-15 12:30:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

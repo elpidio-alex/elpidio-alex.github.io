@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: pwn-bof (ret2win)"
+description: "A no-canary, no-PIE buffer overflow straight into a win function."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

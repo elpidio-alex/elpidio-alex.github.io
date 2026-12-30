@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Scribe (Web, SSTI Handlebars)"
+description: "A template engine advertised as harmless, taken all the way to code execution and privilege escalation."
 date: 2026-12-28 22:00:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: boazak--pagne (AES-ECB cut-and-paste)"
+description: "Cutting and pasting AES-ECB blocks to go from the user role to the admin role."
 date: 2026-11-30 12:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: ghostflag (info disclosure + directory enumeration)"
+description: "Talkative HTML comments and a public folder: security through obscurity does not hold."
 date: 2026-11-30 11:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

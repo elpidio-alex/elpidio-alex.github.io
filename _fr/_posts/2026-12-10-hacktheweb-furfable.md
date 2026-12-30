@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026 : FurFable (Web, IDOR)"
+description: "Des comptes-rendus de consultation servis par un id séquentiel sans contrôle du propriétaire."
 date: 2026-12-10 16:00:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

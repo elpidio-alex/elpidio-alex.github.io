@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026 : Mealrun (Web, Injection NoSQL)"
+description: "Des codes promo internes que seul le navigateur prenait la peine de cacher."
 date: 2026-12-28 20:30:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

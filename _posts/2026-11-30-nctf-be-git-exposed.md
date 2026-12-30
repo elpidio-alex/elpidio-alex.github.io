@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Be (exposed .git repository)"
+description: "A .git folder left in production: the whole history, deleted secrets included, can be downloaded."
 date: 2026-11-30 09:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

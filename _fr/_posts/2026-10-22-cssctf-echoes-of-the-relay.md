@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026 : Echoes of the Relay (Forensics)"
+description: "Une archive ZIP extraite derrière la fin d'un PNG."
 date: 2026-10-22 12:30:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

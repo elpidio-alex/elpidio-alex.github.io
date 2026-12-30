@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: LOST USB (Steganography and Forensics)"
+description: "Exploring the forensic image of a USB stick with FTK Imager to find what it was hiding."
 date: 2026-03-16 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

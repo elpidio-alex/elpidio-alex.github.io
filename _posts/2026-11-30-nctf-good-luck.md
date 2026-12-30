@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Good Luck (keyboard OSINT + steghide brute-force)"
+description: "A photo of a backlit keyboard reveals the alphabet of a password. Unsolved: the brute force was stopped before the end."
 date: 2026-11-30 13:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : Gnɔŋou (Stéganographie)"
+description: "Pas de steghide cette fois : un document Word embarqué dans une image, retrouvé avec strings et binwalk."
 date: 2026-02-28 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

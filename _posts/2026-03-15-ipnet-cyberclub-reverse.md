@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: reverse (Steganography)"
+description: "A text file holds the hexdump of an audio file, and the audio holds Morse code."
 date: 2026-03-15 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

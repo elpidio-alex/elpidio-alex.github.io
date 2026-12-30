@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026 : Ghost Frequency (Forensics)"
+description: "Une image SSTV et des paquets Bell 202 dans un même enregistrement stéréo."
 date: 2026-10-22 12:45:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

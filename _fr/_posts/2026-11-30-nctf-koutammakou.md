@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : koutammakou (Zip Slip vers écrasement de template et SSTI/RCE)"
+description: "Une archive ZIP piégée écrase un template, et le template exécute du code."
 date: 2026-11-30 09:20:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

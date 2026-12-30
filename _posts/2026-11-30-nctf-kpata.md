@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Kpata (Manger attack on RSA-OAEP)"
+description: "One leaked bit is enough to decrypt RSA-OAEP without the key: Manger's attack."
 date: 2026-11-30 11:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

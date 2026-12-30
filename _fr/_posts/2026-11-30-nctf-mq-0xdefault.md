@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : MQ (0xdefault) - non résolu"
+description: "81 équations quadratiques à 57 inconnues sur GF(2) : l'analyse complète d'un challenge non résolu."
 date: 2026-11-30 12:30:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

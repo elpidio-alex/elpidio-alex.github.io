@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : LOST USB (Stéganographie et Forensics)"
+description: "Explorer l'image forensique d'une clé USB avec FTK Imager pour retrouver ce qu'elle cachait."
 date: 2026-03-16 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

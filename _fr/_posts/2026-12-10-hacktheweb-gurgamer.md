@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026 : GurGamer (Web, Command Injection)"
+description: "Un probe réseau qui concatène l'hôte dans une commande shell."
 date: 2026-12-10 16:10:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

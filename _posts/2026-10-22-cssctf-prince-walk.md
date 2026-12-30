@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026: prince_walk (Reverse)"
+description: "A state-dependent VM reimplemented to decrypt the hidden message."
 date: 2026-10-22 11:00:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

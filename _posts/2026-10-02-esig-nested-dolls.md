@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: Nested Dolls"
+description: "A bytecode VM hiding an XTEA check, reversed opcode by opcode."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

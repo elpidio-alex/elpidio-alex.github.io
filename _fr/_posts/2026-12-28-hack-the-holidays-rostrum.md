@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026 : Rostrum (Web, Stored XSS)"
+description: "Une proposition de conférence piégée, lue par le comité de programme."
 date: 2026-12-28 21:20:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

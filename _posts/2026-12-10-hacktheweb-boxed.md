@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026: Boxed (Web, SQLi)"
+description: "A numeric UNION injection reaching a hidden internal_skus table."
 date: 2026-12-10 16:40:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : cine-noctambule (JS obfusqué + endpoint caché)"
+description: "Un JavaScript obfusqué, un endpoint caché et un faux flag pour les joueurs pressés."
 date: 2026-11-30 12:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

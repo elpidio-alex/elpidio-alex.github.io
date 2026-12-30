@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: Crypto warm-up"
+description: "Nested Base64 is encoding, not encryption."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

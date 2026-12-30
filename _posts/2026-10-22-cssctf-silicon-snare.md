@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026: Silicon Snare (Reverse)"
+description: "A logic-gate schematic solved with a SAT solver."
 date: 2026-10-22 11:45:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

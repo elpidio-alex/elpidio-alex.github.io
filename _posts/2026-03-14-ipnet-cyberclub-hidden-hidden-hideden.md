@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: hidden hidden hideden (Steganography)"
+description: "A flag in two parts: one in a JPEG's metadata, the other hidden with steghide."
 date: 2026-03-14 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

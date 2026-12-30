@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Good Luck (OSINT clavier + brute-force steghide)"
+description: "La photo d'un clavier rétroéclairé révèle l'alphabet d'un mot de passe. Non résolu : brute-force arrêté avant la fin."
 date: 2026-11-30 13:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

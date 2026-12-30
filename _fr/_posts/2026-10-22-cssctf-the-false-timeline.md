@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026 : The False Timeline (Forensics)"
+description: "Les journaux accusent la mauvaise personne, et il faut reconstruire la vraie chronologie."
 date: 2026-10-22 14:15:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

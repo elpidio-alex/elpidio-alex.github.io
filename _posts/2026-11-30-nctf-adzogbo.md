@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: adzogbo (Active Directory boot2root)"
+description: "An Active Directory domain attacked one weak password after another. Unsolved: the last account held out."
 date: 2026-11-30 13:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

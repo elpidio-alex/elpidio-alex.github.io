@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Tangent (Web, Stored XSS)"
+description: "DOMPurify does its job, then the moderation view undoes it."
 date: 2026-12-28 21:50:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

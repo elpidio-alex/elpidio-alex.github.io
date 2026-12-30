@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026: Maintenance Log (Pwn)"
+description: "An off-by-one on the saved RBP turned into a stack pivot."
 date: 2026-10-22 11:30:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "CSSCTF 2026 : Silicon Snare (Reverse)"
+description: "Un schéma de portes logiques résolu avec un solveur SAT."
 date: 2026-10-22 11:45:00 +0000
 categories: [Writeups, CSSCTF 2026]
 hidden: true

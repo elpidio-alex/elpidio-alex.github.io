@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : A Mail To You (Stéganographie)"
+description: "Un courriel qui ressemble à un spam cache un message : spammimic le décode."
 date: 2026-03-10 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

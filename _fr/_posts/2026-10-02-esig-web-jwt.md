@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026 : web-jwt"
+description: "Casser un secret HS256 faible avec hashcat, puis forger un token admin."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

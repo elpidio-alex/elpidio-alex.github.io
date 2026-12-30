@@ -27,8 +27,6 @@
       </li>
       <!-- the real tabs -->
       {% for tab in site.tabs %}
-        {% comment %} The Writeups page stays reachable at /writeups/ but is hidden from the sidebar. {% endcomment %}
-        {% if tab.url == '/writeups/' %}{% continue %}{% endif %}
         <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
           <a href="{{ tab.url | relative_url }}" class="nav-link">
             <i class="fa-fw {{ tab.icon }}"></i>

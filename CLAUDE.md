@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current state
 
+Internal notes are local only: `PROJECT_STATUS.md` is git-ignored since 30 December 2026.
+
 `PROJECT_STATUS.md` at the repository root records where the blog stands right now: what is published, the
 site configuration decisions already made, and the content still pending. Read it first, and update it
 whenever the site's state changes.
@@ -39,7 +41,7 @@ On Windows, html-proofer aborts with `Could not open library 'libcurl'` unless a
 
 This is a Jekyll site based on the Chirpy starter. Layouts, styles, scripts, and most includes come from the `jekyll-theme-chirpy` gem, not from this repository. To find them, run `bundle info jekyll-theme-chirpy`. To override a theme file, copy it to the same relative path here.
 
-- **Theme override:** `_includes/sidebar.html` is a full copy of the theme's sidebar with two changes: the email link is a plain `mailto:` instead of obfuscated JavaScript, and the tab loop skips the `/writeups/` tab so that page stays reachable by URL but is hidden from the sidebar navigation. Compare it with the gem's version when upgrading the theme.
+- **Theme override:** `_includes/sidebar.html` is a full copy of the theme's sidebar with one change: the email link is a plain `mailto:` instead of obfuscated JavaScript. Compare it with the gem's version when upgrading the theme.
 - **Service worker:** `assets/js/dist/sw.min.js` overrides the theme's cache-first worker with a network-first one, so a new post shows at once and visited pages stay readable offline. The folder is git-ignored: stage that file with `git add -f`.
 - **Categories page:** `_layouts/categories.html` overrides the theme so that the categories declared in `_data/categories.yml` appear even without posts. Empty ones are shown as plain text because `jekyll-archives` only creates pages for categories that have posts.
 - **Category pages:** `_layouts/category.html` overrides the theme so that the Writeups category lists one folder per event (the second category of each write-up) instead of the write-ups themselves. Declare each new event in `_data/categories.yml` and `_data/categories_fr.yml`.

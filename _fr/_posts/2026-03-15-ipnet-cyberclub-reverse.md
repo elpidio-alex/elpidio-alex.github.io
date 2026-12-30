@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : reverse (Stéganographie)"
+description: "Un fichier texte contient le hexdump d'un fichier audio, et l'audio contient du morse."
 date: 2026-03-15 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

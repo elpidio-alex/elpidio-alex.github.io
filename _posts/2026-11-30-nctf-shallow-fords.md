@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Shallow Fords (smooth-order Diffie-Hellman, Pohlig-Hellman)"
+description: "A Diffie-Hellman whose order factors too well: Pohlig-Hellman recovers the secret."
 date: 2026-11-30 13:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

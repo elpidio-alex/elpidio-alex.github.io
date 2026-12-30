@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : agb3tikor (Stéganographie)"
+description: "Un motif répété qui cache un relief : résoudre un stéréogramme avec StegSolve."
 date: 2026-03-15 12:20:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

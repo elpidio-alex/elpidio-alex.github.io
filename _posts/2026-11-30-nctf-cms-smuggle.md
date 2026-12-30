@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: cms-smuggle (internal-render cache poisoning)"
+description: "Having the server render a forbidden page itself, caching it, then reading it back."
 date: 2026-11-30 12:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

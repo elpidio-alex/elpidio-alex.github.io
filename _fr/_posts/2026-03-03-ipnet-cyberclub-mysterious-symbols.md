@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : Mysterious symbols (Stéganographie)"
+description: "Un QR code qui donne un faux flag, une image cachée derrière, et des symboles Wingdings à déchiffrer."
 date: 2026-03-03 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Clearclaim (Web, XXE via XInclude)"
+description: "Classic XXE is blocked, but XInclude was forgotten."
 date: 2026-12-28 21:30:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

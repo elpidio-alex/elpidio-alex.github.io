@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: Transfers Desk"
+description: "IDOR plus a race condition on a dual-approval endpoint."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

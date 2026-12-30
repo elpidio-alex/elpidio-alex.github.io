@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : bridged-deser (pont SSRF + désérialisation non sécurisée)"
+description: "Un endpoint public sert de pont vers un RPC interne, qui désérialise sans se méfier."
 date: 2026-11-30 11:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

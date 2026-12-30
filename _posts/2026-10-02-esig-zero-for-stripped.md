@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: Z3r0 for Str1pp&d"
+description: "A flag sitting in a stripped binary's strings."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

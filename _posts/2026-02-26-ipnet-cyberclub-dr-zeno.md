@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: Dr Zeno (Steganography)"
+description: "Building a custom wordlist with crunch from a hint, then cracking the steghide passphrase."
 date: 2026-02-26 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

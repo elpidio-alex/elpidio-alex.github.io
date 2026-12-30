@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Be (dépôt .git exposé)"
+description: "Un dossier .git oublié en production : tout l'historique, et ses secrets supprimés, se télécharge."
 date: 2026-11-30 09:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

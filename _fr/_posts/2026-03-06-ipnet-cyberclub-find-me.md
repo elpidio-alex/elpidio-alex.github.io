@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : Find Me (Stéganographie)"
+description: "Un PDF qui est en réalité un PNG, et un QR code lu en ligne de commande avec zbarimg."
 date: 2026-03-06 12:00:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

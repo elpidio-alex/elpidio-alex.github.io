@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub: agb3tikor (Steganography)"
+description: "A repeating pattern that hides a relief: solving a stereogram with StegSolve."
 date: 2026-03-15 12:20:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

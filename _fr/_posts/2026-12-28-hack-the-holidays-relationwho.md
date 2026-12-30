@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026 : RelationWho (Web, Type Juggling PHP)"
+description: "Une page de connexion contournée en envoyant autre chose qu'une chaîne comme mot de passe."
 date: 2026-12-28 20:20:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

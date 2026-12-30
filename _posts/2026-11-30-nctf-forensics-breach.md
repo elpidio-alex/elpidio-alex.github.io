@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Breach Investigation (network forensics)"
+description: "Tracing an infection through a network capture, from the downloaded script to the exfiltrated data."
 date: 2026-11-30 09:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

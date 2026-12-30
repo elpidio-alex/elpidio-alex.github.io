@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026: Crypto AES"
+description: "An AES key derived from the MD5 of a dictionary word, in ECB mode."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true

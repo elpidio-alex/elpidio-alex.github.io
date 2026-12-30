@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : BiblioTech (XXE)"
+description: "Une application de bibliothèque qui accepte du XML : lire des fichiers du serveur avec une XXE."
 date: 2026-11-30 09:30:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

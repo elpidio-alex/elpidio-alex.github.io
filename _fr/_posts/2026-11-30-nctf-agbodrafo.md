@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Agbodrafo (SQLi + RCE pickle)"
+description: "Devenir admin par injection SQL, puis exécuter du code par une désérialisation pickle."
 date: 2026-11-30 10:50:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

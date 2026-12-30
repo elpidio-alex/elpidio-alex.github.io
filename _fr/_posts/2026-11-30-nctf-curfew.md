@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : curfew (JWT non vérifié + SQLi + LFI)"
+description: "Un JWT dont la signature n'est pas vérifiée, une injection SQL et une LFI, enchaînés jusqu'au flag."
 date: 2026-11-30 11:30:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

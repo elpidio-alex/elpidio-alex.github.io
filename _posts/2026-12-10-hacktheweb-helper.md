@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026: Helper (Web, IDOR)"
+description: "A legacy API v1 that skips the authorization check the v2 enforces."
 date: 2026-12-10 16:50:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

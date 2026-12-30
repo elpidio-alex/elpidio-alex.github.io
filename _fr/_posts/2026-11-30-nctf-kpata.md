@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : Kpata (attaque de Manger sur RSA-OAEP)"
+description: "Un seul bit de fuite suffit à déchiffrer du RSA-OAEP sans la clé : l'attaque de Manger."
 date: 2026-11-30 11:10:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: koutammakou (Zip Slip to template overwrite to SSTI/RCE)"
+description: "A booby-trapped ZIP archive overwrites a template, and the template runs code."
 date: 2026-11-30 09:20:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

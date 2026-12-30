@@ -1,5 +1,6 @@
 ---
 title: "IPNET Cyberclub : simple_stegano_practice (Stéganographie)"
+description: "La passphrase steghide était dans le champ commentaire des métadonnées de l'image."
 date: 2026-03-14 12:10:00 +0000
 categories: [Writeups, IPNET Cyberclub]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Menace Comics (Web, SQL Injection)"
+description: "A pagination parameter that returns the result of any SQLite subquery."
 date: 2026-12-28 20:00:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

@@ -1,5 +1,6 @@
 ---
 title: "Hack The Holidays CTF 2026: Rosterly (Web, Java Deserialization)"
+description: "A cookie holding an unsigned Java object, where changing the email is enough."
 date: 2026-12-28 21:40:00 +0000
 categories: [Writeups, Hack The Holidays CTF 2026]
 hidden: true

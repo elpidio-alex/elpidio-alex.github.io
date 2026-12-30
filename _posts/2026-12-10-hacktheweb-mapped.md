@@ -1,5 +1,6 @@
 ---
 title: "HackTheWeb CTF 2026: Mapped (Web, GraphQL)"
+description: "Introspection reveals an internal query leaking a deploy token."
 date: 2026-12-10 16:30:00 +0000
 categories: [Writeups, HackTheWeb CTF 2026]
 hidden: true

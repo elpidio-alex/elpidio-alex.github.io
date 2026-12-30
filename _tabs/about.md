@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About
+description: "Who is Elpidio Alexis AMOUSSOU? Cybersecurity student at IPNet in Lomé, Togo, captain of the CTF team Chibrax2000, and author of LockFile and SecureNav."
 icon: fas fa-info-circle
 order: 7
 ---

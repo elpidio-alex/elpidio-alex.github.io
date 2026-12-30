@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Lockstep (SSRF to Redis to admin session)"
+description: "A URL preview turned into an SSRF to read an admin session in Redis."
 date: 2026-11-30 14:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

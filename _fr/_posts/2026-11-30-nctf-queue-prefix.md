@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026 : queue-prefix (escalade de rôle cloud)"
+description: "Un préfixe public, un identifiant qui fuit, puis une escalade de rôle dans un stockage de type S3."
 date: 2026-11-30 12:40:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

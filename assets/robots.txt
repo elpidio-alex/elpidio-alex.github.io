@@ -1,0 +1,10 @@
+---
+permalink: /robots.txt
+# Same as the theme's file, plus the sitemap of the French site
+---
+
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/fr/sitemap.xml' | absolute_url }}

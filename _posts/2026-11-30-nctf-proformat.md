@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Proformat (SSRF/LFI via wkhtmltopdf)"
+description: "A PDF invoice generator renders the user's HTML: reading server files through wkhtmltopdf."
 date: 2026-11-30 10:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

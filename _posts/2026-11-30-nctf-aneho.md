@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Aneho (WAF bypass SQLi + restricted pickle RCE)"
+description: "Bypassing a WAF by changing letter case, then getting past a so-called restricted pickle."
 date: 2026-11-30 11:00:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

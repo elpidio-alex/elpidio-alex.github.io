@@ -1,5 +1,6 @@
 ---
 title: "NCTF 2026: Nexora (LFI via profile-photo path)"
+description: "The server fetches the profile picture from a path: just give it the path of the flag."
 date: 2026-11-30 10:20:00 +0000
 categories: [Writeups, NCTF 2026]
 hidden: true

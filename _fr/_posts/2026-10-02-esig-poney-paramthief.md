@@ -1,5 +1,6 @@
 ---
 title: "ESIG Tech Arena CTF 2026 : P0n3y_P4r4mThi3f"
+description: "Un fichier .bak exposé révélant un callback JSONP codé en dur."
 date: 2026-10-02 12:00:00 +0000
 categories: [Writeups, ESIG Tech Arena CTF 2026]
 hidden: true
