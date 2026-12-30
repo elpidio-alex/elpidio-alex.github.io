@@ -47,7 +47,9 @@
   (function () {
     var old = '/www.elpidio.site/';
     if (location.pathname.indexOf(old) === 0) {
-      location.replace('/' + location.pathname.slice(old.length) + location.search + location.hash);
+      /* Leading slashes are dropped: '//host' would send the visitor to another site. */
+      var rest = location.pathname.slice(old.length).replace(/^[\/\\]+/, '');
+      location.replace('/' + rest + location.search + location.hash);
     }
   })();
 </script>

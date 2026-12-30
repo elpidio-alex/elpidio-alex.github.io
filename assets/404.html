@@ -1,0 +1,53 @@
+---
+layout: page
+title: "404"
+permalink: /404.html
+---
+
+<!-- GitHub Pages serves this single page for the whole site: the script keeps the visitor's language. -->
+<div class="not-found text-center">
+  <div data-lang="en" lang="en">
+    <p class="lead">This page does not exist, or it has moved.</p>
+    <pre class="not-found-term"><span>$</span> cat <b class="not-found-path">page</b>
+cat: No such file or directory</pre>
+    <p>No flag here. The rest of the blog is one click away:</p>
+    <p>
+      <a class="btn btn-primary" href="/">Back to the blog</a>
+      <a class="btn btn-outline-primary" href="/archives/">All posts</a>
+    </p>
+  </div>
+  <div data-lang="fr" lang="fr">
+    <p class="lead">Cette page n'existe pas, ou elle a changé d'adresse.</p>
+    <pre class="not-found-term"><span>$</span> cat <b class="not-found-path">page</b>
+cat: Aucun fichier ou dossier de ce nom</pre>
+    <p>Pas de flag ici. Le reste du blog est à un clic :</p>
+    <p>
+      <a class="btn btn-primary" href="/fr/">Retour au blog</a>
+      <a class="btn btn-outline-primary" href="/fr/archives/">Tous les articles</a>
+    </p>
+  </div>
+</div>
+
+<style>
+  .not-found { padding: 1rem 0 3rem; }
+  .not-found .btn { margin: .25rem; }
+  .not-found-term {
+    display: inline-block; max-width: 100%; margin: 1rem auto; padding: 1rem 1.25rem; text-align: left;
+    white-space: pre-wrap; overflow-wrap: anywhere; color: #e7eaf0; background: #1a1d27; border-radius: 10px;
+  }
+  .not-found-term span { color: #5fd99a; }
+  .not-found-term b { font-weight: 400; color: #6cb0ff; }
+</style>
+
+<script>
+  (function () {
+    var path = location.pathname;
+    var french = path.indexOf('/fr/') === 0 || path === '/fr';
+    var other = document.querySelector('.not-found [data-lang="' + (french ? 'en' : 'fr') + '"]');
+    if (other) { other.hidden = true; }
+    /* textContent, never innerHTML: the address comes from the visitor. */
+    document.querySelectorAll('.not-found-path').forEach(function (el) {
+      el.textContent = path.length > 80 ? path.slice(0, 80) + '...' : path;
+    });
+  })();
+</script>
