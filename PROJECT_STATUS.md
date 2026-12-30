@@ -102,8 +102,8 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   not published. The certificate is in the Achievements gallery, and the Cyber Battle recap links back to this article.
 
 - **Oozons trainings** : two community articles (EN + FR), category `[Achievements, Community]` / `[Réalisations, Communauté]`:
-  `2026-08-15-oozons-avedji-2026.md` (Lycée Avédji, week one with teachers, week two with students, dated from the certificate
-  ceremony) and `2026-08-28-pykids-pycon-togo-2026.md` (PyKids workshop at PyCon Togo). Both are in the "Community & Leadership"
+  `2026-08-10-oozons-avedji-2026.md` (Lycée Avédji, week one with teachers, week two with students, dated
+  10 August at the user's request, with a note about the 15 August ceremony) and `2026-08-28-pykids-pycon-togo-2026.md` (PyKids workshop at PyCon Togo). Both are in the "Community & Leadership"
   table of the Achievements pages. By the user's choice faces are shown but every participant's name is blurred; phone numbers
   are cropped out of the posters. Images in `assets/img/posts/oozons-avedji-2026/` and `assets/img/posts/pykids-pycon-togo-2026/`.
 
@@ -155,6 +155,8 @@ output that appear in the write-ups; never add invented output lines to them.
 - **Writeups page:** `_tabs/writeups.md` (and French) lists write-ups by filter. Sections: Hack The Holidays (tag `hacktheholidays`, badge `HTH`), HackTheWeb
   (tag `hacktheweb`), NCTF 2026 (tag `nctf`, badge `NCTF`), IPNET Cyberclub (tag `ipnet-cyberclub`), CSSCTF
   (tag `cssctf`), ESIG Tech Arena (tag `esig-tech-arena`, badge `ESIG`), IPNET CYBER BATTLE 2026 (tag `ipnet-cyber-battle`), then all write-ups.
+- **Categories page order:** the order of `_data/categories.yml` and `_data/categories_fr.yml`, identical in both languages
+  (Achievements, Projects, Writeups), by the user's choice. No Certifications category for now.
 - **Certifications:** no posts, by the user's choice. They are a gallery on the Achievements pages, built by
   `_includes/certifications.html` from `_data/certifications.yml`, with images in
   `assets/img/certifications/`. To add one, drop the image there and add an entry to the data file.
