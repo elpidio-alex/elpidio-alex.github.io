@@ -7,7 +7,7 @@ order: 7
 
 <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:flex-start;margin-bottom:2rem;">
   <div style="flex:1 1 220px;max-width:300px;">
-    <img src="/assets/img/about-portrait.jpg" alt="Portrait d'Elpidio Alexis AMOUSSOU" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;">
+    <img src="/assets/img/about-photo.jpg" alt="Portrait d'Elpidio Alexis AMOUSSOU" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;">
   </div>
   <div style="flex:2 1 280px;">
     <p style="font-size:2.3rem;line-height:1.2;margin:0 0 1rem;">AMOUSSOU Elpidio Alexis</p>

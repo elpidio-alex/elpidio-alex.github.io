@@ -157,7 +157,7 @@ output that appear in the write-ups; never add invented output lines to them.
 - **Write-ups by event:** the Writeups category page lists one folder per event, and each folder lists its
   write-ups (`_layouts/category.html`, second category of each write-up).
 - **About page:** rewritten 30 December 2026 from the user's answers, modelled on a layout they chose. The portrait
-  is `assets/img/about-portrait.jpg`, sent by the user.
+  is `assets/img/about-photo.jpg`, sent by the user.
 - **Mentions of AI assistance:** removed from the posts on 30 December 2026 at the user's request; only the Cyber Battle
   anecdote remains. Do not add new ones.
 - **Home page:** three projects on top (LockFile, SecureNav, TogoAI), then the posts. Pinned posts, by the user's choice:
