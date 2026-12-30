@@ -169,7 +169,7 @@ api_key = os.environ["API_KEY"]
 
 ### How I Had Prepared
 
-I had revised for this round with Claude. We went through 25 vulnerabilities in total. For each one, I learned how to recognize it in code and how to patch it: IDOR, SSRF, CSRF, SQL injection, command injection, RCE, buffer and integer overflows, reflected and stored XSS, and others.
+I had revised for this round. I went through 25 vulnerabilities in total. For each one, I learned how to recognize it in code and how to patch it: IDOR, SSRF, CSRF, SQL injection, command injection, RCE, buffer and integer overflows, reflected and stored XSS, and others.
 
 Hard-coded credentials were not among the ones I had studied. But before the round, I also asked Claude to build me a small interactive game in a single HTML file, with code review simulations in many languages. It included hard-coded credentials on its own, without my asking. That is exactly the one that came up in the round.
 

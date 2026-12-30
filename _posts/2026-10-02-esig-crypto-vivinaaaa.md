@@ -83,7 +83,7 @@ c2 = pow(m2, 3, N)
 
 Translation: the flag (`m1`, converted into a big number via `bytes_to_long`) is encrypted normally into `c1`. Then a SECOND message `m2` is built, which is a linear variant of `m1` (`m2 = 2*m1 + b`), and it is ALSO encrypted with the same public key, giving `c2`. And the parameters `a` and `b` are given in clear in `output.txt`.
 
-This is exactly the scheme that is vulnerable to the **Franklin-Reiter related message attack (I did not know it, a big thank you to Claude)**.
+This is exactly the scheme that is vulnerable to the **Franklin-Reiter related message attack (I did not know it before)**.
 
 ## A few reflexes before coding
 
@@ -135,7 +135,7 @@ And besides, it is crypto, so it is maths. Anyway, I like maths, so off we go.
 
 ## Implementation
 
-I asked Claude to code the polynomial GCD by hand, because sympy crashes right away as soon as the modulus `N` is not prime (it absolutely wants a finite field `GF(N)` and complains that `N` is not prime, which is logical, it is a product `p*q`, so not prime by definition).
+The polynomial GCD has to be coded by hand, because sympy crashes right away as soon as the modulus `N` is not prime (it absolutely wants a finite field `GF(N)` and complains that `N` is not prime, which is logical, it is a product `p*q`, so not prime by definition).
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849
@@ -170,7 +170,7 @@ f2 = [coef_x0, coef_x1, coef_x2, coef_x3]  # (a*x+b)^3 - c2
 
 Then Euclid, with the modular inverse of the leading coefficient at each division:
 
-We use nano to create a `solve.py` file in which we put this full Claude script:
+We use nano to create a `solve.py` file in which we put this full script:
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849

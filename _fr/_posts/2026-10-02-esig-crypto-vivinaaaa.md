@@ -83,7 +83,7 @@ c2 = pow(m2, 3, N)
 
 Traduction : le flag (`m1`, converti en grand nombre via `bytes_to_long`) est chiffré normalement en `c1`. Puis on fabrique un DEUXIÈME message `m2`, qui est une variante linéaire de `m1` (`m2 = 2*m1 + b`), et on le chiffre AUSSI avec la même clé publique, ce qui donne `c2`. Et les paramètres `a` et `b` sont donnés en clair dans `output.txt`.
 
-C'est exactement le schéma vulnérable à la **Franklin-Reiter related message attack(je ne le connaissais pas, un grand merci à claude)**
+C'est exactement le schéma vulnérable à la **Franklin-Reiter related message attack (je ne la connaissais pas avant)**
 
 ## Petits réflexes avant de coder
 
@@ -135,7 +135,7 @@ Et puis quoi encore, c'est de la crypto; donc des Maths, De toute façon, moi j'
 
 ## Implémentation
 
-J'ai demandé à Claude de coder le PGCD polynomial à la main, parce que sympy plante direct dès que le module `N` n'est pas premier (il veut absolument un corps fini `GF(N)` et gueule que `N` n'est pas premier logique, c'est un produit `p*q`, donc pas premier par définition).
+Il faut coder le PGCD polynomial à la main, parce que sympy plante direct dès que le module `N` n'est pas premier (il veut absolument un corps fini `GF(N)` et gueule que `N` n'est pas premier logique, c'est un produit `p*q`, donc pas premier par définition).
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849
@@ -170,7 +170,7 @@ f2 = [coef_x0, coef_x1, coef_x2, coef_x3]  # (a*x+b)^3 - c2
 
 Ensuite l'Euclide, avec l'inverse modulaire du coefficient dominant à chaque division :
 
-On va donc utiliser nano pour créer un fichier `solve.py` dans lequel on va mettre ce script full claude 
+On va donc utiliser nano pour créer un fichier `solve.py` dans lequel on va mettre ce script complet 
 
 ```python
 N  = 59130005592762171187520846049241390153288347975127060027981623728490121953152119868446064043724150988452389223193232473410101052364074641254937642576344162349673250280286277167493494624913638821916863138575842705418258825663440993381262855746158151005516188862433540374184511422941798821091523501443289177849

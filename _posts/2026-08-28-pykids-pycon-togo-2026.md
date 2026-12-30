@@ -48,7 +48,7 @@ Scratch was another story. I had never used it. Never. I did not even know what 
 > Scratch is a visual programming language designed for children. You do not type code: you snap colored blocks together, like a puzzle, to make characters move and talk.
 {: .prompt-info }
 
-So at midnight, the day before, I got to work. I found a YouTube video almost three hours long and watched it at 2.5x speed. I tried a few small things. I decided what I would do with the children. Then I generated the slides with Claude, and off we went.
+So at midnight, the day before, I got to work. I found a YouTube video almost three hours long and watched it at 2.5x speed. I tried a few small things. I decided what I would do with the children. Then I prepared the slides, and off we went.
 
 ## The First Bug of the Day: An HDMI Cable
 

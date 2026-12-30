@@ -33,7 +33,7 @@ That was on 15 November 2026. On the 28th, his platform was online.
 | **Form** | Installable web app, on Android and iPhone |
 | **Site** | React, TypeScript, Vite, Tailwind CSS |
 | **Data and video** | Supabase and LiveKit |
-| **Built by** | AMOUSSOU Elpidio Alexis, with the assistance of the Claude AI |
+| **Built by** | AMOUSSOU Elpidio Alexis |
 | **Address** | [me-bio-school.pages.dev](https://me-bio-school.pages.dev) (in French) |
 {: .wrap-table }
 

@@ -137,7 +137,7 @@ So an attacker did not need to break AES. Making the encryption fail was enough.
 
 ## Version 2: starting again from the keys
 
-I rewrote the protocol. All of the code, from version 1 to version 2.1, was written with the assistance of Claude, an AI.
+I rewrote the protocol.
 
 ![SecureNav 2.1 architecture: web page, Chrome extension, proxy that only sees encrypted frames, Python middleware and API](/assets/img/posts/securenav/architecture-en.svg){: .shadow .rounded-10 }
 _The current architecture_

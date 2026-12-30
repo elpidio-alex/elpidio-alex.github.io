@@ -301,7 +301,7 @@ On a vu que le binaire ne contient **pas directement** l'algorithme de validatio
 
 Donc pour comprendre la vraie logique de vérification du flag, il faut d'abord récupérer **exactement les mêmes octets bruts** que ceux que le programme copie et déchiffre lui-même (le `rep movs QWORD` de `0x11f1`, qui copie `0x22c` octets depuis l'adresse `0x4020` de `.data`). 
 
-On va donc extraire le blob chiffré avec un script python donné par **`claude` :**
+On va donc extraire le blob chiffré avec un script Python :
 
 ```bash
 python3 -c "
@@ -331,7 +331,7 @@ On reproduit en Python exactement la boucle LCG vue dans le désassemblage (lign
 - Seed initial = `TracerPid XOR 0xdeadc0de`. Comme on n'a pas de débogueur attaché, `TracerPid = 0`, donc seed = `0xdeadc0de`.
 - Pour chaque octet : `seed = seed * 0x41c64e6d + 0x3039` (mod 2³²), puis on XOR l'octet avec `(seed >> 16) & 0xFF`.
 
-Pour ce faire, on va exécuter 2 scripts python, **`extract.py`** et **`decrypt.py`** donné par claude:
+Pour ce faire, on va exécuter 2 scripts python, **`extract.py`** et **`decrypt.py`** :
 
 ### Script 1 : extraction du blob chiffré (556 octets)
 
@@ -591,7 +591,7 @@ Voici la sortie de cette commande :
 Avec ces 15 règles, on a de quoi désassembler entièrement le bytecode déchiffré et reconstruire l'algorithme.
 
 Maintenant on va désassembler `bytecode_dec.bin` avec ces règles précises
-Claude va nous donner le script python qui va nous permettre de le faire 
+Ce script Python va nous permettre de le faire : 
 
 ```python
 import struct
@@ -881,7 +881,7 @@ On lit directement du désassemblage les deux éléments dont on a besoin :
 
 **La clé** (générée par le LCG, seed = `0x1badb002`) :
 
-On va utiliser un petit script généré par claude
+On va utiliser un petit script :
 
 ```bash
 python3 -c "
@@ -913,7 +913,7 @@ Maintenant, on va inverser XTEA pour retrouver le flag
 
 L'algorithme observé fait : `ciphertext = XTEA_encrypt(plaintext_input, key)`. Pour retrouver le flag, il suffit de **déchiffrer** la table cible avec la même clé.
 
-Donc au final, pour avoir le flag, on va exécuter ce script final donné par claude 
+Donc au final, pour avoir le flag, on va exécuter ce script final : 
 
 ```python
 import struct

@@ -169,7 +169,7 @@ api_key = os.environ["API_KEY"]
 
 ### Comment je m'étais préparé
 
-J'avais révisé cette épreuve avec Claude. On a vu 25 vulnérabilités au total. Pour chacune, j'ai appris à la reconnaître dans le code et à la corriger : IDOR, SSRF, CSRF, injection SQL, injection de commandes, RCE, buffer et integer overflows, XSS réfléchi et stocké, et d'autres encore.
+J'avais révisé cette épreuve. J'ai vu 25 vulnérabilités au total. Pour chacune, j'ai appris à la reconnaître dans le code et à la corriger : IDOR, SSRF, CSRF, injection SQL, injection de commandes, RCE, buffer et integer overflows, XSS réfléchi et stocké, et d'autres encore.
 
 Le hard-coded credentials ne faisait pas partie de celles que j'avais apprises. Mais avant l'épreuve, j'avais aussi demandé à Claude de me créer un petit jeu interactif dans un seul fichier HTML, avec des simulations de code review dans plein de langages. Il y avait inséré du hard-coded credentials de lui-même, sans que je le demande. Et c'est exactement ce qui est tombé.
 

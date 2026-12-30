@@ -33,7 +33,7 @@ C'était le 15 novembre 2026. Le 28, sa plateforme était en ligne.
 | **Forme** | Application web installable, sur Android et iPhone |
 | **Site** | React, TypeScript, Vite, Tailwind CSS |
 | **Données et vidéo** | Supabase et LiveKit |
-| **Réalisation** | AMOUSSOU Elpidio Alexis, avec l'assistance de l'IA Claude |
+| **Réalisation** | AMOUSSOU Elpidio Alexis |
 | **Adresse** | [me-bio-school.pages.dev](https://me-bio-school.pages.dev) |
 {: .wrap-table }
 

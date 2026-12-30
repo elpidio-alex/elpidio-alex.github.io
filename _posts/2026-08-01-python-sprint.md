@@ -27,7 +27,7 @@ I even announced it on LinkedIn: a Python sprint, five applications, fifteen day
 | **Type** | Desktop applications in Python, with Tkinter |
 | **Context** | CSC 242, Algorithms and Structured Programming with Python II, first year at IPNet Institute of Technology |
 | **Supervisor** | Mr. SHABAN |
-| **Work** | Solo, with the assistance of the Claude AI |
+| **Work** | Individual project |
 | **Period** | 8 July to 1 August 2026 |
 | **Grade** | 18/20 at the presentation |
 | **Tests** | 51 automated tests, added in December |
@@ -230,7 +230,7 @@ The applications opened, the menus responded, the grade was good. The story coul
 
 ## Five Months Later, the Autopsy
 
-In December, before writing this article, I had all the code reviewed with Claude's help, checking every promise made in the README files. The result: **all five projects had at least one bug that broke an advertised feature, or the installation itself.**
+In December, before writing this article, I had all the code reviewed, checking every promise made in the README files. The result: **all five projects had at least one bug that broke an advertised feature, or the installation itself.**
 
 | Project | What was advertised | What actually happened |
 |:---|:---|:---|

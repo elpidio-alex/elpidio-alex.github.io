@@ -27,7 +27,7 @@ Je l'ai même annoncé sur LinkedIn : un sprint Python, cinq applications, quinz
 | **Type** | Applications de bureau en Python, avec Tkinter |
 | **Cadre** | CSC 242, Algorithmes et Programmation Structurée avec Python II, première année (L1) à IPNet Institute of Technology |
 | **Encadrement** | M. SHABAN |
-| **Réalisation** | Seul, avec l'assistance de l'IA Claude |
+| **Réalisation** | Projet individuel |
 | **Période** | Du 8 juillet au 1er août 2026 |
 | **Note** | 18/20 à la présentation |
 | **Tests** | 51 tests automatisés, ajoutés en décembre |
@@ -230,7 +230,7 @@ Les applications s'ouvraient, les menus répondaient, la note était bonne. L'hi
 
 ## Cinq mois plus tard, l'autopsie
 
-En décembre, avant d'écrire cet article, j'ai fait relire tout le code avec l'aide de Claude, dans l'idée de vérifier chaque promesse des README. Résultat : **les cinq projets avaient au moins un bug qui cassait une fonction annoncée, ou l'installation elle-même.**
+En décembre, avant d'écrire cet article, j'ai fait relire tout le code, dans l'idée de vérifier chaque promesse des README. Résultat : **les cinq projets avaient au moins un bug qui cassait une fonction annoncée, ou l'installation elle-même.**
 
 | Projet | Ce qui était annoncé | Ce qui se passait vraiment |
 |:---|:---|:---|

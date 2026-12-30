@@ -48,7 +48,7 @@ Scratch, c'était autre chose. Je ne l'avais jamais utilisé. Jamais. Je ne sava
 > Scratch est un langage de programmation visuel, pensé pour les enfants. On n'écrit pas de code : on emboîte des blocs de couleur, comme un puzzle, pour faire bouger et parler des personnages.
 {: .prompt-info }
 
-Alors, la veille à minuit, je m'y suis mis. J'ai trouvé une vidéo YouTube de presque trois heures, et je l'ai regardée en vitesse x2,5. J'ai testé des petits trucs. J'ai choisi ce que j'allais faire avec les enfants. Puis j'ai généré le PowerPoint avec Claude, et on y est allés.
+Alors, la veille à minuit, je m'y suis mis. J'ai trouvé une vidéo YouTube de presque trois heures, et je l'ai regardée en vitesse x2,5. J'ai testé des petits trucs. J'ai choisi ce que j'allais faire avec les enfants. Puis j'ai préparé le PowerPoint, et on y est allés.
 
 ## Le premier bug de la journée : un câble HDMI
 

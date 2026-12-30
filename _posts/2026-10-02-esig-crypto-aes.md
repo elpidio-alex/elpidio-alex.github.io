@@ -28,9 +28,9 @@ We notice two files: `hint.txt` and `message.enc`. We read them with `cat`:
 ![The hint and the encrypted message](/assets/img/posts/esig-tech-arena-2026/esig-crypto-aes/image_51.png)
 {: .shadow .rounded-10 }
 
-The hint is very explicit, so I hand it to Claude to search for the password directly.
+The hint is very explicit, so we can search for the password directly.
 
-Claude gave us a command to filter rockyou:
+This command filters rockyou:
 
 ```bash
 grep -E '^foo[a-zA-Z]{5}$' /usr/share/wordlists/rockyou.txt

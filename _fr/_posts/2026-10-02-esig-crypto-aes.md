@@ -28,9 +28,9 @@ On remarque 2 fichiers : **`hint.txt`** et **`message.enc` ;** on va les lires a
 ![image.png](/assets/img/posts/esig-tech-arena-2026/esig-crypto-aes/image_51.png)
 {: .shadow .rounded-10 }
 
-Le hint est très explicatif, je vais le donner à claude pour qu'il fasse directement la recherche pour trouver le mot de passe 
+Le hint est très explicite, on peut donc rechercher directement le mot de passe 
 
-Claude nous a donné une commande pour filtrer rockyou:
+Cette commande permet de filtrer rockyou :
 
 ```bash
 grep -E '^foo[a-zA-Z]{5}$' /usr/share/wordlists/rockyou.txt

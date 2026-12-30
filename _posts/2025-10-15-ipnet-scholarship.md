@@ -26,6 +26,7 @@ Today I study cybersecurity at IPNet, a school I had not even heard of a few mon
 | **IPNet entrance exam** | 6th of 113 ranked, average of 16.16 |
 | **Final choice** | IPNet Institute of Technology, in cybersecurity |
 | **Scholarship** | 50% for the whole bachelor's degree |
+| **Position at IPNet** | Lab assistant, since October 2025 |
 {: .wrap-table }
 
 ## Top of the Class
@@ -96,6 +97,8 @@ It is not the most serious reason in the world. But it is the true one.
 ## What Came Next
 
 I knew nothing about it. I wrote my first lines of HTML that month, and for the first three months, cybersecurity was just a word on my enrolment form.
+
+The scholarship also opened another door. I signed a contract with IPNet's administration: since October 2025, I have worked there as a **lab assistant**. I help students understand their courses, complete their practical work and present it. I will be doing it for the three years of my degree.
 
 Then, in January 2026, I joined the IPNet cybersecurity club. Its president was Charles ASSIMTI, one of the two faces on the poster. In August, my team won the [IPNET CYBER BATTLE 2026](/posts/ipnet-cyber-battle-2026/).
 

@@ -26,6 +26,7 @@ Aujourd'hui, je fais de la cybersécurité à IPNet, une école que je ne connai
 | **Concours d'IPNet** | 6e sur 113 classés, 16,16 de moyenne |
 | **Choix final** | IPNet Institute of Technology, en cybersécurité |
 | **Bourse** | 50 % pendant toute la licence |
+| **Poste à IPNet** | Assistant de travaux pratiques, depuis octobre 2025 |
 {: .wrap-table }
 
 ## Premier de la classe
@@ -96,6 +97,8 @@ Ce n'est pas la raison la plus sérieuse du monde. Mais c'est la vraie.
 ## Et la suite
 
 Je n'y connaissais rien. J'ai écrit mes premières lignes de HTML ce mois-là, et pendant les trois premiers mois, la cybersécurité est restée un mot sur mon inscription.
+
+La bourse m'a aussi ouvert une autre porte. J'ai signé un contrat avec l'administration d'IPNet : depuis octobre 2025, j'y travaille comme **assistant de travaux pratiques**. J'aide les étudiants à comprendre leurs cours, à réaliser leurs TP et à les présenter. Je le ferai pendant mes trois années de licence.
 
 Puis, en janvier 2026, j'ai rejoint le club de cybersécurité d'IPNet. Son président, c'était Charles ASSIMTI, l'un des deux visages de l'affiche. En août, mon équipe gagnait l'[IPNET CYBER BATTLE 2026](/fr/posts/ipnet-cyber-battle-2026/).
 

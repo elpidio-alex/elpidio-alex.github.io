@@ -137,7 +137,7 @@ Un attaquant n'avait donc pas besoin de casser AES. Il lui suffisait de faire é
 
 ## La version 2 : tout reprendre par les clés
 
-J'ai réécrit le protocole. L'ensemble du code, de la version 1 à la version 2.1, a été écrit avec l'assistance de l'IA Claude.
+J'ai réécrit le protocole.
 
 ![Architecture de SecureNav 2.1 : page web, extension Chrome, proxy qui ne voit que des trames chiffrées, middleware Python et API](/assets/img/posts/securenav/architecture-fr.svg){: .shadow .rounded-10 }
 _L'architecture actuelle_
