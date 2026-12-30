@@ -53,10 +53,22 @@ Select a certificate to enlarge it.
 
 ### Community & Leadership
 
+#### Commitments
+
+| Role | Organization | Period |
+|:-----|:-------------|:-------|
+| **Ambassador** | FORGE4AFRICA | Since October 2026 |
+| **Volunteer** | IPDCP Togo (national personal data protection authority) | Since October 2026 |
+| **Volunteer, NASA Space Apps Challenge** | GEOSPACE TOGO | October to November 2026 |
+| **Programming Trainer** | [Oozons community](/posts/oozons-avedji-2026/) | Since July 2026 |
+| **Ambassador** | APSI-TG (Togo's association of information security professionals) | Since June 2026 |
+| **Security Lead** | TeCoX | Since January 2026 |
+| **Catechist** | Christ Ressuscité parish, Sagbado-Logoté | Since September 2021 |
+{: .wrap-table }
+
+#### Training Given
+
 | Training Given | Audience | Role | Date |
 |:---------------|:---------|:-----|:-----|
 | **[PyKids, PyCon Togo 2026](/posts/pykids-pycon-togo-2026/)** | Children and teenagers | Lead trainer | August 2026 |
 | **[Oozons at Lycée Avédji](/posts/oozons-avedji-2026/)** | Teachers and students | Trainer | July 2026 |
-
-* **Cybersecurity Club Member / Lead** : Mentoring newcomers, organizing CTF workshops, and preparing training sessions.
-* **Open Source Contributor** : Contributing security tools, scripts, and documentation for the infosec community.

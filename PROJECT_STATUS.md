@@ -106,6 +106,9 @@ Published posts (English in `_posts/`, French in `_fr/_posts/`, same file names)
   cybersecurity. Tuition amounts are left out on purpose, by the user's choice: never add them. In the results image the other
   candidates' names are blurred and the amounts column is cropped out. The full PDF must never be published.
 
+- **Community & Leadership section** : the theme's sample bullets were false and are gone. It now holds a "Commitments" table taken
+  from the user's LinkedIn volunteering section (30 December 2026) and the "Training Given" table.
+
 - **Oozons trainings** : two community articles (EN + FR), category `[Achievements, Community]` / `[Réalisations, Communauté]`:
   `2026-08-10-oozons-avedji-2026.md` (Lycée Avédji, week one with teachers, week two with students, dated
   10 August at the user's request, with a note about the 15 August ceremony) and `2026-08-28-pykids-pycon-togo-2026.md` (PyKids workshop at PyCon Togo). Both are in the "Community & Leadership"

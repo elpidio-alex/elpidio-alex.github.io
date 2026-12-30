@@ -53,10 +53,22 @@ Un clic sur un certificat permet de l'agrandir.
 
 ### Communauté et leadership
 
+#### Engagements
+
+| Rôle | Organisation | Période |
+|:-----|:-------------|:--------|
+| **Ambassadeur** | FORGE4AFRICA | Depuis octobre 2026 |
+| **Volontaire** | IPDCP Togo (Instance de Protection des Données à Caractère Personnel) | Depuis octobre 2026 |
+| **Bénévole, NASA Space Apps Challenge** | GEOSPACE TOGO | Octobre à novembre 2026 |
+| **Formateur en programmation** | [Communauté Oozons](/fr/posts/oozons-avedji-2026/) | Depuis juillet 2026 |
+| **Ambassadeur** | APSI-TG (Association des Professionnels de la Sécurité de l'Information du Togo) | Depuis juin 2026 |
+| **Responsable sécurité** | TeCoX | Depuis janvier 2026 |
+| **Catéchiste** | Paroisse Christ Ressuscité de Sagbado-Logoté | Depuis septembre 2021 |
+{: .wrap-table }
+
+#### Formations données
+
 | Formation donnée | Public | Rôle | Date |
 |:-----------------|:-------|:-----|:-----|
 | **[PyKids, PyCon Togo 2026](/fr/posts/pykids-pycon-togo-2026/)** | Enfants et adolescents | Formateur principal | Août 2026 |
 | **[Oozons au lycée Avédji](/fr/posts/oozons-avedji-2026/)** | Enseignants et élèves | Formateur | Juillet 2026 |
-
-* **Membre / responsable d'un club de cybersécurité** : accompagnement des débutants, organisation d'ateliers CTF et préparation de sessions de formation.
-* **Contributeur open source** : contribution à des outils de sécurité, des scripts et de la documentation pour la communauté infosec.
