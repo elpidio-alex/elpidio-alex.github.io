@@ -180,23 +180,18 @@ output that appear in the write-ups; never add invented output lines to them.
   solution for it and the competition platform is closed.
 - **Offline reading:** `assets/js/dist/sw.min.js` overrides the theme's service worker, which served old copies of
   the home and category pages after an update. Ours asks the network first and uses the saved copy only without a
-  connection. Main pages are saved on the first visit, articles once they have been opened. On `deploy`, the
-  workflow adds the base path to the script's address.
+  connection. Main pages are saved on the first visit, articles once they have been opened.
 - **Author / footer:** `social.name` in `_config.yml` is "AMOUSSOU Elpidio Alexis" (footer owner and
   default post author).
 
 ## Hosting and branches
 
-- **`deploy`** : temporary preview on GitHub Pages without a custom domain, at
-  `https://elpidio-alex.github.io/www.elpidio.site/`. It differs from `main` only by its hosting setup: no
-  `CNAME`, `url` set to `https://elpidio-alex.github.io`, `.claude/` in `.gitignore`, and a workflow that also
-  runs on `deploy` and prefixes root-absolute links with the base path after the build (pages, search index, search
-  results and web app manifest; the last three since 2026-12-29). That step exists only on `deploy`.
-- **`main`** : kept ready for the custom domain (`CNAME` and `url` for `www.elpidio.site`). Its workflow fails at
-  html-proofer until the domain is declared in Settings > Pages, because links lack the base path.
-- **Content changes** go to `main` first, then are cherry-picked onto `deploy`. Never merge `deploy` into `main`.
-- **Once the domain is paid** (planned by 2026-12-31): declare `www.elpidio.site` in Settings > Pages, and add a
-  DNS CNAME record from `www` to `elpidio-alex.github.io`.
+- **`main`** is the only branch and is published at `https://elpidio-alex.github.io/` (since 2026-12-30). The repository is named
+  `elpidio-alex.github.io` so that the site sits at the root. The former `deploy` branch and the `/www.elpidio.site/` path are
+  gone; the 404 page redirects old links to the new address.
+- **Address:** the workflow reads it from Settings > Pages, so nothing has to change in the code when the domain arrives.
+- **Once the domain is paid**: add a DNS CNAME record from `www` to `elpidio-alex.github.io`, declare `www.elpidio.site` in
+  Settings > Pages, then run the workflow once (Actions > Build and Deploy > Run workflow, or any push).
 
 ## Pending work (waiting on content from the user)
 
@@ -229,5 +224,5 @@ The following are not done yet. The site currently shows sample or placeholder c
 
 ## Git
 
-Default branch `main` (plus `deploy`, see above), pushed to `origin/main` (`https://github.com/elpidio-alex/www.elpidio.site.git`).
+Default branch `main`, pushed to `origin/main` (`https://github.com/elpidio-alex/elpidio-alex.github.io.git`).
 `.claude/` is local only and intentionally never committed. `.claude/launch.json` is local only too.

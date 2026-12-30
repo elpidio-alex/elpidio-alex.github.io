@@ -63,7 +63,7 @@ Select a certificate to enlarge it.
 | **Programming Trainer** | [Oozons community](/posts/oozons-avedji-2026/) | Since July 2026 |
 | **Ambassador** | APSI-TG (Togo's association of information security professionals) | Since June 2026 |
 | **Security Lead** | TeCoX | Since January 2026 |
-| **Lab Assistant** | [IPNet Institute of Technology](/posts/ipnet-scholarship/) | Since October 2025 |
+| **Lab Assistant (TP & PPE)** | [IPNet Institute of Technology](/posts/ipnet-scholarship/) | Since October 2025 |
 | **Catechist** | Christ Ressuscité parish, Sagbado-Logoté | Since September 2021 |
 {: .wrap-table }
 

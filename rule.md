@@ -48,7 +48,7 @@ This document outlines mandatory rules and stylistic conventions for this projec
 
 ## 5. Git and Deployment Workflow
 
-* **Target Repository:** `https://github.com/elpidio-alex/www.elpidio.site.git`
+* **Target Repository:** `https://github.com/elpidio-alex/elpidio-alex.github.io.git`
 * **Default Branch:** `main`
 * **Commit Practice:** Every completed task or modification must be committed with a descriptive conventional commit message and pushed to `origin/main`.
 * **Commit Style:** No emojis and no long dashes in commit messages.

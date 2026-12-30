@@ -19,7 +19,7 @@ order: 7
 
 I am in the second year of a bachelor's degree in cybersecurity at IPNet Institute of Technology in Lomé, on a [scholarship](/posts/ipnet-scholarship/). I am also the captain of **Chibrax2000**, my CTF team. My handle is **5KY11D01**.
 
-Alongside my studies, I work at IPNet as a **lab assistant**, under contract with the administration. I help students understand their courses, complete their practical work and present it.
+Alongside my studies, I work at IPNet as a **lab assistant (TP & PPE)**, under contract with the administration. I help students understand their courses, complete their practical work and present it.
 
 What draws me most is whatever hides inside things: a program without its source code, a picture carrying a message, a binary that does not behave as expected.
 

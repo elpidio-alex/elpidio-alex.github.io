@@ -19,7 +19,7 @@ order: 7
 
 Je suis en deuxième année de licence en cybersécurité à IPNet Institute of Technology, à Lomé, où je suis [boursier](/fr/posts/ipnet-scholarship/). Je suis aussi le capitaine de **Chibrax2000**, mon équipe de CTF. Mon pseudo est **5KY11D01**.
 
-En parallèle, je travaille à IPNet comme **assistant de travaux pratiques**, sous contrat avec l'administration. J'aide les étudiants à comprendre leurs cours, à réaliser leurs TP et à les présenter.
+En parallèle, je travaille à IPNet comme **assistant TP & PPE**, sous contrat avec l'administration. J'aide les étudiants à comprendre leurs cours, à réaliser leurs TP et à les présenter.
 
 Ce qui m'attire le plus, c'est ce qui se cache à l'intérieur des choses : un programme sans son code source, une image qui contient un message, un binaire qui ne se comporte pas comme prévu.
 

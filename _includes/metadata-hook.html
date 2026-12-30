@@ -41,3 +41,14 @@
     min-width: 8rem;
   }
 </style>
+{%- if page.url contains '404' %}
+<script>
+  /* Until 30 December 2026 the site lived under /www.elpidio.site/: keep the links already shared working. */
+  (function () {
+    var old = '/www.elpidio.site/';
+    if (location.pathname.indexOf(old) === 0) {
+      location.replace('/' + location.pathname.slice(old.length) + location.search + location.hash);
+    }
+  })();
+</script>
+{%- endif %}

@@ -63,7 +63,7 @@ Un clic sur un certificat permet de l'agrandir.
 | **Formateur en programmation** | [Communauté Oozons](/fr/posts/oozons-avedji-2026/) | Depuis juillet 2026 |
 | **Ambassadeur** | APSI-TG (Association des Professionnels de la Sécurité de l'Information du Togo) | Depuis juin 2026 |
 | **Responsable sécurité** | TeCoX | Depuis janvier 2026 |
-| **Assistant de travaux pratiques** | [IPNet Institute of Technology](/fr/posts/ipnet-scholarship/) | Depuis octobre 2025 |
+| **Assistant TP & PPE** | [IPNet Institute of Technology](/fr/posts/ipnet-scholarship/) | Depuis octobre 2025 |
 | **Catéchiste** | Paroisse Christ Ressuscité de Sagbado-Logoté | Depuis septembre 2021 |
 {: .wrap-table }
 
