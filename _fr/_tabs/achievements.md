@@ -32,6 +32,8 @@ Les étapes marquantes de mon parcours : compétitions de cybersécurité, CTF, 
 | **[Olympiades de l'IAEC 2026](/fr/posts/iaec-olympiades-2026/)** | Dictée | 1re place | 2026 |
 | **[Olympiades de l'IAEC 2026](/fr/posts/iaec-olympiades-2026/)** | Physique | 2e place | 2026 |
 | **[Olympiades de l'IAEC 2026](/fr/posts/iaec-olympiades-2026/)** | Mathématiques | 3e place | 2026 |
+| **[Concours d'entrée de l'EPL](/fr/posts/ipnet-scholarship/)** | IA et Big Data | 21e, 35 admis | 2025 |
+| **[Concours d'entrée d'IPNet](/fr/posts/ipnet-scholarship/)** | Entrée en licence, bourse de 50 % | 6e sur 113 | 2025 |
 
 ---
 

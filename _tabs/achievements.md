@@ -32,6 +32,8 @@ A timeline and collection of my milestones in cybersecurity competitions, CTFs, 
 | **[IAEC Olympiads 2026](/posts/iaec-olympiades-2026/)** | Dictation | 1st Place | 2026 |
 | **[IAEC Olympiads 2026](/posts/iaec-olympiades-2026/)** | Physics | 2nd Place | 2026 |
 | **[IAEC Olympiads 2026](/posts/iaec-olympiades-2026/)** | Mathematics | 3rd Place | 2026 |
+| **[EPL Entrance Exam](/posts/ipnet-scholarship/)** | AI and Big Data | 21st, 35 admitted | 2025 |
+| **[IPNet Entrance Exam](/posts/ipnet-scholarship/)** | Bachelor's entry, 50% scholarship | 6th out of 113 | 2025 |
 
 ---
 
