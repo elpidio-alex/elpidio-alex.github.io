@@ -58,7 +58,7 @@ So I looked for a stepping stone. I paid 5,000 CFA francs to sit the IPNet entra
 
 I finished **6th**, out of 113 ranked candidates, with an average of 16.16. That result came with a 15% reduction on tuition fees.
 
-![Results of the IPNet entrance exam of 15 September 2025, in French, with my name in sixth place](/assets/img/posts/ipnet-scholarship-2025/ipnet-results.jpg){: w="1200" h="1150" .shadow .rounded-10 }
+![Results of the IPNet entrance exam of 15 September 2025, in French, with my name in sixth place](/assets/img/posts/ipnet-scholarship-2025/ipnet-ranking-blurred.jpg){: w="1200" h="1150" .shadow .rounded-10 }
 _The top of the ranking. The other candidates' names are blurred, and mine is misspelled_
 
 As for the UEMOA scholarship, I did not get it. So IPNet no longer had any reason to be in my plans. I would go to EPL.

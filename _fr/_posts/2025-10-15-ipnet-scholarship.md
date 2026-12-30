@@ -58,7 +58,7 @@ Alors j'ai cherché un tremplin. J'ai payé 5 000 francs pour passer le concours
 
 J'ai fini **6e**, sur 113 candidats classés, avec 16,16 de moyenne. Ce résultat donnait droit à une réduction de 15 % sur les frais de scolarité.
 
-![Résultats du concours d'entrée d'IPNet du 15 septembre 2025, avec mon nom à la sixième place](/assets/img/posts/ipnet-scholarship-2025/ipnet-results.jpg){: w="1200" h="1150" .shadow .rounded-10 }
+![Résultats du concours d'entrée d'IPNet du 15 septembre 2025, avec mon nom à la sixième place](/assets/img/posts/ipnet-scholarship-2025/ipnet-ranking-blurred.jpg){: w="1200" h="1150" .shadow .rounded-10 }
 _Le haut du classement. Les noms des autres candidats sont floutés, et le mien est écrit avec une erreur_
 
 Quant à la bourse de l'UEMOA, je ne l'ai pas eue. IPNet n'avait donc plus de raison d'être dans mes plans. J'irais à l'EPL.
